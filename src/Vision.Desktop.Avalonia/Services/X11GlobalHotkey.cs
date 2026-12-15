@@ -2,7 +2,7 @@
 
 namespace Vision.Desktop.Avalonia.Services;
 
-public sealed partial class X11GlobalHotkey : IDisposable
+public sealed partial class X11GlobalHotkey : IGlobalHotkey
 {
     private const string LibX11 = "libX11.so.6";
     private const int KeyPress = 2;

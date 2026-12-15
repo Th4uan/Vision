@@ -22,14 +22,14 @@ namespace Vision.Desktop.Avalonia.Views;
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
-    private readonly X11GlobalHotkey _hotkey = new();
+    private readonly IGlobalHotkey _hotkey = HostPlatform.CreateHotkey();
     private TrayIcon? _tray;
 
     public MainWindow()
     {
         InitializeComponent();
 
-        _viewModel = new MainViewModel(new LinuxPlatform(
+        _viewModel = new MainViewModel(HostPlatform.Create(
             new AvaloniaFilePickerService(this),
             () => PreviewImage.InvalidateVisual()));
         DataContext = _viewModel;

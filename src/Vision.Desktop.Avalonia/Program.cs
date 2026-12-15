@@ -73,6 +73,7 @@ static AppBuilder BuildAvaloniaApp() =>
         {
             FontFallbacks =
             [
+                new FontFallback { FontFamily = new FontFamily("Apple Color Emoji") },
                 new FontFallback { FontFamily = new FontFamily("Noto Color Emoji") },
                 new FontFallback { FontFamily = new FontFamily("Noto Sans Symbols2") },
                 new FontFallback { FontFamily = new FontFamily("DejaVu Sans") },

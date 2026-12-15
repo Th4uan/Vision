@@ -1,0 +1,50 @@
+using Avalonia.Media;
+using Avalonia.Threading;
+
+using Vision.Desktop.Avalonia.Mac;
+using Vision.Desktop.Core.Localization;
+using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Core.Services;
+using Vision.Desktop.Core.Sources;
+using Vision.Desktop.Core.VirtualCam;
+
+namespace Vision.Desktop.Avalonia.Platform;
+
+public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpdated) : IDesktopPlatform
+{
+    // 5000 is taken by AirPlay Receiver on most Macs and 5001 is the discovery port. The phone learns the
+    // port from the discovery reply, and 0 lets the system choose when both are taken.
+    public IReadOnlyList<int> FramePorts { get; } = [5002, 5003, 0];
+
+    // OBS's camera may be set up while Vision is already running.
+    public bool RetryVirtualCamera => true;
+
+    public IPreviewSurface Preview { get; } = new AvaloniaPreviewSurface(previewUpdated);
+
+    public IFilePickerService FilePicker => filePicker;
+
+    public bool IsStartupEnabled => MacLoginItem.IsEnabled;
+
+    public string TeleportHotkeyText => "Ctrl+Option+Shift+T";
+
+    public void Post(Action action) => Dispatcher.UIThread.Post(action);
+
+    public Task<IReadOnlyList<CameraInfo>> FindCamerasAsync() => Task.Run(MacCamera.FindAll);
+
+    public ICameraSource CreateCamera() => new MacCamera();
+
+    public IVirtualCamera CreateVirtualCamera() => new ObsVirtualCamera();
+
+    public string DescribeVirtualCameraError(Exception error) => error switch
+    {
+        VirtualCameraException { Error: VirtualCameraError.MissingDevice } => Loc.T("VirtualCam.Missing"),
+        VirtualCameraException { Error: VirtualCameraError.SetupFailed } =>
+            Loc.T("VirtualCam.Error", Loc.T("VirtualCam.CreateFailed")),
+        _ => Loc.T("VirtualCam.Error", error.Message),
+    };
+
+    public object CreateColorBrush(byte red, byte green, byte blue) =>
+        new SolidColorBrush(Color.FromRgb(red, green, blue));
+
+    public void SetStartupEnabled(bool enabled) => MacLoginItem.SetEnabled(enabled);
+}
