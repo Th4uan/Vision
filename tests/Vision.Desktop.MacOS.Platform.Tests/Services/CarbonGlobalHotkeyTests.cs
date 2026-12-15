@@ -5,11 +5,9 @@ namespace Vision.Desktop.MacOS.Platform.Tests.Services;
 public sealed class CarbonGlobalHotkeyTests
 {
     [MacFact]
-    public void Text_ShowsMacModifierSymbols()
+    public void ShortcutText_ShowsMacModifierSymbols()
     {
-        using var hotkey = new CarbonGlobalHotkey();
-
-        Assert.Equal("⌃⌥⇧T", hotkey.Text);
+        Assert.Equal("⌃⌥⇧T", CarbonGlobalHotkey.ShortcutText);
     }
 
     [MacFact]
