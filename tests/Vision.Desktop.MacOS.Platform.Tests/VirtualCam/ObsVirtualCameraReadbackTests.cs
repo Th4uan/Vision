@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using OpenCvSharp;
 using Vision.Desktop.Core.Video;
+using Vision.Desktop.MacOS.Platform.Sources;
 using Vision.Desktop.MacOS.Platform.VirtualCam;
 using Xunit.Abstractions;
 
@@ -8,13 +9,12 @@ namespace Vision.Desktop.MacOS.Platform.Tests.VirtualCam;
 
 /// <summary>
 /// End-to-end check: frames pushed into the OBS sink come back out of "OBS Virtual Camera" when read as an
-/// ordinary AVFoundation consumer. Opt-in (VISION_VIRTUALCAM_READBACK=1) because reading a camera needs the
-/// macOS Camera permission for the terminal that runs the tests.
+/// ordinary AVFoundation consumer. Opt-in (<see cref="ObsVirtualCameraReadbackFactAttribute.OptInVariable"/>=1)
+/// because reading a camera needs the macOS Camera permission for the terminal that runs the tests.
 /// </summary>
 [Collection(ObsVirtualCameraCollection.Name)]
 public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
 {
-    private const string OptInVariable = "VISION_VIRTUALCAM_READBACK";
     private const int Tolerance = 6;
 
     private static readonly (string Name, Vec3b Bgr)[] Quadrants =
@@ -25,15 +25,9 @@ public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
         ("bottom-right", new Vec3b(220, 220, 40)),
     ];
 
-    [ObsVirtualCameraFact]
+    [ObsVirtualCameraReadbackFact]
     public void PushedQuadrantsAreReadBackByAConsumer()
     {
-        if (Environment.GetEnvironmentVariable(OptInVariable) != "1")
-        {
-            output.WriteLine($"Skipped: set {OptInVariable}=1 to read the virtual camera back (needs Camera permission).");
-            return;
-        }
-
         byte[] frame = CreateQuadrantFrame();
         using var camera = new CmioSinkVirtualCamera(KnownVirtualCameras.Obs);
         using var stop = new CancellationTokenSource();
@@ -48,7 +42,8 @@ public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
 
         try
         {
-            int index = AvFoundationIndexOf(KnownVirtualCameras.Obs);
+            // A CoreMediaIO device UID is its AVFoundation uniqueID.
+            int index = MacCameraEnumerator.ResolveOpenCvIndex(KnownVirtualCameras.Obs.DeviceUid);
             using var capture = new VideoCapture(index, VideoCaptureAPIs.AVFOUNDATION);
             Assert.True(capture.IsOpened(), $"AVFoundation device #{index} did not open (Camera permission granted?).");
 
@@ -108,12 +103,6 @@ public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
         }
         return frame;
     }
-
-    /// <summary>OpenCV numbers AVFoundation devices in uniqueID order; a CMIO device UID is its AVFoundation uniqueID.</summary>
-    private static int AvFoundationIndexOf(VirtualCameraTarget target) =>
-        CmioDeviceLocator.EnumerateDevices()
-            .Where(device => CmioDeviceLocator.EnumerateStreams(device.Id).Any(stream => stream.Direction != 0))
-            .Count(device => string.CompareOrdinal(device.Uid, target.DeviceUid) < 0);
 
     private static bool Close(Vec3b expected, Vec3b actual) =>
         Math.Abs(expected.Item0 - actual.Item0) <= Tolerance

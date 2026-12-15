@@ -23,10 +23,20 @@ public sealed class CmioSinkVirtualCameraTests(ITestOutputHelper output)
     [ObsVirtualCameraFact]
     public void Locate_FindsObsSinkStream()
     {
-        var endpoint = CmioDeviceLocator.Locate(KnownVirtualCameras.Obs);
+        var (target, endpoint) = CmioDeviceLocator.Locate(KnownVirtualCameras.Obs);
 
+        Assert.Same(KnownVirtualCameras.Obs, target);
         Assert.NotEqual(0u, endpoint.DeviceId);
         Assert.NotEqual(endpoint.DeviceId, endpoint.StreamId);
+    }
+
+    [ObsVirtualCameraFact]
+    public void Constructor_WithoutTarget_OpensTheInstalledPreferredCamera()
+    {
+        using var camera = new CmioSinkVirtualCamera();
+
+        Assert.Same(KnownVirtualCameras.SelectInstalled(), camera.Target);
+        camera.Send(new byte[OutputFormat.BufferSize]);
     }
 
     [ObsVirtualCameraFact]

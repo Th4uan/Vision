@@ -5,7 +5,7 @@ using Vision.Desktop.MacOS.Platform.Interop;
 namespace Vision.Desktop.MacOS.Platform.VirtualCam;
 
 /// <summary>
-/// Pushes Vision's BGR24 output into the sink stream of a CoreMediaIO camera extension (by default the
+/// Pushes Vision's BGR24 output into the sink stream of a CoreMediaIO camera extension (Vision's own or the
 /// OBS Virtual Camera), which republishes the frames on its source stream to every camera consumer.
 /// </summary>
 public sealed class CmioSinkVirtualCamera : IVirtualCamera
@@ -16,6 +16,9 @@ public sealed class CmioSinkVirtualCamera : IVirtualCamera
     private long _droppedFrames;
     private bool _disposed;
 
+    /// <param name="target">
+    /// The camera to feed; null opens the first of <see cref="KnownVirtualCameras.Preference"/> that is installed.
+    /// </param>
     public CmioSinkVirtualCamera(
         VirtualCameraTarget? target = null,
         int width = OutputFormat.Width,
@@ -24,9 +27,7 @@ public sealed class CmioSinkVirtualCamera : IVirtualCamera
         if (width <= 0 || height <= 0)
             throw new ArgumentException("Virtual camera dimensions must be positive.");
 
-        Target = target ?? KnownVirtualCameras.Obs;
-
-        var endpoint = CmioDeviceLocator.Locate(Target);
+        (Target, var endpoint) = CmioDeviceLocator.Locate(target is null ? KnownVirtualCameras.Preference : [target]);
         _sampleBuffers = new BgraSampleBufferFactory(width, height);
         try
         {
