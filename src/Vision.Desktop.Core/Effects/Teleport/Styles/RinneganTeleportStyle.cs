@@ -57,6 +57,8 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private const float Grain = 0.9f;
     private const float FrontEase = 0.8f;
     private const float CrumbleFrom = 0.45f;
+    private const float ThinReach = 45f;
+    private const float ThinBy = 0.7f;
 
     private const int W = OutputFormat.Width;
     private const int H = OutputFormat.Height;
@@ -77,6 +79,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private readonly Mat _gridY;
     private readonly Mat _ones;
     private readonly Mat _inside = new();
+    private readonly Mat _thin = new();
     private readonly Mat _radius = new();
     private readonly Mat _unitX = new();
     private readonly Mat _unitY = new();
@@ -291,8 +294,9 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
 
     /// <summary>
     /// A dissolve front sweeps out from between the eyes behind the wave, timed to cross the farthest part of the
-    /// body as it ends: the shadow fades over a soft edge, rippled and broken into dark specks. Toward the end
-    /// whatever is still left crumbles into specks everywhere at once, so no limb floats on alone.
+    /// body as it ends: the shadow fades over a soft edge, rippled and broken into dark specks. Meanwhile thin
+    /// parts (arms, hands, strands of hair) and the outline wear away from their edges, and toward the end whatever
+    /// is still left crumbles everywhere at once, so no limb floats on alone.
     /// </summary>
     private void Dissolve(Mat weights, float t)
     {
@@ -304,10 +308,14 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         float margin = (0.5f + spread) * soft;
         float front = -margin + (_bodyReach + 2 * margin) * MathF.Pow(t, FrontEase);
         float crumble = (0.5f + spread) * Easing.Smooth((t - CrumbleFrom) / (1f - CrumbleFrom));
+        // Thin parts meet the front early: by up to the whole reach of the body, for the thinnest.
+        float wear = _bodyReach * Easing.Smooth(t / ThinBy) / soft;
 
         using var radius = new Mat(_radius, _body);
         using var bias = new Mat(_bias, _body);
+        using var thin = new Mat(_thin, _body);
         Cv2.ScaleAdd(radius, 1.0 / soft, bias, _visible);
+        Cv2.ScaleAdd(thin, -wear, _visible, _visible);
         Cv2.Add(_visible, Scalar.All(0.5 - front / soft - crumble), _visible);
 
         // The grain goes in at full resolution, and the clamp after it, so the specks stay smooth.
@@ -437,6 +445,14 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         Cv2.Threshold(_sample, _inside, 0.2, 255, ThresholdTypes.Binary);
         _inside.ConvertTo(_inside, MatType.CV_8UC1);
 
+        // 1 on the outline of the person, falling to 0 a little way in: how thin each part is.
+        using (var depth = new Mat())
+        {
+            Cv2.DistanceTransform(_inside, depth, DistanceTypes.L2, DistanceTransformMasks.Mask3);
+            depth.ConvertTo(_thin, MatType.CV_32F, -Cell / ThinReach, 1.0);
+            Cv2.Threshold(_thin, _thin, 0, 0, ThresholdTypes.Tozero);
+        }
+
         var frameCells = new Rect(0, 0, W / Cell, H / Cell);
         var box = Cv2.BoundingRect(_inside);
         if (box.Width == 0 || box.Height == 0)
@@ -532,7 +548,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         _tracker.Dispose();
         foreach (var mat in _warped.Concat(_lit))
             mat.Dispose();
-        foreach (var mat in new[] { _gridX, _gridY, _ones, _inside, _radius, _unitX, _unitY, _bias, _calm, _grain, _behind, _ahead,
+        foreach (var mat in new[] { _gridX, _gridY, _ones, _inside, _radius, _unitX, _unitY, _bias, _calm, _thin, _grain, _behind, _ahead,
                                     _envelope, _angle, _cos, _profile, _step, _mapX, _mapY, _map, _mapFull, _redMap,
                                     _redMapFull, _noMap, _red, _redWarped, _light, _lightColor, _lightFull, _waveLight,
                                     _visible, _visibleFull, _shaded, _sample, _tint })
