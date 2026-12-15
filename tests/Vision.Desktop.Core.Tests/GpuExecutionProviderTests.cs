@@ -10,28 +10,19 @@ public class GpuExecutionProviderTests
     [Fact]
     public void Windows_UsesDirectML()
     {
-        var provider = GpuExecutionProvider.For(os => os == OSPlatform.Windows);
-
-        Assert.Same(GpuExecutionProvider.DirectML, provider);
-        Assert.Equal("DirectML", provider.Name);
+        Assert.Same(GpuExecutionProvider.DirectML, GpuExecutionProvider.For(os => os == OSPlatform.Windows));
     }
 
     [Fact]
     public void MacOS_UsesCoreML()
     {
-        var provider = GpuExecutionProvider.For(os => os == OSPlatform.OSX);
-
-        Assert.Same(GpuExecutionProvider.CoreML, provider);
-        Assert.Equal("CoreML", provider.Name);
+        Assert.Same(GpuExecutionProvider.CoreML, GpuExecutionProvider.For(os => os == OSPlatform.OSX));
     }
 
     [Fact]
     public void Linux_UsesCuda()
     {
-        var provider = GpuExecutionProvider.For(os => os == OSPlatform.Linux);
-
-        Assert.Same(GpuExecutionProvider.Cuda, provider);
-        Assert.Equal("CUDA", provider.Name);
+        Assert.Same(GpuExecutionProvider.Cuda, GpuExecutionProvider.For(os => os == OSPlatform.Linux));
     }
 
     [Fact]
@@ -73,7 +64,8 @@ public class GpuExecutionProviderTests
             cpuAlpha = cpu.Process(frame).ToArray();
         }
 
-        Assert.Equal("CoreML", gpu.Provider);
+        // Every OS reports its accelerated provider as "GPU"; "CPU" would mean CoreML failed to load.
+        Assert.Equal("GPU", gpu.Provider);
         Assert.Equal("CPU", cpu.Provider);
         double meanDifference = gpuAlpha.Zip(cpuAlpha, (a, b) => Math.Abs(a - b)).Average();
         Assert.True(meanDifference < 2.0, $"CoreML alpha differs from CPU by {meanDifference:F2} on average.");

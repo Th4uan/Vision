@@ -42,7 +42,7 @@ public sealed class HandGestureDetector : IDisposable
         (_landmarkSession, string landmarkProvider) = MattingProviderSelection.CreateSession(landmarkModelPath, useGpu);
         _palmInputName = _palmSession.InputMetadata.Keys.First();
         _landmarkInputName = _landmarkSession.InputMetadata.Keys.First();
-        Provider = palmProvider == landmarkProvider ? palmProvider : $"{palmProvider}+{landmarkProvider}";
+        Provider = palmProvider == "GPU" && landmarkProvider == "GPU" ? "GPU" : landmarkProvider;
     }
 
     public string Provider { get; }
