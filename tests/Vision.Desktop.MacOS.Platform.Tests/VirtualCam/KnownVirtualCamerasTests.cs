@@ -4,7 +4,7 @@ namespace Vision.Desktop.MacOS.Platform.Tests.VirtualCam;
 
 public sealed class KnownVirtualCamerasTests
 {
-    [Fact]
+    [MacFact]
     public void SelectPreferred_PicksVisionWhenItsExtensionIsPresent()
     {
         var target = KnownVirtualCameras.SelectPreferred(_ => true);
@@ -12,7 +12,7 @@ public sealed class KnownVirtualCamerasTests
         Assert.Same(KnownVirtualCameras.Vision, target);
     }
 
-    [Fact]
+    [MacFact]
     public void SelectPreferred_FallsBackToObsWhenVisionIsMissing()
     {
         var target = KnownVirtualCameras.SelectPreferred(candidate => candidate == KnownVirtualCameras.Obs);
@@ -20,7 +20,7 @@ public sealed class KnownVirtualCamerasTests
         Assert.Same(KnownVirtualCameras.Obs, target);
     }
 
-    [Fact]
+    [MacFact]
     public void SelectPreferred_ReturnsObsWhenNothingIsInstalled()
     {
         // CmioSinkVirtualCamera then reports MissingDevice for OBS, which tells the user to install OBS Studio.

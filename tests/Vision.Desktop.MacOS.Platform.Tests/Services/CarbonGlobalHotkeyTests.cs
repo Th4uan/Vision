@@ -4,7 +4,7 @@ namespace Vision.Desktop.MacOS.Platform.Tests.Services;
 
 public sealed class CarbonGlobalHotkeyTests
 {
-    [Fact]
+    [MacFact]
     public void Text_ShowsMacModifierSymbols()
     {
         using var hotkey = new CarbonGlobalHotkey();
