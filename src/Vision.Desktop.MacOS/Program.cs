@@ -21,7 +21,8 @@ static DesktopHost CreateHost() => new(
     () => new CarbonGlobalHotkey(),
     new PlatformHelpKeys(
         VirtualCamPick: "Help.MacVirtualCamPick",
-        LocalCameraPrivacy: "Help.MacLocalCameraPrivacy"));
+        LocalCameraPrivacy: "Help.MacLocalCameraPrivacy",
+        PhonePorts: "Help.MacPhonePorts"));
 
 static AppBuilder BuildAvaloniaApp() =>
     // Name is what macOS shows in the menu bar and in the About/Hide/Quit items when run outside Vision.app.

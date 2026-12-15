@@ -18,4 +18,7 @@ public sealed record DesktopHost(
 
 /// <param name="VirtualCamPick">How to choose the virtual camera in a calling app.</param>
 /// <param name="LocalCameraPrivacy">What to check when the computer camera shows no picture.</param>
-public sealed record PlatformHelpKeys(string VirtualCamPick, string LocalCameraPrivacy);
+/// <param name="PhonePorts">
+/// Which ports the phone uses; formatted with the TCP frames port in use (<c>{0}</c>), which a text may omit.
+/// </param>
+public sealed record PlatformHelpKeys(string VirtualCamPick, string LocalCameraPrivacy, string PhonePorts);
