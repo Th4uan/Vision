@@ -115,7 +115,7 @@ public sealed class MadaraTeleportStylesTests : IDisposable
             Assert.True(pupil.Item0 + pupil.Item1 + pupil.Item2 < 300, $"no dark pupil at {at}: {pupil}");
 
             // The eyeball between pupil and rings is lavender: blue and red over green.
-            var ball = person.At<Vec3b>(at.Y, at.X + 4);
+            var ball = person.At<Vec3b>(at.Y, at.X + 3);
             Assert.True(ball.Item0 > ball.Item1 + 25 && ball.Item2 > ball.Item1 + 10, $"no lavender eyeball by {at}: {ball}");
         }
 
@@ -138,10 +138,11 @@ public sealed class MadaraTeleportStylesTests : IDisposable
         var tilted = new FaceEyes(new Point2f(609, 184), new Point2f(671, 236));
         Assert.InRange(tilted.Distance, level.Distance - 2, level.Distance + 2);
 
-        var (flat, turned) = (EyeChanges(level), EyeChanges(tilted));
-        Assert.True(flat.Height < turned.Height - 10, $"the eyes don't turn with the head: {flat} vs {turned}");
+        // The long axis of the painted left eye lies along the line through the eyes.
+        Assert.InRange(EyeAxis(level), level.Roll - 0.15, level.Roll + 0.15);
+        Assert.InRange(EyeAxis(tilted), tilted.Roll - 0.2, tilted.Roll + 0.2);
 
-        Rect EyeChanges(FaceEyes eyes)
+        double EyeAxis(FaceEyes eyes)
         {
             using var style = new RinneganTeleportStyle(() => new FixedEyeLocator(eyes));
             style.Begin(appearing: false);
@@ -152,8 +153,9 @@ public sealed class MadaraTeleportStylesTests : IDisposable
             Cv2.Absdiff(person, _camera, changed);
             Cv2.CvtColor(changed, changed, ColorConversionCodes.BGR2GRAY);
             Cv2.Threshold(changed, changed, 25, 255, ThresholdTypes.Binary);
-            using var leftEye = new Mat(changed, new Rect(0, 0, 632, H));
-            return Cv2.BoundingRect(leftEye);
+            using var leftEye = new Mat(changed, new Rect((int)eyes.Left.X - 30, (int)eyes.Left.Y - 30, 60, 60));
+            var m = Cv2.Moments(leftEye, true);
+            return 0.5 * Math.Atan2(2 * m.Mu11, m.Mu20 - m.Mu02);
         }
     }
 

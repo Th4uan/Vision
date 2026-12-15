@@ -40,29 +40,35 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private const float WavelengthFactor = 0.75f;
     private const float MinWavelength = 36f;
     private const float MaxWavelength = 80f;
-    private const float Decay = 1.1f;
-    private const float Calm = 4.5f;
+    private const float Decay = 1.4f;
+    private const float Calm = 3.8f;
     private const float Lead = 0.18f;
-    private const float Bend = 0.17f;
+    private const float Bend = 0.26f;
+    private const float Chroma = 0.25f;
+    private const float StillCore = 0.9f;
     private const float WaveSpeed = 1.6f;
-    private const float Highlight = 0.3f;
-    private const float Band = 2.4f;
-    private const float BandRipple = 0.3f;
-    private const float BandNoise = 0.7f;
-    private const float Sharpness = 5f;
+    private const float Highlight = 0.1f;
+
+    // Dissolve edge: a soft fade a few tens of pixels wide, banded by the ripples and broken into specks.
+    private const float SoftFactor = 0.55f;
+    private const float MinSoft = 20f;
+    private const float MaxSoft = 40f;
+    private const float BandRipple = 0.2f;
+    private const float Grain = 0.9f;
+    private const float FrontEase = 0.8f;
+    private const float CrumbleFrom = 0.45f;
 
     private const int W = OutputFormat.Width;
     private const int H = OutputFormat.Height;
     private const int Cell = 4;
 
-    // Shadow: luma tinted purple-black, per output channel B, G, R.
+    // Shadow: a near-flat purple-black with a hint of the person's shading, per output channel B, G, R.
+    private static readonly float[] ShadowBase = [40f, 14f, 30f];
     private static readonly float[] ShadowTint = [0.62f, 0.30f, 0.52f];
-    private const float ShadowLevel = 0.55f;
-    private const float Rim = 0.8f;
+    private const float ShadowDetail = 0.18f;
 
-    // Light colours as 3x1 matrices, from one-channel intensity to B, G, R.
-    private static readonly float[] WaveLight = [1f, 185 / 255f, 230 / 255f];
-    private static readonly float[] RimLight = [1f, 175 / 255f, 225 / 255f];
+    // Crest light as a 3x1 matrix, from one-channel intensity to B, G, R: lavender.
+    private static readonly float[] WaveLight = [1f, 200 / 255f, 230 / 255f];
 
     private readonly EyeTracker _tracker;
 
@@ -70,11 +76,15 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private readonly Mat _gridX;
     private readonly Mat _gridY;
     private readonly Mat _ones;
-    private readonly Mat _noise;
+    private readonly Mat _inside = new();
     private readonly Mat _radius = new();
     private readonly Mat _unitX = new();
     private readonly Mat _unitY = new();
     private readonly Mat _bias = new();
+    private readonly Mat _calm = new();
+
+    // Full resolution, whole frame: fine grain, -0.5..0.5, that breaks the dissolve edge into specks.
+    private readonly Mat _grain = new();
 
     // Scratch, sized to the regions below.
     private readonly Mat _behind = new();
@@ -88,22 +98,23 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private readonly Mat _mapY = new();
     private readonly Mat _map = new();
     private readonly Mat _mapFull = new();
+    private readonly Mat _redMap = new();
+    private readonly Mat _redMapFull = new();
     private readonly Mat _noMap = new();
+    private readonly Mat _red = new();
+    private readonly Mat _redWarped = new();
     private readonly Rect[] _regions = new Rect[4];
     private readonly Mat[] _warped = [new(), new(), new(), new()];
     private readonly Mat[] _lit = [new(), new(), new(), new()];
     private readonly Mat _light = new();
     private readonly Mat _lightColor = new();
-    private readonly Mat _rim = new();
-    private readonly Mat _rimColor = new();
-    private readonly Mat _rimFull = new();
+    private readonly Mat _lightFull = new();
     private readonly Mat _waveLight;
-    private readonly Mat _rimLight;
     private readonly Mat _visible = new();
     private readonly Mat _visibleFull = new();
     private readonly Mat _shaded = new();
     private readonly Mat _sample = new();
-    private readonly Mat _tint = new(3, 3, MatType.CV_32FC1);
+    private readonly Mat _tint = new(3, 4, MatType.CV_32FC1);
 
     private volatile bool _starting = true;
     private bool _ready;
@@ -128,36 +139,29 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     {
         _tracker = new EyeTracker(createEyeLocator);
 
+        // Each cell holds the coordinates of its center, so scaling up interpolates exact pixel coordinates.
         int w = W / Cell, h = H / Cell;
         var xs = new float[w * h];
         var ys = new float[w * h];
         for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)
             {
-                xs[y * w + x] = x * Cell;
-                ys[y * w + x] = y * Cell;
+                xs[y * w + x] = x * Cell + (Cell - 1) / 2f;
+                ys[y * w + x] = y * Cell + (Cell - 1) / 2f;
             }
 
         using (var gx = Mat.FromPixelData(h, w, MatType.CV_32FC1, xs)) _gridX = gx.Clone();
         using (var gy = Mat.FromPixelData(h, w, MatType.CV_32FC1, ys)) _gridY = gy.Clone();
         _ones = new Mat(h, w, MatType.CV_32FC1, Scalar.All(1));
 
-        // Soft blotches, -0.5..0.5, so the rings don't come apart along perfect circles.
-        // Two octaves, at 32 and 16 pixels: finer than that shows the quarter resolution.
-        _noise = new Mat(h, w, MatType.CV_32FC1, Scalar.All(0));
-        using (var seed = new Mat())
-        using (var octave = new Mat())
-            foreach (var (cells, weight) in new[] { (8, 0.55), (4, 0.45) })
-            {
-                seed.Create(h / cells, w / cells, MatType.CV_32FC1);
-                Cv2.Randu(seed, Scalar.All(0), Scalar.All(1));
-                Cv2.Resize(seed, octave, new Size(w, h), 0, 0, InterpolationFlags.Cubic);
-                Cv2.ScaleAdd(octave, weight, _noise, _noise);
-            }
-        Cv2.Normalize(_noise, _noise, -0.5, 0.5, NormTypes.MinMax);
+        // Specks about two pixels across.
+        using (var seed = new Mat(H / 2, W / 2, MatType.CV_32FC1))
+        {
+            Cv2.Randu(seed, Scalar.All(-0.5), Scalar.All(0.5));
+            Cv2.Resize(seed, _grain, new Size(W, H), 0, 0, InterpolationFlags.Linear);
+        }
 
         using (var m = Mat.FromPixelData(3, 1, MatType.CV_32FC1, WaveLight)) _waveLight = m.Clone();
-        using (var m = Mat.FromPixelData(3, 1, MatType.CV_32FC1, RimLight)) _rimLight = m.Clone();
     }
 
     public string Id => "rinnegan";
@@ -205,7 +209,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
 
         float dissolve = (p - DissolveFrom) / DissolveSpan;
         if (dissolve > 0)
-            Dissolve(person, weights, Math.Min(dissolve, 1f));
+            Dissolve(weights, Math.Min(dissolve, 1f));
     }
 
     public void Overlay(Mat output, in TeleportFrame frame)
@@ -267,15 +271,17 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
 
     private void Shade(Mat person, float amount)
     {
+        // Each output channel: keep of itself, plus amount of (base + detail * tint * luma).
         float keep = 1f - amount;
         for (int row = 0; row < 3; row++)
         {
-            float k = amount * ShadowLevel * ShadowTint[row];
+            float k = amount * ShadowDetail * ShadowTint[row];
             for (int col = 0; col < 3; col++)
             {
                 float luma = col switch { 0 => 0.114f, 1 => 0.587f, _ => 0.299f };
                 _tint.Set(row, col, k * luma + (row == col ? keep : 0f));
             }
+            _tint.Set(row, 3, amount * ShadowBase[row]);
         }
 
         using var roi = new Mat(person, Scaled(_body, Cell));
@@ -284,41 +290,35 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     }
 
     /// <summary>
-    /// A dissolve front sweeps out from between the eyes over the body; behind it the shadow comes apart in rings,
-    /// the bands between them first.
+    /// A dissolve front sweeps out from between the eyes behind the wave, timed to cross the farthest part of the
+    /// body as it ends: the shadow fades over a soft edge, rippled and broken into dark specks. Toward the end
+    /// whatever is still left crumbles into specks everywhere at once, so no limb floats on alone.
     /// </summary>
-    private void Dissolve(Mat person, Mat weights, float t)
+    private void Dissolve(Mat weights, float t)
     {
-        // visible = 0.5 + sharpness (lift + bias - (front - radius) / band), clamped to 0..1: a crisp edge that
-        // the bias (rings and noise, within +-spread) keeps behind the front, and that has crossed everything a
-        // band and a bit behind it.
-        const float spread = BandRipple + BandNoise / 2f;
-        const float lift = 0.1f + spread;
-        float band = _wavelength * Band;
-        float front = (_bodyReach + (lift + spread + 0.5f / Sharpness) * band) * t;
+        // visible = 0.5 + (radius - front) / soft + ripple + grain - crumble, clamped to 0..1. The ripple and the
+        // grain stay within +-spread, so the margin keeps everything in place before the front and gone a margin
+        // behind it; the crumble alone takes everything by the end.
+        float soft = Math.Clamp(_wavelength * SoftFactor, MinSoft, MaxSoft);
+        const float spread = BandRipple + Grain / 2f;
+        float margin = (0.5f + spread) * soft;
+        float front = -margin + (_bodyReach + 2 * margin) * MathF.Pow(t, FrontEase);
+        float crumble = (0.5f + spread) * Easing.Smooth((t - CrumbleFrom) / (1f - CrumbleFrom));
 
         using var radius = new Mat(_radius, _body);
         using var bias = new Mat(_bias, _body);
-        Cv2.ScaleAdd(radius, Sharpness / band, bias, _visible);
-        Cv2.Add(_visible, Scalar.All(0.5 + Sharpness * (lift - front / band)), _visible);
+        Cv2.ScaleAdd(radius, 1.0 / soft, bias, _visible);
+        Cv2.Add(_visible, Scalar.All(0.5 - front / soft - crumble), _visible);
 
-        // Clamped after scaling up, so the crisp edge stays smooth.
+        // The grain goes in at full resolution, and the clamp after it, so the specks stay smooth.
         var body = Scaled(_body, Cell);
         Cv2.Resize(_visible, _visibleFull, body.Size, 0, 0, InterpolationFlags.Linear);
-        Clamp(_visibleFull);
+        using var grain = new Mat(_grain, body);
+        Cv2.ScaleAdd(grain, Grain, _visibleFull, _visibleFull);
+        Cv2.Threshold(_visibleFull, _visibleFull, 0, 0, ThresholdTypes.Tozero);
+        Cv2.Threshold(_visibleFull, _visibleFull, 1, 1, ThresholdTypes.Trunc);
         using var bodyWeights = new Mat(weights, body);
         Cv2.Multiply(bodyWeights, _visibleFull, bodyWeights);
-        Clamp(_visible);
-
-        // The edges of what's left glow lavender: (4 v (1 - v))^2 peaks halfway through.
-        _visible.ConvertTo(_rim, MatType.CV_32F, -1.0, 1.0);
-        Cv2.Multiply(_rim, _visible, _rim, 4.0);
-        Cv2.Multiply(_rim, _rim, _rim, 255.0 * Rim);
-        _rim.ConvertTo(_rim, MatType.CV_8U);
-        Cv2.Transform(_rim, _rimColor, _rimLight);
-        Cv2.Resize(_rimColor, _rimFull, body.Size, 0, 0, InterpolationFlags.Linear);
-        using var bodyPixels = new Mat(person, body);
-        Cv2.Add(bodyPixels, _rimFull, bodyPixels);
     }
 
     /// <summary>
@@ -349,6 +349,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         }
 
         // Warped from the untouched frame first, written back after, so the regions don't sample each other.
+        Cv2.ExtractChannel(output, _red, 2);
         for (int i = 0; i < count; i++)
             RippleRegion(output, _regions[i], _warped[i], _lit[i], front, amplitude);
         for (int i = 0; i < count; i++)
@@ -370,11 +371,15 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
 
     private void RippleRegion(Mat output, Rect cells, Mat warped, Mat lit, float front, float amplitude)
     {
-        using var radius = new Mat(_radius, cells);
-        using var unitX = new Mat(_unitX, cells);
-        using var unitY = new Mat(_unitY, cells);
-        using var gridX = new Mat(_gridX, cells);
-        using var gridY = new Mat(_gridY, cells);
+        // A cell of margin around the region, so scaling up interpolates its edges like everywhere else and
+        // neighbouring regions meet without a seam.
+        var padded = new Rect(cells.X - 1, cells.Y - 1, cells.Width + 2, cells.Height + 2) & new Rect(0, 0, W / Cell, H / Cell);
+        using var radius = new Mat(_radius, padded);
+        using var unitX = new Mat(_unitX, padded);
+        using var unitY = new Mat(_unitY, padded);
+        using var gridX = new Mat(_gridX, padded);
+        using var gridY = new Mat(_gridY, padded);
+        using var calm = new Mat(_calm, padded);
 
         // Distance behind the front: ripples decay behind it, and fall off steeply ahead of it.
         radius.ConvertTo(_behind, MatType.CV_32F, -1.0, front);
@@ -388,30 +393,39 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         radius.ConvertTo(_angle, MatType.CV_32F, -MathF.Tau / _wavelength, MathF.Tau * front / _wavelength);
         Cv2.PolarToCart(_envelope, _angle, _cos, _profile);
 
-        // Pushed outward on the crests, pulled in on the troughs.
-        _profile.ConvertTo(_step, MatType.CV_32F, -Bend * _wavelength * amplitude);
-        Cv2.Multiply(_step, unitX, _mapX);
-        Cv2.Add(gridX, _mapX, _mapX);
-        Cv2.Multiply(_step, unitY, _mapY);
-        Cv2.Add(gridY, _mapY, _mapY);
-        Cv2.Merge([_mapX, _mapY], _map);
+        // Pushed outward on the crests, pulled in on the troughs; red a little further, for a hint of dispersion.
+        Cv2.Multiply(_profile, calm, _step, -Bend * _wavelength * amplitude);
+        Displace(gridX, gridY, unitX, unitY, 1f, _map);
+        Displace(gridX, gridY, unitX, unitY, 1f + Chroma, _redMap);
 
-        var area = Scaled(cells, Cell);
+        var area = Scaled(padded, Cell);
+        var inner = new Rect((cells.X - padded.X) * Cell, (cells.Y - padded.Y) * Cell, cells.Width * Cell, cells.Height * Cell);
         Cv2.Resize(_map, _mapFull, area.Size, 0, 0, InterpolationFlags.Linear);
-        Cv2.Remap(output, warped, _mapFull, _noMap, InterpolationFlags.Linear, BorderTypes.Reflect);
+        Cv2.Resize(_redMap, _redMapFull, area.Size, 0, 0, InterpolationFlags.Linear);
+        using (var map = new Mat(_mapFull, inner))
+            Cv2.Remap(output, warped, map, _noMap, InterpolationFlags.Linear, BorderTypes.Reflect);
+        using (var map = new Mat(_redMapFull, inner))
+            Cv2.Remap(_red, _redWarped, map, _noMap, InterpolationFlags.Linear, BorderTypes.Reflect);
+        Cv2.InsertChannel(_redWarped, warped, 2);
 
-        // Light on the crests, strongest on the leading one.
+        // A faint light on the crests, strongest on the leading one.
         Cv2.Threshold(_profile, _light, 0, 0, ThresholdTypes.Tozero);
         Cv2.Multiply(_light, _light, _light, 255.0 * Highlight * amplitude);
         _light.ConvertTo(_light, MatType.CV_8U);
         Cv2.Transform(_light, _lightColor, _waveLight);
-        Cv2.Resize(_lightColor, lit, area.Size, 0, 0, InterpolationFlags.Linear);
+        Cv2.Resize(_lightColor, _lightFull, area.Size, 0, 0, InterpolationFlags.Linear);
+        using (var light = new Mat(_lightFull, inner))
+            light.CopyTo(lit);
     }
 
-    private static void Clamp(Mat values)
+    /// <summary>map = grid + scale * step * unit, as a two-channel map.</summary>
+    private void Displace(Mat gridX, Mat gridY, Mat unitX, Mat unitY, float scale, Mat map)
     {
-        Cv2.Threshold(values, values, 0, 0, ThresholdTypes.Tozero);
-        Cv2.Threshold(values, values, 1, 1, ThresholdTypes.Trunc);
+        Cv2.Multiply(_step, unitX, _mapX, scale);
+        Cv2.Add(gridX, _mapX, _mapX);
+        Cv2.Multiply(_step, unitY, _mapY, scale);
+        Cv2.Add(gridY, _mapY, _mapY);
+        Cv2.Merge([_mapX, _mapY], map);
     }
 
     private static Rect Scaled(Rect cells, int factor) => new(cells.X * factor, cells.Y * factor, cells.Width * factor, cells.Height * factor);
@@ -420,12 +434,11 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private void Measure(Mat weights)
     {
         Cv2.Resize(weights, _sample, new Size(W / Cell, H / Cell), 0, 0, InterpolationFlags.Area);
-        using var inside = new Mat();
-        Cv2.Threshold(_sample, inside, 0.4, 255, ThresholdTypes.Binary);
-        inside.ConvertTo(inside, MatType.CV_8UC1);
+        Cv2.Threshold(_sample, _inside, 0.2, 255, ThresholdTypes.Binary);
+        _inside.ConvertTo(_inside, MatType.CV_8UC1);
 
         var frameCells = new Rect(0, 0, W / Cell, H / Cell);
-        var box = Cv2.BoundingRect(inside);
+        var box = Cv2.BoundingRect(_inside);
         if (box.Width == 0 || box.Height == 0)
         {
             _body = frameCells;
@@ -436,12 +449,12 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         // The eyes sit about halfway down the head, the top fifth of the person; the head is a bit over twice as
         // wide as the distance between them.
         var head = new Rect(box.X, box.Y, box.Width, Math.Max(1, box.Height / 5));
-        using (var headPart = new Mat(inside, head))
+        using (var headPart = new Mat(_inside, head))
         {
             var moments = Cv2.Moments(headPart, true);
             float x = moments.M00 > 0 ? (float)(moments.M10 / moments.M00) + head.X : box.X + box.Width / 2f;
-            int row = Math.Clamp(box.Y + (int)(head.Height * 0.6f), 0, inside.Rows - 1);
-            using var line = inside.Row(row);
+            int row = Math.Clamp(box.Y + (int)(head.Height * 0.6f), 0, _inside.Rows - 1);
+            using var line = _inside.Row(row);
             float headWidth = Cv2.CountNonZero(line) * Cell;
             float distance = Math.Clamp(headWidth * 0.42f, 24f, 220f);
             float y = (row + 0.5f) * Cell;
@@ -461,11 +474,6 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         float farX = Math.Max(_center.X, W - _center.X), farY = Math.Max(_center.Y, H - _center.Y);
         _reach = MathF.Sqrt(farX * farX + farY * farY) + 2 * _wavelength;
 
-        var body = Scaled(_body, Cell);
-        float bodyX = Math.Max(Math.Abs(body.Left - _center.X), Math.Abs(body.Right - _center.X));
-        float bodyY = Math.Max(Math.Abs(body.Top - _center.Y), Math.Abs(body.Bottom - _center.Y));
-        _bodyReach = MathF.Sqrt(bodyX * bodyX + bodyY * bodyY);
-
         using var dx = new Mat();
         using var dy = new Mat();
         using var safe = new Mat();
@@ -476,12 +484,39 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         Cv2.Divide(dx, safe, _unitX);
         Cv2.Divide(dy, safe, _unitY);
 
-        // Dissolve bias: rings a wavelength apart, roughened by the noise, scaled to the edge's sharpness.
+        // How far the dissolve has to go: to the farthest bit of the person, so nothing is left over at the end.
+        _bodyReach = 0;
+        if (Cv2.CountNonZero(_inside) > 0)
+        {
+            Cv2.MinMaxLoc(_radius, out _, out double farthest, out _, out _, _inside);
+            _bodyReach = (float)farthest + Cell;
+        }
+        if (_bodyReach <= 0)
+        {
+            var body = Scaled(_body, Cell);
+            float bodyX = Math.Max(Math.Abs(body.Left - _center.X), Math.Abs(body.Right - _center.X));
+            float bodyY = Math.Max(Math.Abs(body.Top - _center.Y), Math.Abs(body.Bottom - _center.Y));
+            _bodyReach = MathF.Sqrt(bodyX * bodyX + bodyY * bodyY);
+        }
+
+        // The wave leaves the eyes themselves still: no bending within an eye distance or so of their middle.
+        float still = eyes.Distance * StillCore;
+        _radius.ConvertTo(_calm, MatType.CV_32F, 1.0 / still, -0.5);
+        Cv2.Threshold(_calm, _calm, 0, 0, ThresholdTypes.Tozero);
+        Cv2.Threshold(_calm, _calm, 1, 1, ThresholdTypes.Trunc);
+        using (var squared = new Mat())
+        {
+            Cv2.Multiply(_calm, _calm, squared);
+            _calm.ConvertTo(_calm, MatType.CV_32F, -2.0, 3.0);
+            Cv2.Multiply(_calm, squared, _calm);
+        }
+
+        // Dissolve bias: rings a wavelength apart.
         using var angle = new Mat();
         using var sin = new Mat();
         _radius.ConvertTo(angle, MatType.CV_32F, MathF.Tau / _wavelength);
         Cv2.PolarToCart(_ones, angle, _bias, sin);
-        Cv2.AddWeighted(_bias, BandRipple * Sharpness, _noise, BandNoise * Sharpness, 0, _bias);
+        _bias.ConvertTo(_bias, MatType.CV_32F, BandRipple);
     }
 
     private static Point2f Lerp(Point2f from, Point2f to, float amount) =>
@@ -497,10 +532,10 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         _tracker.Dispose();
         foreach (var mat in _warped.Concat(_lit))
             mat.Dispose();
-        foreach (var mat in new[] { _gridX, _gridY, _ones, _noise, _radius, _unitX, _unitY, _bias, _behind, _ahead, _envelope,
-                                    _angle, _cos, _profile, _step, _mapX, _mapY, _map, _mapFull, _noMap, _light, _lightColor,
-                                    _rim, _rimColor, _rimFull, _waveLight, _rimLight, _visible, _visibleFull, _shaded,
-                                    _sample, _tint })
+        foreach (var mat in new[] { _gridX, _gridY, _ones, _inside, _radius, _unitX, _unitY, _bias, _calm, _grain, _behind, _ahead,
+                                    _envelope, _angle, _cos, _profile, _step, _mapX, _mapY, _map, _mapFull, _redMap,
+                                    _redMapFull, _noMap, _red, _redWarped, _light, _lightColor, _lightFull, _waveLight,
+                                    _visible, _visibleFull, _shaded, _sample, _tint })
             mat.Dispose();
     }
 }
