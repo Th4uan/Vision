@@ -46,6 +46,7 @@ public sealed class IzanagiTeleportStyle : ITeleportStyle
     private readonly Mat _mapX = new(H, W, MatType.CV_32FC1, Scalar.All(0));
     private readonly Mat _mapY = new(H, W, MatType.CV_32FC1, Scalar.All(0));
     private readonly Mat _fadeMap = new(H, W, MatType.CV_32FC1, Scalar.All(0));
+    private readonly Mat _fadeSoft = new();
     private readonly Mat _crackColor = new(H, W, MatType.CV_8UC3, Scalar.All(0));
     private readonly Mat _crackAlpha = new(H, W, MatType.CV_32FC1, Scalar.All(0));
     private readonly Mat _crackDistance = new(H, W, MatType.CV_32FC1, Scalar.All(0));
@@ -294,8 +295,9 @@ public sealed class IzanagiTeleportStyle : ITeleportStyle
 
         Cv2.Remap(person, color, mapX, mapY, InterpolationFlags.Linear, BorderTypes.Constant, Scalar.All(0));
         Cv2.Remap(weights, alpha, mapX, mapY, InterpolationFlags.Linear, BorderTypes.Constant, Scalar.All(0));
-        Cv2.Blur(fadeMap, fadeMap, new Size(3, 3));
-        Cv2.Multiply(alpha, fadeMap, alpha);
+        // Into its own Mat: blurring a region of a larger Mat in place reads garbage with OpenCV's KleidiCV HAL on arm64.
+        Cv2.Blur(fadeMap, _fadeSoft, new Size(3, 3));
+        Cv2.Multiply(alpha, _fadeSoft, alpha);
 
         // Free shards darken toward red and black, and catch the light now and then as they turn.
         color.ConvertTo(color, -1, 1.0 - red, 0);
@@ -510,7 +512,7 @@ public sealed class IzanagiTeleportStyle : ITeleportStyle
 
     public void Dispose()
     {
-        foreach (var mat in new[] { _ids, _mapX, _mapY, _fadeMap, _glint3, _crackColor, _crackAlpha, _crackDistance, _crackGate, _crackInverse, _warpColor, _warpAlpha, _vignette,
+        foreach (var mat in new[] { _ids, _mapX, _mapY, _fadeMap, _fadeSoft, _glint3, _crackColor, _crackAlpha, _crackDistance, _crackGate, _crackInverse, _warpColor, _warpAlpha, _vignette,
                                     _shimmer, _shimmerInverse, _shimmerSolid, _sample })
             mat.Dispose();
     }
