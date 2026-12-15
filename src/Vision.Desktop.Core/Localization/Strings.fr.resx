@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Démarrage...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Téléportation avec le style choisi (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Choisissez un arrière-plan personnalisé pour utiliser la téléportation</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>Capturez la pièce vide pour vous téléporter sans arrière-plan</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>L'image a changé depuis la capture de la pièce vide : capturez-la à nouveau</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Impossible de modifier le démarrage automatique : {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Carte graphique (recommandé)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processeur (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Réinitialiser l'image</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Téléportation (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Ajouter un arrière-plan...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Fonctionne avec un arrière-plan personnalisé. Raccourci : T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Fonctionne avec un arrière-plan personnalisé ou la pièce vide capturée. Raccourci : T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspiré de {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Couleur du rayon</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projet sur GitHub</value></data>
@@ -174,4 +175,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nouvelle version de Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – téléportation depuis n'importe quelle application</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision a été mis à jour vers la version {0}.</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Capturer la pièce vide</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Sortez du cadre… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Pièce vide capturée : la téléportation fonctionne désormais sans arrière-plan</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Impossible de capturer la pièce vide : la source vidéo n'envoie pas d'image</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Impossible d'enregistrer la pièce vide : {0}</value></data>
 </root>

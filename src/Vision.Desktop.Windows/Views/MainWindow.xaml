@@ -308,6 +308,8 @@
                                    Text="{loc:T Ui.TeleportInfo}" />
 
                         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                            <Button Content="{Binding Room.CaptureLabel}" Style="{StaticResource SecondaryButton}"
+                                    Margin="4,0,4,8" HorizontalAlignment="Left" Command="{Binding Room.CaptureCommand}" />
                             <CheckBox Content="{loc:T Gesture.Enable}" Style="{StaticResource PanelCheckBox}"
                                       IsChecked="{Binding GestureTeleportEnabled}" />
                             <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,0"

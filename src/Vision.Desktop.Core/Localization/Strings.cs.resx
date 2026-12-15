@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Spouštění...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleport ve zvoleném stylu (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Pro teleport zvolte vlastní pozadí</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>Pro teleport bez pozadí zachyťte prázdnou místnost</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Obraz se od zachycení prázdné místnosti změnil – zachyťte ji znovu</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Automatické spuštění nelze změnit: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Grafická karta (doporučeno)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Obnovit obraz</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleport (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Přidat pozadí...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastním pozadím. Zkratka: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastním pozadím nebo se zachycenou prázdnou místností. Zkratka: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirováno: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Barva paprsku</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHubu</value></data>
@@ -174,4 +175,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nová verze Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleport z libovolné aplikace</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision byl aktualizován na verzi {0}.</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Zachytit prázdnou místnost</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Odejděte ze záběru… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Prázdná místnost zachycena – teleport teď funguje i bez pozadí</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Prázdnou místnost nelze zachytit – zdroj videa neposílá obraz</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Prázdnou místnost nelze uložit: {0}</value></data>
 </root>

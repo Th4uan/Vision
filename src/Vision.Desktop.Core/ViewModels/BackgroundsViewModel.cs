@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using Vision.Desktop.Core.Backgrounds;
+using Vision.Desktop.Core.Rooms;
 using Vision.Desktop.Core.Segmentation;
 using Vision.Desktop.Core.Services;
 using Vision.Desktop.Core.Settings;
@@ -34,12 +35,14 @@ public sealed partial class BackgroundsViewModel(
             if (!SetProperty(ref field, value)) return;
 
             OnPropertyChanged(nameof(IsBlurSelected));
+            OnPropertyChanged(nameof(TeleportAvailability));
             if (!_suppressApply)
                 _ = ApplyAsync(value ?? BackgroundItem.None);
         }
     }
 
-    public bool IsActive => _compositor is not null && SelectedItem is { IsImage: true };
+    public TeleportAvailability TeleportAvailability =>
+        Availability(SelectedItem ?? BackgroundItem.None, pipeline.HasBackgroundCompositor, pipeline.RoomState);
 
     public bool IsBlurSelected => SelectedItem is { IsBlur: true };
 
@@ -77,7 +80,42 @@ public sealed partial class BackgroundsViewModel(
     public void Reset()
     {
         SelectWithoutApplying(BackgroundItem.None);
-        OnPropertyChanged(nameof(IsActive));
+        OnPropertyChanged(nameof(TeleportAvailability));
+    }
+
+    /// <summary>
+    /// Teleport needs the model and something to show where the person was: the chosen image or video, or else
+    /// the empty room of the video source.
+    /// </summary>
+    internal static TeleportAvailability Availability(BackgroundItem selected, bool modelRunning, RoomState room) =>
+        (selected.IsImage, room) switch
+        {
+            (false, RoomState.Missing) => TeleportAvailability.NeedsRoom,
+            (false, RoomState.Stale) => TeleportAvailability.RoomChanged,
+            _ => modelRunning ? TeleportAvailability.Ready : TeleportAvailability.LoadingModel,
+        };
+
+    /// <summary>
+    /// Follows the empty room of the video source: with No background the model is loaded only while there is one.
+    /// </summary>
+    public async Task ApplyRoomAsync()
+    {
+        await _applyLock.WaitAsync();
+        try
+        {
+            if (SelectedItem is null or { IsNone: true })
+                await UseNoBackgroundAsync();
+        }
+        catch (Exception ex)
+        {
+            pipeline.SetBackgroundCompositor(null);
+            StatusChanged?.Invoke(Loc.T("Backgrounds.SetFailed", ex.Message));
+        }
+        finally
+        {
+            OnPropertyChanged(nameof(TeleportAvailability));
+            _applyLock.Release();
+        }
     }
 
     [RelayCommand]
@@ -105,8 +143,7 @@ public sealed partial class BackgroundsViewModel(
         {
             if (item.IsNone)
             {
-                pipeline.SetBackgroundCompositor(null);
-                _compositor?.ReplaceBackground(null)?.Dispose();
+                await UseNoBackgroundAsync();
                 Save(null);
                 StatusChanged?.Invoke(Loc.T("Backgrounds.Off"));
                 return;
@@ -116,12 +153,9 @@ public sealed partial class BackgroundsViewModel(
 
             if (item.IsBlur)
             {
-                _compositor!.ReplaceBackground(null)?.Dispose();
-                _compositor.BlurStrength = settings.BlurStrength;
-                pipeline.Teleport.Reset();
-                pipeline.SetBackgroundCompositor(_compositor);
+                ComposeWithoutBackground(settings.BlurStrength);
                 Save(BlurKey);
-                StatusChanged?.Invoke(Loc.T("Backgrounds.BlurActive", _compositor.Provider));
+                StatusChanged?.Invoke(Loc.T("Backgrounds.BlurActive", _compositor!.Provider));
                 return;
             }
 
@@ -138,15 +172,44 @@ public sealed partial class BackgroundsViewModel(
         }
         catch (Exception ex)
         {
-            pipeline.SetBackgroundCompositor(null);
+            if (_compositor is not null && pipeline.Room is not null)
+                ComposeWithoutBackground(blurStrength: 0);
+            else
+                pipeline.SetBackgroundCompositor(null);
             SelectWithoutApplying(BackgroundItem.None);
             StatusChanged?.Invoke(Loc.T("Backgrounds.SetFailed", ex.Message));
         }
         finally
         {
-            OnPropertyChanged(nameof(IsActive));
+            OnPropertyChanged(nameof(TeleportAvailability));
             _applyLock.Release();
         }
+    }
+
+    /// <summary>
+    /// No background: the camera frame as it is, composed only while teleporting over the empty room, so the
+    /// model is loaded only when there is one.
+    /// </summary>
+    private async Task UseNoBackgroundAsync()
+    {
+        if (pipeline.Room is null)
+        {
+            pipeline.SetBackgroundCompositor(null);
+            _compositor?.ReplaceBackground(null)?.Dispose();
+            return;
+        }
+
+        await EnsureCompositorAsync(announce: false);
+        ComposeWithoutBackground(blurStrength: 0);
+    }
+
+    /// <summary>Composes without an image or video: blurred behind the person, or not at all when <paramref name="blurStrength"/> is 0.</summary>
+    private void ComposeWithoutBackground(int blurStrength)
+    {
+        _compositor!.ReplaceBackground(null)?.Dispose();
+        _compositor.BlurStrength = blurStrength;
+        pipeline.Teleport.Reset();
+        pipeline.SetBackgroundCompositor(_compositor);
     }
 
     public async Task ReloadModelAsync()
@@ -163,9 +226,11 @@ public sealed partial class BackgroundsViewModel(
             _applyLock.Release();
         }
 
-        OnPropertyChanged(nameof(IsActive));
+        OnPropertyChanged(nameof(TeleportAvailability));
         if (SelectedItem is { IsNone: false } item)
             await ApplyAsync(item);
+        else
+            await ApplyRoomAsync();
     }
 
     private void SelectWithoutApplying(BackgroundItem item)
@@ -188,13 +253,15 @@ public sealed partial class BackgroundsViewModel(
         _applyLock.Dispose();
     }
 
-    private async Task EnsureCompositorAsync()
+    private async Task EnsureCompositorAsync(bool announce = true)
     {
         if (_compositor is not null) return;
 
-        StatusChanged?.Invoke(Loc.T("Backgrounds.LoadingModel"));
+        if (announce)
+            StatusChanged?.Invoke(Loc.T("Backgrounds.LoadingModel"));
         var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel, settings.UseGpu));
         _compositor = new BackgroundCompositor(matter);
-        StatusChanged?.Invoke(Loc.T("Backgrounds.ModelReady", _compositor.Provider));
+        if (announce)
+            StatusChanged?.Invoke(Loc.T("Backgrounds.ModelReady", _compositor.Provider));
     }
 }

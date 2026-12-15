@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Avvio in corso...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teletrasporto con lo stile scelto (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Scegli uno sfondo personalizzato per usare il teletrasporto</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>Acquisisci la stanza vuota per teletrasportarti senza sfondo</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>L'immagine è cambiata dall'acquisizione della stanza vuota: acquisiscila di nuovo</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Impossibile modificare l'avvio automatico: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Scheda grafica (consigliato)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processore (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Ripristina immagine</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teletrasporto (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Aggiungi sfondo...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funziona con uno sfondo personalizzato. Scorciatoia: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funziona con uno sfondo personalizzato o con la stanza vuota acquisita. Scorciatoia: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Ispirato a {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Colore del raggio</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Progetto su GitHub</value></data>
@@ -174,4 +175,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nuova versione di Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teletrasporto da qualsiasi app</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision è stato aggiornato alla versione {0}.</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Acquisisci la stanza vuota</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Esci dall'inquadratura… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Stanza vuota acquisita: ora puoi teletrasportarti anche senza sfondo</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Impossibile acquisire la stanza vuota: la sorgente video non invia immagini</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Impossibile salvare la stanza vuota: {0}</value></data>
 </root>

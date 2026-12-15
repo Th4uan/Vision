@@ -6,6 +6,7 @@ using Vision.Desktop.Core.Video;
 
 namespace Vision.Desktop.Core.Tests;
 
+[Collection(LocalizationCollection.Name)]
 public class HeadlessPipelineTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "vision-headless-" + Guid.NewGuid().ToString("N"));

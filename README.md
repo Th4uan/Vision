@@ -98,7 +98,7 @@ On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux.
-- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
+- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it. With a custom background you vanish into it; with **No background** or **Blur**, click **Capture empty room** there first and step out of the frame during the 3-second countdown: Vision keeps that picture of the room per video source (in the `Rooms` folder next to the settings) and shows it, blurred for **Blur**, where you were. The background removal model only runs during the effect with **No background**. Capture the room again after rotating, mirroring or reframing the picture. You can also turn on **Trigger with hand gesture** there and choose the gesture.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready, missing or has an error (Windows also shows when it is in use).
 

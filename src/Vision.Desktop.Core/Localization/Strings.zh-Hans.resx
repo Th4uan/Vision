@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>正在启动...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>使用所选样式传送 (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>请选择自定义背景以使用传送</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>拍摄空房间后，即可在无背景时传送</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>拍摄空房间后画面已改变，请重新拍摄</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>无法更改开机自启: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>显卡 (推荐)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>处理器 (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>重置画面</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>传送 (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>添加背景...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需配合自定义背景使用。快捷键: T。</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需配合自定义背景或已拍摄的空房间使用。快捷键: T。</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>灵感来源: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光束颜色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub 项目</value></data>
@@ -174,4 +175,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision 新版本</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – 在任意应用中传送</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision 已更新到 {0} 版本。</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>拍摄空房间</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>请离开画面… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>已拍摄空房间，现在无需背景也能传送</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>无法拍摄空房间：视频源没有画面</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>无法保存空房间: {0}</value></data>
 </root>
