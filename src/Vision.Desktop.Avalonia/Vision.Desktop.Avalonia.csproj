@@ -52,4 +52,21 @@
     </None>
   </ItemGroup>
 
+  <!-- macOS only: a small C API over AVFoundation (cameras), CoreMediaIO (OBS virtual camera) and
+       ServiceManagement (open at login). It needs the Xcode Command Line Tools, not full Xcode. -->
+  <PropertyGroup>
+    <NativeLibraryPath>$(MSBuildProjectDirectory)/$(BaseIntermediateOutputPath)libvisionmac.dylib</NativeLibraryPath>
+  </PropertyGroup>
+
+  <Target Name="BuildNativeLibrary" BeforeTargets="AssignTargetPaths"
+          Inputs="Mac\Native\visionmac.m" Outputs="$(NativeLibraryPath)"
+          Condition="'$(TargetIsMac)' == 'true' And $([MSBuild]::IsOSPlatform('OSX'))">
+    <MakeDir Directories="$(BaseIntermediateOutputPath)" />
+    <Exec Command="clang -dynamiclib -arch arm64 -mmacosx-version-min=13.0 -O2 -fobjc-arc -fvisibility=hidden -framework AVFoundation -framework Accelerate -framework CoreMedia -framework CoreVideo -framework CoreMediaIO -framework Foundation -framework ServiceManagement -install_name @rpath/libvisionmac.dylib &quot;$(MSBuildProjectDirectory)/Mac/Native/visionmac.m&quot; -o &quot;$(NativeLibraryPath)&quot;" />
+  </Target>
+
+  <ItemGroup Condition="'$(TargetIsMac)' == 'true' And $([MSBuild]::IsOSPlatform('OSX'))">
+    <None Include="$(NativeLibraryPath)" Link="libvisionmac.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
