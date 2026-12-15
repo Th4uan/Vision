@@ -10,22 +10,58 @@ using Vision.Desktop.Core.Localization;
 
 namespace Vision.Desktop.Core.Networking;
 
-public sealed class FrameReceiver(int port) : IDisposable
+/// <summary>Accepts the phone's video stream on the first free TCP port of a list.</summary>
+public sealed class FrameReceiver : IDisposable
 {
+    private readonly IReadOnlyList<int> _ports;
     private readonly CancellationTokenSource _cts = new();
     private TcpListener? _listener;
+
+    public FrameReceiver(int port) : this([port])
+    {
+    }
+
+    /// <param name="ports">Ports to try in order. 0 lets the system choose, so a list ending in 0 always succeeds.</param>
+    public FrameReceiver(IReadOnlyList<int> ports)
+    {
+        if (ports.Count == 0)
+            throw new ArgumentException("At least one port is required.", nameof(ports));
+        _ports = ports;
+    }
 
     public event Action<byte[], int>? FrameReceived;
     public event Action<string>? StatusChanged;
     public event Action? Connected;
     public event Action? Disconnected;
 
+    /// <summary>The port in use after <see cref="Start"/>. The phone learns it from the discovery reply.</summary>
+    public int Port { get; private set; }
+
+    /// <exception cref="SocketException">None of the ports could be used.</exception>
     public void Start()
     {
-        _listener = new TcpListener(IPAddress.Any, port);
-        _listener.Start();
+        _listener = Listen();
+        Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
         _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
-        StatusChanged?.Invoke(Loc.T("Phone.WaitingPort", port));
+        StatusChanged?.Invoke(Loc.T("Phone.WaitingPort", Port));
+    }
+
+    private TcpListener Listen()
+    {
+        for (int i = 0; ; i++)
+        {
+            var listener = new TcpListener(IPAddress.Any, _ports[i]);
+            try
+            {
+                listener.Start();
+                return listener;
+            }
+            catch (SocketException) when (i < _ports.Count - 1)
+            {
+                // In use, for example by AirPlay Receiver on macOS: try the next one.
+                listener.Dispose();
+            }
+        }
     }
 
     private async Task AcceptLoopAsync(CancellationToken ct)

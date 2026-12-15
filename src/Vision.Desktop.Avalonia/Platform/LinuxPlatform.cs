@@ -8,6 +8,7 @@ using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.VirtualCam;
 using Vision.Desktop.Core.Platform;
+using Vision.Protocol;
 
 namespace Vision.Desktop.Avalonia.Platform;
 
@@ -20,6 +21,10 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
     public bool IsStartupEnabled => StartupService.IsEnabled;
 
     public string TeleportHotkeyText => X11GlobalHotkey.Text;
+
+    public IReadOnlyList<int> FramePorts { get; } = [Ports.Frames];
+
+    public bool RetryVirtualCamera => false;
 
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 
