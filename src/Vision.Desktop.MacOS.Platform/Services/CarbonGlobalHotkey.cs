@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 using Vision.Desktop.Core.Platform;
@@ -10,7 +11,8 @@ namespace Vision.Desktop.MacOS.Platform.Services;
 /// ⌃⌥⇧T system-wide via Carbon <c>RegisterEventHotKey</c>, which needs no Accessibility permission.
 /// Call <see cref="TrySetEnabled"/> and <see cref="Dispose"/> on the main (UI) thread: the Carbon event
 /// APIs aren't thread-safe, and presses are delivered by the main run loop that the UI framework runs.
-/// <see cref="Pressed"/> is raised on the main thread.
+/// <see cref="Pressed"/> is raised on the main thread (narrower than <see cref="IGlobalHotkey"/> promises); an
+/// exception thrown by a subscriber is traced and swallowed, since it can't unwind through the native callback.
 /// </summary>
 public sealed unsafe class CarbonGlobalHotkey : IGlobalHotkey
 {
@@ -83,7 +85,20 @@ public sealed unsafe class CarbonGlobalHotkey : IGlobalHotkey
         if (status != NoErr || id != new EventHotKeyId(Signature, HotKeyNumber))
             return EventNotHandledErr;
 
-        (GCHandle.FromIntPtr(userData).Target as CarbonGlobalHotkey)?.Pressed?.Invoke();
+        (GCHandle.FromIntPtr(userData).Target as CarbonGlobalHotkey)?.RaisePressed();
         return NoErr;
+    }
+
+    internal void RaisePressed()
+    {
+        try
+        {
+            Pressed?.Invoke();
+        }
+        catch (Exception ex)
+        {
+            // An exception escaping an [UnmanagedCallersOnly] method terminates the process.
+            Trace.TraceError($"Global hotkey handler failed: {ex}");
+        }
     }
 }
