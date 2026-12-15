@@ -118,7 +118,7 @@ What differs from Windows:
 - **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 13 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
 - **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720, 30 fps) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
 - **Local cameras**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` with enumeration from `/sys/class/video4linux`, excluding the virtual "Vision" device and Softcam nodes as well as metadata nodes (`index != 0`). OpenCV returns BGR24, which the pipeline consumes through `FramePipeline.SubmitBgr`.
-- **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line reports the active provider (`CUDA` or `CPU`, `DirectML` on Windows).
+- **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line shows which one is active (`GPU` or `CPU`).
 - **Start with system**: writes `~/.config/autostart/vision.desktop` (XDG autostart) with `Exec` pointing at the running app, instead of the Windows `HKCU\...\Run` registry key.
 - **Settings and backgrounds**: `~/.config/Vision/settings.json` and `~/.config/Vision/Backgrounds` (via `SpecialFolder.ApplicationData`).
 - **Firewall**: open TCP 5000 (frames) and UDP 5001 (discovery) through ufw or firewalld; Windows installer does this automatically.
@@ -142,7 +142,7 @@ Optional CUDA matting build (uses `Microsoft.ML.OnnxRuntime.Gpu` instead of the 
 dotnet build src/Vision.Desktop.Linux/Vision.Desktop.Linux.csproj -p:UseOnnxCuda=true
 ```
 
-If CUDA is unavailable at runtime, Vision logs the active provider as `CPU` in the status line and keeps working.
+If CUDA is unavailable at runtime, Vision shows `CPU` in the status line and keeps working.
 
 Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, sends a JPEG using the same `FrameWriter` protocol as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes a 1280x720 PNG:
 
@@ -241,9 +241,9 @@ sudo firewall-cmd --list-ports
 
 The macOS head (`src/Vision.Desktop.MacOS`) runs the same Avalonia UI as Linux, with AVFoundation cameras, a Carbon ⌃⌥⇧T global shortcut and a per-user LaunchAgent for **Start with system** (`src/Vision.Desktop.MacOS.Platform`).
 
-- **Virtual camera**: Vision pushes its output into the sink stream of a CoreMediaIO camera extension. Its own extension ("Vision", `native/macos`) can only be activated from an app signed with a paid Apple Developer account, so in practice Vision uses **OBS Virtual Camera**: install [OBS Studio](https://obsproject.com), click **Start Virtual Camera** once so macOS activates its extension, then quit OBS. In Zoom, Teams, Discord or FaceTime choose "OBS Virtual Camera".
+- **Virtual camera**: Vision pushes its output into the sink stream of a CoreMediaIO camera extension. Its own extension ("Vision", `native/macos`) can only be activated from an app signed with a paid Apple Developer account, so in practice Vision uses **OBS Virtual Camera**: install [OBS Studio](https://obsproject.com), click **Start Virtual Camera** once so macOS activates its extension, then quit OBS. Vision looks for the camera only at startup, so restart Vision after installing OBS and starting its virtual camera. In Zoom, Teams, Discord or FaceTime choose "OBS Virtual Camera".
 - **Phone port**: the AirPlay Receiver holds TCP 5000, so Vision listens on the next free port (usually 5002) and announces it through discovery on UDP 5001; the status bar shows the port. On macOS 15 the first discovery from the phone asks for **Local Network** access.
-- **Permissions**: the computer camera needs System Settings → Privacy & Security → **Camera**.
+- **Permissions**: the computer camera needs System Settings → Privacy & Security → **Camera**. macOS ties these grants (Camera and Local Network) to the app's code signature, and an ad-hoc signature changes with every build, so each rebuilt Vision.app asks again.
 - **Settings and backgrounds**: `~/Library/Application Support/Vision`.
 
 Build, test and run from source (.NET 10 SDK and the Command Line Tools, no Xcode needed):
@@ -259,6 +259,12 @@ Build the app bundle (optionally a disk image) into `artifacts/macos/`:
 ```bash
 bash scripts/macos/build-app.sh          # artifacts/macos/Vision.app
 bash scripts/macos/build-app.sh --dmg    # also artifacts/macos/Vision-<version>-arm64.dmg
+```
+
+To share the app as a zip, create it with `ditto`, which keeps the code signature that lives in extended attributes of the non-Mach-O files in `Contents/MacOS`. A plain `zip` drops those attributes and the unpacked app reports "Vision is damaged":
+
+```bash
+ditto -c -k --keepParent artifacts/macos/Vision.app Vision-arm64.zip
 ```
 
 A copy of Vision.app that was downloaded (or copied from the DMG on another Mac) is quarantined, and Gatekeeper refuses ad-hoc signed apps ("Vision is damaged" or "cannot be verified"). Remove the quarantine flag after copying it to Applications:
