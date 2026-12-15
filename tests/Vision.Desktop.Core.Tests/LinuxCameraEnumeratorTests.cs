@@ -70,4 +70,12 @@ public class LinuxCameraEnumeratorTests : IDisposable
     {
         Assert.Throws<ArgumentException>(() => LinuxCameraEnumerator.ParseDeviceIndex("/dev/videoX"));
     }
+
+    [Fact]
+    public async Task LinuxLocalCamera_StartAsync_RejectsInvalidIdBeforeOpening()
+    {
+        await using var camera = new LinuxLocalCamera();
+
+        await Assert.ThrowsAsync<ArgumentException>(() => camera.StartAsync("/dev/videoX"));
+    }
 }
