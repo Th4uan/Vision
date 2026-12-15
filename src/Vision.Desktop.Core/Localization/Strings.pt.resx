@@ -137,9 +137,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Iniciar com o sistema</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>No Teams, Zoom, Discord ou OBS, escolha a câmera virtual “Vision” (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Sem imagem? Verifique se seu usuário está no grupo video e se outro aplicativo não está usando a câmera.</value></data>
-  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>Câmera virtual ausente — instale o OBS Studio e inicie a câmera virtual dele uma vez (veja o README)</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>Câmera virtual ausente — instale o OBS Studio e inicie a câmera virtual dele uma vez; depois reinicie o Vision (veja o README)</value></data>
   <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>No Zoom, Teams, Discord ou FaceTime, escolha a câmera “OBS Virtual Camera”. O OBS não precisa estar aberto.</value></data>
   <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>Sem imagem? Permita o Vision em Ajustes do Sistema → Privacidade e Segurança → Câmera.</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>O celular se conecta pela porta TCP {0} (a detecção usa UDP 5001). No macOS, a porta 5000 é usada pelo Receptor AirPlay, então o Vision escolhe a próxima porta livre.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Ativar com gesto da mão (segure ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Sinal de paz (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Palma aberta (🖐️)</value></data>

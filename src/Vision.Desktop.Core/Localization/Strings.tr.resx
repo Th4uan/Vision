@@ -137,6 +137,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Sistem ile başlat</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision” sanal kamerasını (v4l2loopback) seçin.</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Görüntü yok mu? Kullanıcınızın video grubunda olduğundan ve başka bir uygulamanın kamerayı kullanmadığından emin olun.</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>Sanal kamera eksik — OBS Studio'yu yükleyin, sanal kamerasını bir kez başlatın, ardından Vision'ı yeniden başlatın (README dosyasına bakın)</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>Zoom, Teams, Discord veya FaceTime içinde “OBS Virtual Camera” kamerasını seçin. OBS'nin açık olması gerekmez.</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>Görüntü yok mu? Sistem Ayarları → Gizlilik ve Güvenlik → Kamera bölümünde Vision'a izin verin.</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>Telefon TCP {0} portu üzerinden bağlanır (keşif UDP 5001 kullanır). macOS'te 5000 portunu AirPlay Alıcısı kullandığı için Vision bir sonraki boş portu seçer.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>El hareketiyle tetikle (~0,5 sn tut)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Zafer işareti (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Açık avuç içi (🖐️)</value></data>

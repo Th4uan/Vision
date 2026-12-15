@@ -137,6 +137,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>システムとともに起動</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Teams、Zoom、Discord、OBS で「Vision」仮想カメラ（v4l2loopback）を選択してください。</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>映像が出ない場合は、ユーザーが video グループに属し、他のアプリがカメラを使用していないか確認してください。</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>仮想カメラが見つかりません — OBS Studio をインストールして仮想カメラを一度開始し、Vision を再起動してください（README 参照）</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>Zoom、Teams、Discord、FaceTime で「OBS Virtual Camera」カメラを選択してください。OBS 自体を開いておく必要はありません。</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>映像が出ない場合は、システム設定 → プライバシーとセキュリティ → カメラ で Vision を許可してください。</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>スマートフォンは TCP ポート {0} で接続します（検出には UDP 5001 を使用）。macOS ではポート 5000 を AirPlay レシーバーが使用するため、Vision は次の空いているポートを選びます。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>ハンドジェスチャーで発動（約0.5秒保持）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>ピースサイン (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>開いた手のひら (🖐️)</value></data>
