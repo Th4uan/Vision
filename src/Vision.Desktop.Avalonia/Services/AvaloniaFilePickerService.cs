@@ -4,7 +4,7 @@ using Avalonia.Platform.Storage;
 using Vision.Desktop.Core.Backgrounds;
 using Vision.Desktop.Core.Services;
 
-namespace Vision.Desktop.Linux.Services;
+namespace Vision.Desktop.Avalonia.Services;
 
 public sealed class AvaloniaFilePickerService(Window owner) : IFilePickerService
 {

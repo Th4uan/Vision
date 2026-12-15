@@ -7,7 +7,7 @@ using Avalonia.Platform;
 using Vision.Desktop.Core.Video;
 using Vision.Desktop.Core.Platform;
 
-namespace Vision.Desktop.Linux.Platform;
+namespace Vision.Desktop.Avalonia.Platform;
 
 public sealed class AvaloniaPreviewSurface(Action updated) : IPreviewSurface
 {
