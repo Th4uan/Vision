@@ -16,15 +16,23 @@ public sealed class MacCameraPermissionTests(ITestOutputHelper output)
     }
 
     // Exercises the completion block. Only runs once the user has decided, so it never shows the TCC prompt.
-    [MacFact]
+    [CameraAccessDecidedFact]
     public async Task RequestAccessAsync_ReportsStoredDecision()
     {
         var status = MacCameraPermission.Status;
-        if (status == CameraAuthorizationStatus.NotDetermined)
-            return;
 
         bool granted = await MacCameraPermission.RequestAccessAsync().WaitAsync(TimeSpan.FromSeconds(5));
 
         Assert.Equal(status == CameraAuthorizationStatus.Authorized, granted);
     }
+}
+
+/// <summary>Runs only on macOS once the Camera permission was granted or denied, so the TCC prompt never appears.</summary>
+public sealed class CameraAccessDecidedFactAttribute : FactAttribute
+{
+    public CameraAccessDecidedFactAttribute() =>
+        Skip = MacOnly.SkipReason ??
+            (MacCameraPermission.Status == CameraAuthorizationStatus.NotDetermined
+                ? "Camera permission not decided yet for the process running the tests."
+                : null);
 }

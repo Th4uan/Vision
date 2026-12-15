@@ -9,13 +9,12 @@ namespace Vision.Desktop.MacOS.Platform.Tests.VirtualCam;
 
 /// <summary>
 /// End-to-end check: frames pushed into the OBS sink come back out of "OBS Virtual Camera" when read as an
-/// ordinary AVFoundation consumer. Opt-in (VISION_VIRTUALCAM_READBACK=1) because reading a camera needs the
-/// macOS Camera permission for the terminal that runs the tests.
+/// ordinary AVFoundation consumer. Opt-in (<see cref="ObsVirtualCameraReadbackFactAttribute.OptInVariable"/>=1)
+/// because reading a camera needs the macOS Camera permission for the terminal that runs the tests.
 /// </summary>
 [Collection(ObsVirtualCameraCollection.Name)]
 public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
 {
-    private const string OptInVariable = "VISION_VIRTUALCAM_READBACK";
     private const int Tolerance = 6;
 
     private static readonly (string Name, Vec3b Bgr)[] Quadrants =
@@ -26,15 +25,9 @@ public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
         ("bottom-right", new Vec3b(220, 220, 40)),
     ];
 
-    [ObsVirtualCameraFact]
+    [ObsVirtualCameraReadbackFact]
     public void PushedQuadrantsAreReadBackByAConsumer()
     {
-        if (Environment.GetEnvironmentVariable(OptInVariable) != "1")
-        {
-            output.WriteLine($"Skipped: set {OptInVariable}=1 to read the virtual camera back (needs Camera permission).");
-            return;
-        }
-
         byte[] frame = CreateQuadrantFrame();
         using var camera = new CmioSinkVirtualCamera(KnownVirtualCameras.Obs);
         using var stop = new CancellationTokenSource();
