@@ -258,6 +258,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public string GlobalTeleportHelp => Loc.T("Help.GlobalTeleport", _platform.TeleportHotkeyText);
 
+    /// <summary>
+    /// The TCP port the phone sends frames to. Differs from <see cref="Ports.Frames"/> only when the platform
+    /// falls back to a free port; updated once the receiver has started.
+    /// </summary>
+    public int FramesPort { get; private set; } = Ports.Frames;
+
     public void ReportHotkeyFailed() => Status = Loc.T("Hotkey.Failed", _platform.TeleportHotkeyText);
 
     public bool RememberSession
@@ -420,6 +426,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         StartVirtualCamera();
         _receiver.Start();
         _discovery.Start(_receiver.Port);
+        FramesPort = _receiver.Port;
+        OnPropertyChanged(nameof(FramesPort));
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
         TeleportStyles.Load();

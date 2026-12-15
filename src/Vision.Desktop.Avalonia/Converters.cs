@@ -5,7 +5,24 @@ using Avalonia.Data.Converters;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 
+using Vision.Desktop.Core.Localization;
+
 namespace Vision.Desktop.Avalonia;
+
+/// <summary>
+/// Formats a localized format string (the first value) with the remaining values in the UI language.
+/// </summary>
+public sealed class LocalizedFormatConverter : IMultiValueConverter
+{
+    public static LocalizedFormatConverter Instance { get; } = new();
+
+    public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (values.Count == 0 || values[0] is not string format) return AvaloniaProperty.UnsetValue;
+        var args = values.Skip(1).ToArray();
+        return args.Contains(AvaloniaProperty.UnsetValue) ? AvaloniaProperty.UnsetValue : string.Format(Loc.Culture, format, args);
+    }
+}
 
 public sealed class ImageBytesConverter : IValueConverter
 {

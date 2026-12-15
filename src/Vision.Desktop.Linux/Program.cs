@@ -17,7 +17,8 @@ static DesktopHost CreateHost() => new(
     () => new X11GlobalHotkey(),
     new PlatformHelpKeys(
         VirtualCamPick: "Help.LinuxVirtualCamPick",
-        LocalCameraPrivacy: "Help.LinuxLocalCameraPrivacy"));
+        LocalCameraPrivacy: "Help.LinuxLocalCameraPrivacy",
+        PhonePorts: "Help.PhonePorts"));
 
 static AppBuilder BuildAvaloniaApp() =>
     AppBuilder.Configure(() => new App(CreateHost()))

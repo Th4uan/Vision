@@ -378,7 +378,7 @@
                                     <TextBlock x:Name="LocalCameraPrivacyHelp" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.Phone}" Classes="sectionTitle" />
                                     <TextBlock Text="{loc:T Help.PhoneWifi}" Classes="panelText" />
-                                    <TextBlock Text="{loc:T Help.PhonePorts}" Classes="panelText" />
+                                    <TextBlock x:Name="PhonePortsHelp" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.Shortcuts}" Classes="sectionTitle" />
                                     <TextBlock Text="{loc:T Help.ShortcutTeleport}" Classes="panelText" />
                                     <TextBlock Text="{Binding GlobalTeleportHelp}" Classes="panelText" />

@@ -2,6 +2,7 @@
 
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform;
@@ -29,6 +30,11 @@ public partial class MainWindow : Window
 
         VirtualCamPickHelp.Bind(TextBlock.TextProperty, TExtension.CreateBinding(host.Help.VirtualCamPick));
         LocalCameraPrivacyHelp.Bind(TextBlock.TextProperty, TExtension.CreateBinding(host.Help.LocalCameraPrivacy));
+        PhonePortsHelp.Bind(TextBlock.TextProperty, new MultiBinding
+        {
+            Bindings = { TExtension.CreateBinding(host.Help.PhonePorts), new Binding(nameof(MainViewModel.FramesPort)) },
+            Converter = LocalizedFormatConverter.Instance,
+        });
 
         _hotkey = host.CreateGlobalHotkey();
         _viewModel = new MainViewModel(host.CreatePlatform(
