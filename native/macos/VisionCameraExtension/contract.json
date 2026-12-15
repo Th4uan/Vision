@@ -1,0 +1,13 @@
+{
+  "deviceName": "Vision",
+  "deviceUID": "27BE6D1F-1227-4A4B-9CD9-B3324810BAF7",
+  "sourceStreamUID": "B7867472-E155-4E1B-ACFD-043C3C725928",
+  "sinkStreamUID": "DA55B9A9-EFD4-4131-B236-8CE6781832DE",
+  "sourceStreamIndex": 0,
+  "sinkStreamIndex": 1,
+  "width": 1280,
+  "height": 720,
+  "frameRate": 30,
+  "pixelFormat": "BGRA",
+  "pixelFormatCode": 1111970369
+}
