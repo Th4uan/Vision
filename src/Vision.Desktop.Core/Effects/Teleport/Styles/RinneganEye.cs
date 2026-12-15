@@ -12,7 +12,7 @@ internal static class RinneganEye
     public const int Rings = 5;
 
     // Shape, as fractions of the half width of the eye. The pupil sits nearer the upper lid than the lower one.
-    private const float UpperLid = 0.44f;
+    private const float UpperLid = 0.4f;
     private const float LowerLid = 0.74f;
     private const float LidCurve = 0.62f;
     private const float Pupil = 0.09f;
@@ -98,7 +98,9 @@ internal static class RinneganEye
                 {
                     float radius = MathF.Sqrt(u * u + v * v);
                     float t = MathF.Pow(Math.Min(1f, radius / a), 1.3f);
-                    float shade = 1f - 0.2f * Math.Clamp(1f - belowUpper / (upper * 0.8f), 0f, 1f);
+                    // The upper lid and lashes cast a soft shadow over the top of the eye.
+                    float under = 1f - Math.Clamp(belowUpper / (upper * 0.7f), 0f, 1f);
+                    float shade = 1f - 0.5f * under * under;
 
                     // Lit from within: brightest around the pupil.
                     float within = 1f - Math.Min(1f, radius / a);
