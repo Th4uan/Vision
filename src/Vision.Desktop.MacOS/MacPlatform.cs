@@ -38,7 +38,8 @@ public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpd
 
     public ICameraSource CreateCamera() => new MacLocalCamera();
 
-    public IVirtualCamera CreateVirtualCamera() => new CmioSinkVirtualCamera(KnownVirtualCameras.SelectInstalled());
+    // The idle wrapper keeps meeting apps from freezing on the last frame while no source is sending.
+    public IVirtualCamera CreateVirtualCamera() => new IdleFrameVirtualCamera(new CmioSinkVirtualCamera());
 
     public string DescribeVirtualCameraError(Exception error) =>
         error is VirtualCameraException { Error: VirtualCameraError.MissingDevice }

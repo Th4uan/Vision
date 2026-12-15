@@ -14,12 +14,6 @@ public sealed class KnownVirtualCamerasTests
     }
 
     [MacFact]
-    public void SelectInstalled_ReturnsAPreferredTarget()
-    {
-        Assert.Contains(KnownVirtualCameras.SelectInstalled(), KnownVirtualCameras.Preference);
-    }
-
-    [MacFact]
     public void Vision_MatchesTheCameraExtensionContract()
     {
         string contractPath = Path.Combine(FindRepositoryRoot(), "native", "macos", "VisionCameraExtension", "contract.json");
