@@ -5,9 +5,9 @@ FaceTime, browsers and other camera apps can pick, showing the frames the Vision
 
 > **Status: builds and signs, but has never been activated.** Without a paid Apple Developer
 > account it only runs on a machine with weakened security (see
-> [Dev-only install](#dev-only-install)). Until then the Vision app targets the signed
-> **OBS Virtual Camera** extension. Both extensions take frames the same way, so switching later
-> only changes the device UID the app looks for.
+> [Dev-only install](#dev-only-install)). The Vision app already prefers this camera when it is
+> active and otherwise falls back to the signed **OBS Virtual Camera** extension. Both extensions
+> take frames the same way, so nothing on the C# side changes once this one can be activated.
 
 ```
 native/macos/
@@ -174,8 +174,9 @@ Nothing in the Swift code changes. The signing inputs change:
    `notarytool` and `stapler` ship with the Command Line Tools.
 6. **Install:** copy the app to `/Applications`, run `--install`, and approve it once in System
    Settings. SIP, AMFI and developer mode stay untouched.
-7. **C# side:** point the sink client at the Vision device UID from `contract.json` instead of
-   OBS's.
+7. **C# side:** nothing to change. At startup Vision opens the first installed camera of
+   `KnownVirtualCameras.Preference` that exposes a sink stream: this extension (matched by the
+   device UID from `contract.json`), then OBS. Restart Vision after activating the extension.
 
 Later the extension could be embedded straight into the Vision `.app`, with the C# app calling
 `OSSystemExtensionManager` itself. The separate installer exists only so this directory doesn't
