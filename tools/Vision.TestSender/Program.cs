@@ -10,7 +10,7 @@ if (args.Length < 2)
 }
 
 var jpeg = await File.ReadAllBytesAsync(args[1]);
-// The desktop app falls back to another port when Ports.Frames is taken (e.g. by AirPlay on macOS);
+// On macOS the desktop app falls back to another port when Ports.Frames is taken (AirPlay Receiver holds 5000);
 // its discovery reply and status bar show the port in use.
 int port = args.Length > 2 ? int.Parse(args[2]) : Ports.Frames;
 
