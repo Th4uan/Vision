@@ -62,7 +62,7 @@
           Inputs="Mac\Native\visionmac.m" Outputs="$(NativeLibraryPath)"
           Condition="'$(TargetIsMac)' == 'true' And $([MSBuild]::IsOSPlatform('OSX'))">
     <MakeDir Directories="$(BaseIntermediateOutputPath)" />
-    <Exec Command="clang -dynamiclib -arch arm64 -mmacosx-version-min=13.0 -O2 -fobjc-arc -fvisibility=hidden -framework AVFoundation -framework Accelerate -framework CoreMedia -framework CoreVideo -framework CoreMediaIO -framework Foundation -framework ServiceManagement -install_name @rpath/libvisionmac.dylib &quot;$(MSBuildProjectDirectory)/Mac/Native/visionmac.m&quot; -o &quot;$(NativeLibraryPath)&quot;" />
+    <Exec Command="clang -dynamiclib -arch arm64 -mmacosx-version-min=13.0 -O2 -fobjc-arc -fvisibility=hidden -framework AVFoundation -framework Accelerate -framework Carbon -framework CoreMedia -framework CoreVideo -framework CoreMediaIO -framework Foundation -framework ServiceManagement -install_name @rpath/libvisionmac.dylib &quot;$(MSBuildProjectDirectory)/Mac/Native/visionmac.m&quot; -o &quot;$(NativeLibraryPath)&quot;" />
   </Target>
 
   <ItemGroup Condition="'$(TargetIsMac)' == 'true' And $([MSBuild]::IsOSPlatform('OSX'))">

@@ -1,8 +1,9 @@
-// Thin C API over AVFoundation (camera capture), CoreMediaIO (OBS virtual camera) and
-// ServiceManagement (open at login). Built with the Command Line Tools; full Xcode is not needed.
+// Thin C API over AVFoundation (camera capture), CoreMediaIO (OBS virtual camera),
+// ServiceManagement (open at login) and Carbon (global hotkey). Built with the Command Line Tools; full Xcode is not needed.
 
 #import <AVFoundation/AVFoundation.h>
 #import <Accelerate/Accelerate.h>
+#import <Carbon/Carbon.h>
 #import <CoreMediaIO/CMIOHardware.h>
 #import <Foundation/Foundation.h>
 #import <ServiceManagement/ServiceManagement.h>
@@ -382,4 +383,50 @@ VM_EXPORT char *vm_login_item_set(int enabled) {
         BOOL ok = enabled ? [service registerAndReturnError:&error] : [service unregisterAndReturnError:&error];
         return ok ? NULL : strdup(error.localizedDescription.UTF8String ?: "unknown error");
     }
+}
+
+#pragma mark - Global hotkey
+
+typedef void (*vm_hotkey_pressed)(void *context);
+
+typedef struct {
+    EventHotKeyRef ref;
+    EventHandlerRef handler;
+    vm_hotkey_pressed pressed;
+    void *context;
+} VMHotkey;
+
+static OSStatus HotkeyEvent(EventHandlerCallRef next, EventRef event, void *userData) {
+    VMHotkey *hotkey = userData;
+    hotkey->pressed(hotkey->context);
+    return noErr;
+}
+
+// Registers Ctrl+Option+Shift+<keyCode>. This needs no accessibility permission, and the
+// callback arrives on the main thread. Returns NULL when the combination is taken.
+VM_EXPORT void *vm_hotkey_register(int keyCode, vm_hotkey_pressed pressed, void *context) {
+    VMHotkey *hotkey = calloc(1, sizeof(VMHotkey));
+    hotkey->pressed = pressed;
+    hotkey->context = context;
+
+    EventTypeSpec type = {kEventClassKeyboard, kEventHotKeyPressed};
+    EventHotKeyID id = {'vsnm', 1};
+    OSStatus status = InstallApplicationEventHandler(HotkeyEvent, 1, &type, hotkey, &hotkey->handler);
+    if (status == noErr) {
+        status = RegisterEventHotKey(keyCode, controlKey | optionKey | shiftKey, id,
+                                     GetApplicationEventTarget(), 0, &hotkey->ref);
+    }
+    if (status != noErr) {
+        if (hotkey->handler) RemoveEventHandler(hotkey->handler);
+        free(hotkey);
+        return NULL;
+    }
+    return hotkey;
+}
+
+VM_EXPORT void vm_hotkey_unregister(void *handle) {
+    VMHotkey *hotkey = handle;
+    UnregisterEventHotKey(hotkey->ref);
+    RemoveEventHandler(hotkey->handler);
+    free(hotkey);
 }

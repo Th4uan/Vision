@@ -1,3 +1,4 @@
+using Vision.Desktop.Avalonia.Mac;
 using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.Platform;
 using Vision.Desktop.Core.Services;
@@ -13,5 +14,5 @@ public static class HostPlatform
             : new LinuxPlatform(filePicker, previewUpdated);
 
     public static IGlobalHotkey CreateHotkey() =>
-        OperatingSystem.IsMacOS() ? new UnsupportedGlobalHotkey() : new X11GlobalHotkey();
+        OperatingSystem.IsMacOS() ? new MacGlobalHotkey() : new X11GlobalHotkey();
 }

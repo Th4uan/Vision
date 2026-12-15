@@ -39,4 +39,10 @@ internal static unsafe partial class NativeMethods
 
     [LibraryImport(Library)]
     public static partial byte* vm_login_item_set(int enabled);
+
+    [LibraryImport(Library)]
+    public static partial nint vm_hotkey_register(int keyCode, delegate* unmanaged<nint, void> pressed, nint context);
+
+    [LibraryImport(Library)]
+    public static partial void vm_hotkey_unregister(nint hotkey);
 }
