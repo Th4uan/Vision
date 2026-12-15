@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Iniciando...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teletransporte com o estilo escolhido (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Escolha um fundo personalizado para usar o teletransporte</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>Capture o cômodo vazio para se teletransportar sem fundo</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>A imagem mudou desde a captura do cômodo vazio – capture-o novamente</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Não foi possível alterar a inicialização automática: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Placa de vídeo (recomendado)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processador (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Redefinir imagem</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teletransporte (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Adicionar fundo...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funciona com um fundo personalizado. Atalho: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funciona com um fundo personalizado ou com o cômodo vazio capturado. Atalho: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirado em {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Cor do raio</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projeto no GitHub</value></data>
@@ -174,4 +175,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nova versão do Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teletransporte de qualquer aplicativo</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>O Vision foi atualizado para a versão {0}.</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Capturar o cômodo vazio</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Saia do enquadramento… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Cômodo vazio capturado – agora você pode se teletransportar sem fundo</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Não foi possível capturar o cômodo vazio – a fonte de vídeo não está enviando imagem</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Não foi possível salvar o cômodo vazio: {0}</value></data>
 </root>

@@ -91,7 +91,7 @@ Po stronie komputera:
 
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds`.
-- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
+- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia. Z własnym tłem znikasz w nim; przy **Brak tła** lub **Rozmycie** kliknij najpierw **Uchwyć pusty pokój** i wyjdź z kadru w trakcie 3-sekundowego odliczania: Vision zapamięta zdjęcie pokoju dla danego źródła wideo (w folderze `Rooms` obok ustawień) i pokaże je, przy **Rozmycie** rozmyte, w miejscu, w którym byłeś. Przy **Brak tła** model usuwania tła działa tylko w trakcie efektu. Po obróceniu, odbiciu lub zmianie kadru uchwyć pokój ponownie. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
 - **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z Windows, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje.
 - Kropka na pasku stanu jest zielona, gdy źródło jest połączone; pigułka w prawym górnym rogu pokazuje, czy kamera wirtualna jest gotowa, czy w użyciu.
 
