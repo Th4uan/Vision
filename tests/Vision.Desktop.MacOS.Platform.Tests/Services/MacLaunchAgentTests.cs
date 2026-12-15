@@ -15,14 +15,14 @@ public sealed class MacLaunchAgentTests : IDisposable
         try { Directory.Delete(_directory, recursive: true); } catch { }
     }
 
-    [Fact]
+    [MacFact]
     public void BuildProgramArguments_OpensBundleOrRunsLooseExecutable()
     {
         Assert.Equal(["/usr/bin/open", "-a", "/Applications/Vision.app"], MacLaunchAgent.BuildProgramArguments(BundledExecutable));
         Assert.Equal(["/opt/vision/Vision"], MacLaunchAgent.BuildProgramArguments("/opt/vision/Vision"));
     }
 
-    [Fact]
+    [MacFact]
     public void BuildPlist_WritesLaunchAgentWithEscapedPath()
     {
         string plist = MacLaunchAgent.BuildPlist("/Users/me/R&D <test>/Vision");
@@ -35,7 +35,7 @@ public sealed class MacLaunchAgentTests : IDisposable
         Assert.Contains("<true />", plist);
     }
 
-    [Fact]
+    [MacFact]
     public void SetEnabled_CreatesAndRemovesLaunchAgent()
     {
         string path = Path.Combine(_directory, MacBundle.Identifier + ".plist");
@@ -54,7 +54,7 @@ public sealed class MacLaunchAgentTests : IDisposable
         Assert.False(MacLaunchAgent.IsEnabled(BundledExecutable, _directory));
     }
 
-    [Fact]
+    [MacFact]
     public void IsEnabled_ReturnsFalseForMalformedPlist()
     {
         Directory.CreateDirectory(_directory);

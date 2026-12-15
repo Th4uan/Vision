@@ -6,7 +6,7 @@ public sealed class CmioDeviceLocatorTests
 {
     private static readonly VirtualCameraTarget Target = KnownVirtualCameras.Obs;
 
-    [Fact]
+    [MacFact]
     public void Match_FindsDeviceByUidIgnoringCase()
     {
         CmioDeviceInfo[] devices =
@@ -18,7 +18,7 @@ public sealed class CmioDeviceLocatorTests
         Assert.Equal(37u, CmioDeviceLocator.Match(devices, Target)?.Id);
     }
 
-    [Fact]
+    [MacFact]
     public void Match_PrefersUidOverAnEarlierDeviceWithTheSameName()
     {
         CmioDeviceInfo[] devices =
@@ -30,7 +30,7 @@ public sealed class CmioDeviceLocatorTests
         Assert.Equal(37u, CmioDeviceLocator.Match(devices, Target)?.Id);
     }
 
-    [Fact]
+    [MacFact]
     public void Match_FallsBackToNameWhenUidIsUnknown()
     {
         CmioDeviceInfo[] devices =
@@ -42,7 +42,7 @@ public sealed class CmioDeviceLocatorTests
         Assert.Equal(52u, CmioDeviceLocator.Match(devices, Target)?.Id);
     }
 
-    [Fact]
+    [MacFact]
     public void Match_ReturnsNullWhenNothingMatches()
     {
         CmioDeviceInfo[] devices = [new(34, "FDF90FEB-59E5-4FCF-AABD-DA03C4E19BFB", "FaceTime HD Camera")];
@@ -51,7 +51,7 @@ public sealed class CmioDeviceLocatorTests
         Assert.Null(CmioDeviceLocator.Match([], Target));
     }
 
-    [Fact]
+    [MacFact]
     public void FindSinkStream_PicksTheOutputDirectionStream()
     {
         CmioStreamInfo[] streams = [new(38, Direction: 1), new(39, Direction: 0)];
@@ -59,7 +59,7 @@ public sealed class CmioDeviceLocatorTests
         Assert.Equal(39u, CmioDeviceLocator.FindSinkStream(streams));
     }
 
-    [Fact]
+    [MacFact]
     public void FindSinkStream_ReturnsNullForSourceOnlyDevice()
     {
         CmioStreamInfo[] streams = [new(35, Direction: 1)];
@@ -67,7 +67,7 @@ public sealed class CmioDeviceLocatorTests
         Assert.Null(CmioDeviceLocator.FindSinkStream(streams));
     }
 
-    [Fact]
+    [MacFact]
     public void KnownTargets_HaveDistinctUids()
     {
         Assert.NotEqual(KnownVirtualCameras.Obs.DeviceUid, KnownVirtualCameras.Vision.DeviceUid, StringComparer.OrdinalIgnoreCase);
