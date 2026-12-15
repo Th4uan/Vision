@@ -27,11 +27,4 @@ public static class KnownVirtualCameras
     /// tells the user to install it.
     /// </summary>
     public static IReadOnlyList<VirtualCameraTarget> Preference { get; } = [Vision, Obs];
-
-    /// <summary>
-    /// The preferred camera among the extensions installed with a usable sink stream; OBS when there is none.
-    /// <c>new CmioSinkVirtualCamera()</c> makes the same choice while opening it, with a single device enumeration.
-    /// </summary>
-    public static VirtualCameraTarget SelectInstalled() =>
-        CmioDeviceLocator.TryResolve(CmioDeviceLocator.EnumerateDevices(), Preference)?.Target ?? Obs;
 }

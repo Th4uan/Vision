@@ -35,7 +35,7 @@ public sealed class CmioSinkVirtualCameraTests(ITestOutputHelper output)
     {
         using var camera = new CmioSinkVirtualCamera();
 
-        Assert.Same(KnownVirtualCameras.SelectInstalled(), camera.Target);
+        Assert.Contains(camera.Target, KnownVirtualCameras.Preference);
         camera.Send(new byte[OutputFormat.BufferSize]);
     }
 
