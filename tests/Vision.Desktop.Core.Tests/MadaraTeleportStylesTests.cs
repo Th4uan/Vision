@@ -95,6 +95,87 @@ public sealed class MadaraTeleportStylesTests : IDisposable
     }
 
     [Fact]
+    public void Rinnegan_PaintsRinneganEyesWhereTheLocatorFindsThem()
+    {
+        var eyes = new FaceEyes(new Point2f(600, 205), new Point2f(680, 215));
+        var locator = new FixedEyeLocator(eyes);
+        using var style = new RinneganTeleportStyle(() => locator);
+        style.Begin(appearing: false);
+        Transform(style, 0f);
+        style.SettleEyes();
+
+        // Before the shadow and the wave: only the eyes change.
+        using var person = Transform(style, 0.25f);
+
+        Assert.True(locator.Calls >= 1);
+        foreach (var eye in new[] { eyes.Left, eyes.Right })
+        {
+            var at = new Point((int)eye.X, (int)eye.Y);
+            var pupil = person.At<Vec3b>(at.Y, at.X);
+            Assert.True(pupil.Item0 + pupil.Item1 + pupil.Item2 < 300, $"no dark pupil at {at}: {pupil}");
+
+            // The eyeball between pupil and rings is lavender: blue and red over green.
+            var ball = person.At<Vec3b>(at.Y, at.X + 4);
+            Assert.True(ball.Item0 > ball.Item1 + 25 && ball.Item2 > ball.Item1 + 10, $"no lavender eyeball by {at}: {ball}");
+        }
+
+        // The rest of the person is untouched: the eyes are confined to the face.
+        using var changed = new Mat();
+        Cv2.Absdiff(person, _camera, changed);
+        Cv2.CvtColor(changed, changed, ColorConversionCodes.BGR2GRAY);
+        Cv2.Threshold(changed, changed, 2, 255, ThresholdTypes.Binary);
+        var box = Cv2.BoundingRect(changed);
+        Assert.True(box.Left >= 560 && box.Right <= 720 && box.Top >= 175 && box.Bottom <= 245, $"changes spread over {box}");
+
+        style.Dispose();
+        Assert.True(locator.Disposed);
+    }
+
+    [Fact]
+    public void Rinnegan_FollowsTheTiltOfTheHead()
+    {
+        var level = new FaceEyes(new Point2f(600, 210), new Point2f(680, 210));
+        var tilted = new FaceEyes(new Point2f(609, 184), new Point2f(671, 236));
+        Assert.InRange(tilted.Distance, level.Distance - 2, level.Distance + 2);
+
+        var (flat, turned) = (EyeChanges(level), EyeChanges(tilted));
+        Assert.True(flat.Height < turned.Height - 10, $"the eyes don't turn with the head: {flat} vs {turned}");
+
+        Rect EyeChanges(FaceEyes eyes)
+        {
+            using var style = new RinneganTeleportStyle(() => new FixedEyeLocator(eyes));
+            style.Begin(appearing: false);
+            Transform(style, 0f);
+            style.SettleEyes();
+            using var person = Transform(style, 0.25f);
+            using var changed = new Mat();
+            Cv2.Absdiff(person, _camera, changed);
+            Cv2.CvtColor(changed, changed, ColorConversionCodes.BGR2GRAY);
+            Cv2.Threshold(changed, changed, 25, 255, ThresholdTypes.Binary);
+            using var leftEye = new Mat(changed, new Rect(0, 0, 632, H));
+            return Cv2.BoundingRect(leftEye);
+        }
+    }
+
+    [Fact]
+    public void Rinnegan_WithoutAFaceGuessesTheEyesInTheHead()
+    {
+        using var style = new RinneganTeleportStyle();
+        style.Begin(appearing: false);
+        Transform(style, 0f);
+        using var person = Transform(style, 0.25f);
+
+        using var changed = new Mat();
+        Cv2.Absdiff(person, _camera, changed);
+        Cv2.CvtColor(changed, changed, ColorConversionCodes.BGR2GRAY);
+        Cv2.Threshold(changed, changed, 2, 255, ThresholdTypes.Binary);
+        var box = Cv2.BoundingRect(changed);
+
+        Assert.True(box.Width > 40, "no eyes painted");
+        Assert.True(box.Left >= 550 && box.Right <= 730 && box.Top >= 130 && box.Bottom <= 310, $"eyes outside the head: {box}");
+    }
+
+    [Fact]
     public void Izanagi_ShardLayoutDependsOnlyOnTheSeed()
     {
         using var first = new IzanagiTeleportStyle(new Random(7));
@@ -193,6 +274,29 @@ public sealed class MadaraTeleportStylesTests : IDisposable
         if (frame.IsActive)
             style.Overlay(output, frame);
         return output;
+    }
+
+    private Mat Transform(ITeleportStyle style, float progress)
+    {
+        var person = _camera.Clone();
+        using var weights = _weights.Clone();
+        style.Transform(person, weights, TeleportFrame.Vanishing(progress));
+        return person;
+    }
+
+    private sealed class FixedEyeLocator(FaceEyes eyes) : IEyeLocator
+    {
+        public int Calls { get; private set; }
+
+        public bool Disposed { get; private set; }
+
+        public FaceEyes? Locate(Mat bgr)
+        {
+            Calls++;
+            return eyes;
+        }
+
+        public void Dispose() => Disposed = true;
     }
 
     private List<Point2f[]> Shards(IzanagiTeleportStyle style)
