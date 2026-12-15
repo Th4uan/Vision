@@ -144,13 +144,18 @@ dotnet build src/Vision.Desktop.Linux/Vision.Desktop.Linux.csproj -p:UseOnnxCuda
 
 If CUDA is unavailable at runtime, Vision shows `CPU` in the status line and keeps working.
 
-Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, sends a JPEG using the same `FrameWriter` protocol as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes a 1280x720 PNG:
+Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, sends a JPEG using the same `FrameWriter` protocol as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes 1280x720 PNGs: the given path halfway through the teleport, plus `-idle` and `-hidden` siblings from before it and while you are gone. `--background none --room <image>` checks **No background**: idle frames pass through untouched (the output reports whether matting ran while idle) and the teleport shows the given empty room image:
 
 ```bash
 # any test image works; --background is optional (defaults to the built-in black background)
 dotnet run --project src/Vision.Desktop.Linux -- \
   --headless-verify /tmp/test.jpg /tmp/vision-out.png \
   --background /tmp/background.png --teleport blink
+
+# No background, teleporting over a picture of the empty room
+dotnet run --project src/Vision.Desktop.Linux -- \
+  --headless-verify /tmp/test.jpg /tmp/vision-none.png \
+  --background none --room /tmp/room.png
 ```
 
 Add `--gpu` to exercise the GPU/CPU fallback path. A synthetic JPEG and background can be created with ffmpeg:
