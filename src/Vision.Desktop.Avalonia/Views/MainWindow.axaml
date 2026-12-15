@@ -371,11 +371,13 @@
                                 <StackPanel>
                                     <TextBlock Text="{loc:T Ui.Help}" Classes="panelTitle" />
                                     <TextBlock Text="{loc:T Help.VirtualCam}" Classes="sectionTitle" Margin="4,0,0,6" />
-                                    <TextBlock Text="{loc:T Help.LinuxVirtualCamPick}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.VirtualCamPick}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.VirtualCamSetup}" Classes="panelText"
+                                               IsVisible="{OnPlatform False, macOS=True}" />
                                     <TextBlock Text="{loc:T Help.VirtualCamOrder}" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.LocalCamera}" Classes="sectionTitle" />
                                     <TextBlock Text="{loc:T Help.LocalCameraOne}" Classes="panelText" />
-                                    <TextBlock Text="{loc:T Help.LinuxLocalCameraPrivacy}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.LocalCameraPrivacy}" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.Phone}" Classes="sectionTitle" />
                                     <TextBlock Text="{loc:T Help.PhoneWifi}" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.PhonePorts}" Classes="panelText" />

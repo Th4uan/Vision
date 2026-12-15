@@ -36,7 +36,7 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
 
     public string DescribeVirtualCameraError(Exception error) =>
         error is VirtualCameraException { Error: VirtualCameraError.MissingDevice }
-            ? Loc.T("VirtualCam.LinuxMissing")
+            ? Loc.T("VirtualCam.Missing")
             : Loc.T("VirtualCam.Error", error.Message);
 
     public object CreateColorBrush(byte red, byte green, byte blue) =>
