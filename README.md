@@ -7,9 +7,9 @@
 
 **English** | [Polski](README.pl.md)
 
-Turn your Android phone - or any webcam - into a smarter camera for your Windows or Linux PC (Linux support is experimental), with custom backgrounds and 13 teleport effects.
+Turn your Android phone - or any webcam - into a smarter camera for your Windows, Linux or Mac (Linux and macOS support is experimental), with custom backgrounds and 13 teleport effects.
 
-Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam" on Windows, a `v4l2loopback` camera named "Vision" on Linux) in Teams, Zoom, Discord, OBS, or any browser.
+Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam" on Windows, a `v4l2loopback` camera named "Vision" on Linux, "OBS Virtual Camera" on macOS) in Teams, Zoom, Discord, OBS, or any browser.
 
 ## Features
 
@@ -47,10 +47,12 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 |---|---|
 | Computer (Windows) | Windows 10 or 11, 64-bit |
 | Computer (Linux, experimental) | Linux x64 (X11, or Wayland through XWayland), .NET SDK 10.0.403 or newer (see `global.json`) |
+| Computer (macOS, experimental) | Apple silicon Mac, macOS 14 or later, [OBS Studio](https://obsproject.com) 30 or later (for the virtual camera) |
 | Phone | Android 6.0 or later, with a camera |
 | Network | Phone and computer on the same local network (Wi-Fi or Ethernet + Wi-Fi) |
 | Custom backgrounds (Windows) | A graphics card supporting DirectX 12 is recommended |
 | Custom backgrounds (Linux) | CPU by default; optional CUDA build or NVIDIA CUDA runtime for GPU inference |
+| Custom backgrounds (macOS) | GPU through CoreML, with automatic fallback to the CPU |
 | Virtual camera (Linux) | `v4l2loopback` kernel module (see [Linux virtual camera](#linux-virtual-camera)) |
 
 ## Installation
@@ -68,6 +70,10 @@ Starting with version 2.1.1, Vision updates itself. Shortly after launch (and th
 Before running, every downloaded installer is checked against the size and SHA-256 published on GitHub. In **Settings → Updates** you can choose *Download and install automatically*, *Notify me only* or *Don't check for updates*, and check manually with **Check now**.
 
 Versions 2.1.0 and older cannot update themselves - install the latest version manually once.
+
+### Computer (macOS, experimental)
+
+There is no download yet - build the app yourself (see [macOS build and run](#macos-build-and-run)). There is no iPhone app either: use a computer camera (an iPhone works as one through Continuity Camera) or send test video with `tools/Vision.TestSender`.
 
 ### Computer (Linux, experimental)
 
@@ -92,12 +98,12 @@ The AppImage includes .NET and all libraries, so nothing else needs to be instal
 1. Launch **Vision** on your computer.
 2. Choose the video source in the top bar: **Phone (Wi-Fi)** or one of your computer's cameras.
 3. For the phone: launch **Vision** on the phone and tap **Connect to computer**. Allow camera access when prompted.
-4. In Teams, Zoom, Discord or another application, select **DirectShow Softcam** (Windows) or **Vision** (Linux) as your camera.
+4. In Teams, Zoom, Discord or another application, select **DirectShow Softcam** (Windows), **Vision** (Linux) or **OBS Virtual Camera** (macOS) as your camera.
 
 On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
-- **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux.
+- **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS.
 - **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready, missing or has an error (Windows also shows when it is in use).
@@ -122,6 +128,38 @@ What differs from Windows:
 - **Start with system**: writes `~/.config/autostart/vision.desktop` (XDG autostart) with `Exec` pointing at the running app, instead of the Windows `HKCU\...\Run` registry key.
 - **Settings and backgrounds**: `~/.config/Vision/settings.json` and `~/.config/Vision/Backgrounds` (via `SpecialFolder.ApplicationData`).
 - **Firewall**: open TCP 5000 (frames) and UDP 5001 (discovery) through ufw or firewalld; Windows installer does this automatically.
+
+## macOS port (experimental)
+
+> **Experimental:** macOS support is new and Apple silicon only.
+
+The Mac app is the same Avalonia application as on Linux (`src/Vision.Desktop.Avalonia`); `HostPlatform` picks the macOS or Linux backends at startup.
+
+- **Native helper**: `Mac/Native/visionmac.m` is built into `libvisionmac.dylib` with `clang` (the Xcode Command Line Tools are enough) as part of the normal build, and gives the app a small C API over AVFoundation, CoreMediaIO, ServiceManagement and Carbon.
+- **Local cameras**: AVFoundation capture, so built-in webcams and an iPhone through Continuity Camera both work. macOS asks for camera access the first time.
+- **Virtual camera**: frames are written to the sink stream of the **OBS Virtual Camera**, so OBS must be installed (30 or later) and its camera extension approved once (*System Settings → General → Login Items & Extensions → Camera Extensions*). OBS does not have to be running. If Vision was started before the approval, restart it.
+- **Phone connection**: AirPlay Receiver uses TCP port 5000 on macOS, so Vision listens on 5002 (then 5003, then any free port) and tells the phone which one in its discovery reply.
+- **Matting**: ONNX Runtime 1.32 with the CoreML execution provider on a fixed-shape copy of the model (`rvm_mobilenetv3_fp32_coreml.onnx`, made by `tools/make_coreml_model.py`). The first use compiles the model and can take several seconds; later starts were much faster in testing. Gestures stay on the CPU.
+- **Shortcut and autostart**: Ctrl+Option+Shift+T through Carbon (no accessibility permission); "Start with system" uses a login item and only works from the `.app`.
+
+## macOS build and run
+
+Requires an Apple silicon Mac, the .NET SDK 10.0.403 or newer, the Xcode Command Line Tools (`xcode-select --install`) and OBS Studio.
+
+```bash
+dotnet test Vision.Avalonia.slnx
+dotnet run --project src/Vision.Desktop.Avalonia
+```
+
+To get a double-clickable app (needed for the camera permission prompt to name Vision, and for "Start with system"):
+
+```bash
+installer/macos/build-app.sh   # creates artifacts/mac/Vision.app and a zip, ad-hoc signed
+```
+
+The app is not notarized. If you share the zip, the recipient has to allow it in *System Settings → Privacy & Security*, or you can sign with `CODESIGN_IDENTITY`.
+
+Without a phone, send test video to the Mac with `dotnet run --project tools/Vision.TestSender` and choose **Phone (Wi-Fi)**; use the port shown in the app (usually 5002).
 
 ## Linux build and run
 
@@ -252,6 +290,15 @@ sudo firewall-cmd --list-ports
 - Close the application (for example, also exit Discord from the system tray) and launch it again — the camera list is loaded at startup.
 - 32-bit applications cannot detect the 64-bit virtual camera.
 
+### macOS
+
+**Virtual camera pill says "Virtual camera missing"**
+- Install OBS Studio 30 or later, open it once and approve its camera extension in *System Settings → General → Login Items & Extensions → Camera Extensions*, then restart Vision.
+- Check that **OBS Virtual Camera** shows up as a camera in another app (for example FaceTime).
+
+**No image from the computer camera**
+- Allow Vision in *System Settings → Privacy & Security → Camera*. When started from a terminal, the permission belongs to the terminal app instead.
+
 ### Linux
 
 **Virtual camera pill says "Virtual camera missing"**
@@ -307,7 +354,7 @@ dotnet build Vision.slnx
 dotnet test
 ```
 
-On Linux use `Vision.Avalonia.slnx` as shown in [Linux build and run](#linux-build-and-run).
+On Linux use `Vision.Avalonia.slnx` as shown in [Linux build and run](#linux-build-and-run), and on macOS as shown in [macOS build and run](#macos-build-and-run).
 
 The Windows virtual camera requires one-time Softcam registration (run as administrator):
 
@@ -341,12 +388,12 @@ src/
   Vision.Protocol/        shared protocol for phone and computer (frames, discovery, ports)
   Vision.Desktop.Core/    portable pipeline for desktop hosts (networking, video, effects, backgrounds, matting, localization, settings, Linux V4L2/V4L2loopback helpers)
   Vision.Desktop.Windows/ Windows application (WPF, MVVM): WinRT cameras, DirectShow softcam, DirectML matting
-  Vision.Desktop.Avalonia/   Linux application (Avalonia, MVVM): V4L2 cameras, v4l2loopback softcam, XDG autostart
+  Vision.Desktop.Avalonia/ Linux and macOS application (Avalonia, MVVM): V4L2 / AVFoundation cameras, v4l2loopback / OBS virtual camera, autostart
   Vision.Mobile/          Android application (.NET MAUI, CameraX): camera capture and video streaming
 tests/                    unit tests (protocol and desktop core/headless pipeline)
 tools/                    developer tools (e.g. Vision.TestSender: sends test video without a phone)
 third_party/              third-party libraries bundled with the Windows application
-installer/                Windows installer script
+installer/                Windows installer script and the macOS app bundle script
 scripts/linux/            Linux setup helpers (v4l2loopback, firewall)
 ```
 
