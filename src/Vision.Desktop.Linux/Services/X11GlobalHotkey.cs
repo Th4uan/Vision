@@ -6,8 +6,6 @@ namespace Vision.Desktop.Linux.Services;
 
 public sealed partial class X11GlobalHotkey : IGlobalHotkey
 {
-    public const string Shortcut = "Ctrl+Alt+Shift+T";
-
     private const string LibX11 = "libX11.so.6";
     private const int KeyPress = 2;
     private const int GrabModeAsync = 1;
@@ -25,7 +23,7 @@ public sealed partial class X11GlobalHotkey : IGlobalHotkey
     private Thread? _thread;
     private volatile bool _failed;
 
-    public string Text => Shortcut;
+    public static string Text => "Ctrl+Alt+Shift+T";
 
     public event Action? Pressed;
 
