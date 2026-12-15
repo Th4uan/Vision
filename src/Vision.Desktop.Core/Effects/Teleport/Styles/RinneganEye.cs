@@ -13,7 +13,7 @@ internal static class RinneganEye
 
     // Shape, as fractions of the half width of the eye. The pupil sits nearer the upper lid than the lower one.
     private const float UpperLid = 0.4f;
-    private const float LowerLid = 0.74f;
+    private const float LowerLid = 0.66f;
     private const float LidCurve = 0.62f;
     private const float Pupil = 0.09f;
     private const float Outermost = 0.95f;
@@ -21,9 +21,10 @@ internal static class RinneganEye
     private const float RingInk = 0.6f;
     private const float MinSpacing = 2.8f;
     private const float InnerGlow = 0.22f;
+    private const float EdgeGlow = 0.3f;
     private const float MaxGlow = 1.5f;
     // Toward the lids the eyeball darkens a little and the rings fade out, so the eye sits inside them.
-    private const float LidShade = 0.25f;
+    private const float LidShade = 0.12f;
     private const float LidReach = 0.2f;
     private const float Highlight = 0.1f;
 
@@ -32,6 +33,7 @@ internal static class RinneganEye
     private static readonly float[] Edge = [192, 116, 144];
     private static readonly float[] Ink = [120, 52, 88];
     private static readonly float[] PupilInk = [84, 30, 60];
+    private static readonly float[] Glow = [255, 214, 232];
 
     /// <param name="center">Center of the eye (the pupil), in pixels.</param>
     /// <param name="width">Width of the eye opening, corner to corner, in pixels.</param>
@@ -96,12 +98,16 @@ internal static class RinneganEye
                 float t = MathF.Pow(Math.Min(1f, radius / a), 1.3f);
                 // The upper lid and lashes cast a soft shadow over the top of the eye.
                 float under = 1f - Math.Clamp(belowUpper / (upper * 0.7f), 0f, 1f);
+                // A little shading toward the lids, gone again right at the edge so it never draws an outline.
                 float near = 1f - Math.Clamp(inside / (a * LidReach), 0f, 1f);
-                float shade = (1f - 0.5f * under * under) * (1f - LidShade * near * near);
+                float edge = Math.Clamp(inside / (2f * feather), 0f, 1f);
+                float shade = (1f - 0.5f * under * under) * (1f - LidShade * near * near * edge);
 
                 // Lit from within: brightest around the pupil.
                 float within = 1f - Math.Min(1f, radius / a);
                 float light = InnerGlow * within * within * glowAmount;
+                // And a faint lavender glow that lifts the whole eyeball, strongest toward its rim.
+                float rimGlow = EdgeGlow * glowAmount * (0.4f + 0.6f * Math.Min(1f, radius / a));
 
                 float dot = Math.Clamp(pupil - radius + 0.5f, 0f, 1f);
                 float ink = 0f;
@@ -113,9 +119,9 @@ internal static class RinneganEye
                 float shine = Math.Clamp(1f - MathF.Sqrt(hx * hx + hy * hy) / (a * Highlight), 0f, 1f);
                 shine *= shine * 0.4f;
 
-                b = Mix(b, Eyeball(0, t, shade, light, ink, dot, shine), cover);
-                g = Mix(g, Eyeball(1, t, shade, light, ink, dot, shine), cover);
-                r = Mix(r, Eyeball(2, t, shade, light, ink, dot, shine), cover);
+                b = Mix(b, Eyeball(0, t, shade, light, rimGlow, ink, dot, shine), cover);
+                g = Mix(g, Eyeball(1, t, shade, light, rimGlow, ink, dot, shine), cover);
+                r = Mix(r, Eyeball(2, t, shade, light, rimGlow, ink, dot, shine), cover);
                 pixel[0] = (byte)Math.Clamp(b, 0f, 255f);
                 pixel[1] = (byte)Math.Clamp(g, 0f, 255f);
                 pixel[2] = (byte)Math.Clamp(r, 0f, 255f);
@@ -123,9 +129,10 @@ internal static class RinneganEye
         }
     }
 
-    private static float Eyeball(int channel, float t, float shade, float light, float ink, float dot, float shine)
+    private static float Eyeball(int channel, float t, float shade, float light, float glow, float ink, float dot, float shine)
     {
         float color = (Center[channel] + (Edge[channel] - Center[channel]) * t) * shade;
+        color += (Glow[channel] - color) * glow;
         color += (255f - color) * light;
         color += (Ink[channel] - color) * ink;
         color += (PupilInk[channel] - color) * dot;
