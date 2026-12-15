@@ -21,13 +21,13 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private const float RingsFrom = 0.03f;
     private const float RingsIn = 0.24f;
     private const float ShadeFrom = 0.27f;
-    private const float ShadeIn = 0.15f;
+    private const float ShadeSpan = 0.15f;
     private const float WaveFrom = 0.3f;
     private const float WaveSpan = 0.5f;
     private const float WaveFadeFrom = 0.66f;
     private const float WaveFade = 0.29f;
-    private const float DissolveFrom = 0.33f;
-    private const float DissolveSpan = 0.33f;
+    private const float DissolveFrom = 0.38f;
+    private const float DissolveSpan = 0.31f;
     private const float GoneFrom = 0.74f;
 
     // Eye searches: one as soon as the teleport starts, then every so often while the eyes show.
@@ -66,10 +66,11 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private const float ThinReach = 45f;
     private const float ThinBy = 0.7f;
 
-    // Pieces that break off fade by their size: below this share of the biggest piece left they go, early in the
-    // dissolve.
+    // Pieces that break off fade by their size: below this share of the biggest piece left (or of a fair part of
+    // the whole person, once only bits are left) they go, early in the dissolve.
     private const float Fragment = 0.35f;
-    private const float FragmentFade = 0.25f;
+    private const float FairPart = 0.15f;
+    private const float FragmentFade = 0.2f;
 
     private const int W = OutputFormat.Width;
     private const int H = OutputFormat.Height;
@@ -80,6 +81,9 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private static readonly float[] ShadowBase = [62f, 26f, 52f];
     private static readonly float[] ShadowTint = [0.62f, 0.30f, 0.52f];
     private const float ShadowDetail = 0.18f;
+    // The shadow spreads from the eyes over the body behind a soft, frayed edge this many dissolve edges wide.
+    private const float ShadeSoft = 2f;
+    private const float ShadeFray = 0.8f;
     private const float Rim = 1.6f;
 
     // Lights as 3x1 matrices, from one-channel intensity to B, G, R: purple.
@@ -139,6 +143,12 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private readonly Mat _edgeColor = new();
     private readonly Mat _edgeFull = new();
     private readonly Mat _shaded = new();
+    private readonly Mat _dark = new();
+    private readonly Mat _darkFull = new();
+    private readonly Mat _darkInverse = new();
+    private readonly Mat _held = new();
+    private readonly Mat _heldSoft = new();
+    private readonly Mat _freedom = new();
     private readonly Mat _sample = new();
     private readonly Mat _tint = new(3, 4, MatType.CV_32FC1);
 
@@ -155,6 +165,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private float _rippleLength = 90f;
     private float _soft = 30f;
     private float _spread = 1f;
+    private int _bodyCells = 1;
     private float _reach = 900f;
     private float _bodyReach = 500f;
 
@@ -215,12 +226,13 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         if (p >= GoneFrom)
         {
             weights.SetTo(Scalar.All(0));
+            _calm.CopyTo(_freedom);
             return;
         }
 
-        float shade = Easing.Smooth((p - ShadeFrom) / ShadeIn);
+        float shade = (p - ShadeFrom) / ShadeSpan;
         if (shade > 0)
-            Shade(person, shade);
+            Shade(person, Math.Min(shade, 1f));
 
         // On the person, so they come apart with the face.
         float eyes = Easing.Smooth((p - EyesFrom) / EyesIn);
@@ -238,7 +250,9 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         if (dissolve > 0)
             Dissolve(weights, Math.Min(dissolve, 1f));
         if (shade > 0)
-            LightEdges(person, weights, shade);
+            LightEdges(person, weights, Easing.Smooth(shade));
+        if (WaveStrength(p) > 0.005f)
+            HoldStill(weights);
     }
 
     public void Overlay(Mat output, in TeleportFrame frame)
@@ -298,24 +312,64 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         _eyes = new FaceEyes(Lerp(_eyes.Left, _target.Left, Follow), Lerp(_eyes.Right, _target.Right, Follow));
     }
 
-    private void Shade(Mat person, float amount)
+    /// <summary>
+    /// The shadow: spreading out from the eyes over the body as <paramref name="t"/> goes 0..1, over a soft, frayed
+    /// edge.
+    /// </summary>
+    private void Shade(Mat person, float t)
     {
-        // Each output channel: keep of itself, plus amount of (base + detail * tint * luma).
-        float keep = 1f - amount;
+        // Each output channel: base + detail * tint * luma.
         for (int row = 0; row < 3; row++)
         {
-            float k = amount * ShadowDetail * ShadowTint[row];
+            float k = ShadowDetail * ShadowTint[row];
             for (int col = 0; col < 3; col++)
             {
                 float luma = col switch { 0 => 0.114f, 1 => 0.587f, _ => 0.299f };
-                _tint.Set(row, col, k * luma + (row == col ? keep : 0f));
+                _tint.Set(row, col, k * luma);
             }
-            _tint.Set(row, 3, amount * ShadowBase[row]);
+            _tint.Set(row, 3, ShadowBase[row]);
         }
 
-        using var roi = new Mat(person, Scaled(_body, Cell));
+        var body = Scaled(_body, Cell);
+        using var roi = new Mat(person, body);
         Cv2.Transform(roi, _shaded, _tint);
-        _shaded.CopyTo(roi);
+        if (t >= 1f)
+        {
+            _shaded.CopyTo(roi);
+            return;
+        }
+
+        // dark = 0.5 + (front - distance) / soft + fray, clamped to 0..1.
+        float soft = _soft * ShadeSoft;
+        float margin = (0.5f + ShadeFray / 2f) * soft;
+        float front = -margin + (_bodyReach + 2 * margin) * t;
+        using var distance = new Mat(_distance, _body);
+        using var fray = new Mat(_fray, _body);
+        distance.ConvertTo(_dark, MatType.CV_32F, -1.0 / soft, 0.5 + front / soft);
+        Cv2.ScaleAdd(fray, ShadeFray, _dark, _dark);
+        Cv2.Resize(_dark, _darkFull, body.Size, 0, 0, InterpolationFlags.Linear);
+        Clamp(_darkFull);
+        _darkFull.ConvertTo(_darkInverse, MatType.CV_32F, -1.0, 1.0);
+        Cv2.BlendLinear(_shaded, roi, _darkFull, _darkInverse, roi);
+    }
+
+    /// <summary>
+    /// Where the wave may bend the frame, into <see cref="_freedom"/>: not on what's left of the person, nor right
+    /// around it, so their outline stays sharp while the room ripples behind them.
+    /// </summary>
+    private void HoldStill(Mat weights)
+    {
+        _calm.CopyTo(_freedom);
+        using var bodyWeights = new Mat(weights, Scaled(_body, Cell));
+        Cv2.Resize(bodyWeights, _held, _body.Size, 0, 0, InterpolationFlags.Area);
+        Cv2.Dilate(_held, _held, null, null, 2);
+        Cv2.GaussianBlur(_held, _heldSoft, new Size(0, 0), 2);
+        Clamp(_heldSoft);
+        using var free = new Mat(_freedom, _body);
+        using var calm = new Mat(_calm, _body);
+        Cv2.Subtract(Scalar.All(1), _heldSoft, _heldSoft);
+        Cv2.Multiply(calm, _heldSoft, _heldSoft);
+        _heldSoft.CopyTo(free);
     }
 
     /// <summary>
@@ -370,7 +424,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
 
         Span<float> fades = count <= 256 ? stackalloc float[count] : new float[count];
         float soon = Math.Min(1f, t / FragmentFade);
-        int biggest = 1;
+        int biggest = (int)(FairPart * _bodyCells);
         for (int i = 1; i < count; i++)
             biggest = Math.Max(biggest, _stats.At<int>(i, (int)ConnectedComponentsTypes.Area));
         // Wisps too faint to count as pieces go too.
@@ -378,7 +432,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         for (int i = 1; i < count; i++)
         {
             float size = Math.Min(1f, _stats.At<int>(i, (int)ConnectedComponentsTypes.Area) / (Fragment * biggest));
-            fades[i] = 1f - (1f - size * size) * soon;
+            fades[i] = 1f - (1f - Easing.Smooth((size - 0.5f) / 0.5f)) * soon;
         }
 
         _fade.Create(_labels.Size(), MatType.CV_32FC1);
@@ -490,7 +544,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         using var unitY = new Mat(_unitY, padded);
         using var gridX = new Mat(_gridX, padded);
         using var gridY = new Mat(_gridY, padded);
-        using var calm = new Mat(_calm, padded);
+        using var calm = new Mat(_freedom, padded);
 
         // Distance behind the front: ripples decay behind it, and fall off steeply ahead of it.
         float length = _rippleLength;
@@ -547,6 +601,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         }
 
         var frameCells = new Rect(0, 0, W / Cell, H / Cell);
+        _bodyCells = Math.Max(1, Cv2.CountNonZero(_inside));
         var box = Cv2.BoundingRect(_inside);
         if (box.Width == 0 || box.Height == 0)
         {
@@ -637,6 +692,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         Cv2.ScaleAdd(_blotches, Blotch * _bodyReach / _soft, _bias, _bias);
         Cv2.MinMaxLoc(_bias, out double low, out double high);
         _spread = (float)Math.Max(-low, high);
+        _calm.CopyTo(_freedom);
     }
 
     private static Point2f Lerp(Point2f from, Point2f to, float amount) =>
@@ -656,7 +712,8 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
                                     _blotches, _behind, _ahead, _envelope, _angle, _cos, _profile, _step, _mapX, _mapY, _map,
                                     _mapFull, _noMap, _light, _lightColor, _lightFull, _waveLight, _rimLight, _visible,
                                     _visibleFull, _matte, _pieces, _labels, _stats, _centroids, _fade, _fadeFull, _edge, _edgeSoft,
-                                    _edgeColor, _edgeFull, _shaded, _sample, _tint })
+                                    _edgeColor, _edgeFull, _shaded, _sample, _tint, _dark, _darkFull,
+                                    _darkInverse, _held, _heldSoft, _freedom })
             mat.Dispose();
     }
 }
