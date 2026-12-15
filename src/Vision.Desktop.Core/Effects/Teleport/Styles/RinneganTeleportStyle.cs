@@ -75,7 +75,8 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     // hangs on by a thin neck; comes in over the first part of the dissolve. Pieces end in a soft edge this wide.
     private const float Bridge = 20f;
     private const float BridgeIn = 0.15f;
-    private const float PieceEdge = 12f;
+    private const float PieceEdge = 8f;
+    private const float RimFray = 20f;
     private const float FragmentFade = 0.2f;
 
     private const int W = OutputFormat.Width;
@@ -145,7 +146,8 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private readonly Mat _centroids = new();
     private readonly Mat _fade = new();
     private readonly Mat _depth = new();
-    private readonly Mat _depthSoft = new();
+    private readonly Mat _core = new();
+    private readonly Mat _cores = new();
     private readonly Mat _fadeFull = new();
     private readonly Mat _edge = new();
     private readonly Mat _edgeSoft = new();
@@ -421,17 +423,29 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     }
 
     /// <summary>
-    /// Wears away the pieces of what's left of the person (<see cref="_matte"/>) from their outlines in, into
-    /// <see cref="_fade"/>: every piece loses a thin rim, so thin bridges between parts go and no part hangs on by a
-    /// thin neck; and small pieces that came loose (or were apart all along, like a hand reaching in from the edge)
-    /// shrink to nothing early. Pieces stay solid inside as they shrink, rather than turning see-through.
+    /// Wears away what's left of the person (<see cref="_matte"/>) from its outlines in, into <see cref="_fade"/>:
+    /// everything loses a rim, frayed so thin parts break into bits rather than thin out evenly, so thin bridges
+    /// and limbs go and no part hangs on by a thin neck. What's left of the thicker parts are pieces; small ones
+    /// (bits that came loose, or were apart all along like a hand reaching in from the edge) shrink to nothing early.
+    /// Everything stays solid inside as it shrinks, rather than turning see-through.
     /// </summary>
     private unsafe void FadePieces(float t)
     {
         Cv2.Threshold(_matte, _pieces, 0.35, 255, ThresholdTypes.Binary);
         _pieces.ConvertTo(_pieces, MatType.CV_8U);
-        int count = Cv2.ConnectedComponentsWithStats(_pieces, _labels, _stats, _centroids, PixelConnectivity.Connectivity8, MatType.CV_32S);
         Cv2.DistanceTransform(_pieces, _depth, DistanceTypes.L2, DistanceTransformMasks.Mask3);
+
+        // In pixels from the outline, less the rim and its fray: above 0 is the core of a piece.
+        float wearing = Easing.Smooth(t / BridgeIn);
+        float rim = Bridge * wearing;
+        using (var fray = new Mat(_fray, _body))
+        {
+            _depth.ConvertTo(_core, MatType.CV_32F, Cell, -rim);
+            Cv2.ScaleAdd(fray, -RimFray * wearing, _core, _core);
+        }
+        Cv2.Threshold(_core, _cores, 0, 255, ThresholdTypes.Binary);
+        _cores.ConvertTo(_cores, MatType.CV_8U);
+        int count = Cv2.ConnectedComponentsWithStats(_cores, _labels, _stats, _centroids, PixelConnectivity.Connectivity8, MatType.CV_32S);
 
         int rows = _labels.Rows, cols = _labels.Cols;
         Span<float> deepest = count <= 256 ? stackalloc float[count] : new float[count];
@@ -439,15 +453,14 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         for (int y = 0; y < rows; y++)
         {
             int* label = (int*)_labels.Ptr(y);
-            float* depth = (float*)_depth.Ptr(y);
+            float* core = (float*)_core.Ptr(y);
             for (int x = 0; x < cols; x++)
-                deepest[label[x]] = Math.Max(deepest[label[x]], depth[x]);
+                deepest[label[x]] = Math.Max(deepest[label[x]], core[x]);
         }
 
-        // How far in from its outline each piece is worn, in pixels.
+        // How much further each piece is worn, in pixels: nothing for the body, all of it for small bits.
         Span<float> cuts = count <= 256 ? stackalloc float[count] : new float[count];
         float soon = Math.Min(1f, t / FragmentFade);
-        float rim = Bridge * Easing.Smooth(t / BridgeIn);
         int biggest = (int)(FairPart * _bodyCells);
         for (int i = 1; i < count; i++)
             biggest = Math.Max(biggest, _stats.At<int>(i, (int)ConnectedComponentsTypes.Area));
@@ -455,26 +468,21 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         {
             float size = Math.Min(1f, _stats.At<int>(i, (int)ConnectedComponentsTypes.Area) / (Fragment * biggest));
             float going = (1f - Easing.Smooth((size - 0.5f) / 0.5f)) * soon;
-            cuts[i] = rim + going * (deepest[i] * Cell + PieceEdge);
+            cuts[i] = going * (deepest[i] + PieceEdge);
         }
 
-        // Solid inside, fading over a soft edge at the cut; until the wear comes in, the pieces stay as they are.
-        float wearing = Easing.Smooth(t / BridgeIn);
-        _fade.Create(_labels.Size(), MatType.CV_32FC1);
+        // Only the cores show, each worn by its own cut: solid inside, fading over a soft edge to nothing at the cut.
+        // A thin limb with no core left goes altogether. Until the wear comes in, everything stays as it is.
         for (int y = 0; y < rows; y++)
         {
             int* label = (int*)_labels.Ptr(y);
-            float* depth = (float*)_depth.Ptr(y);
-            float* fade = (float*)_fade.Ptr(y);
+            float* core = (float*)_core.Ptr(y);
             for (int x = 0; x < cols; x++)
-            {
-                int id = label[x];
-                float solid = id == 0 ? 0f : Math.Clamp((depth[x] * Cell - cuts[id]) / PieceEdge + 0.5f, 0f, 1f);
-                fade[x] = 1f - wearing * (1f - solid);
-            }
+                core[x] = label[x] == 0 ? 0f : Math.Clamp((core[x] - cuts[label[x]]) / PieceEdge, 0f, 1f);
         }
-        Cv2.GaussianBlur(_fade, _depthSoft, new Size(0, 0), 1);
-        _depthSoft.CopyTo(_fade);
+        if (wearing < 1f)
+            _core.ConvertTo(_core, MatType.CV_32F, wearing, 1f - wearing);
+        Cv2.GaussianBlur(_core, _fade, new Size(0, 0), 0.8);
     }
 
     /// <summary>A purple light just inside the edges of what's left of the shadow, so it reads over black.</summary>
@@ -739,7 +747,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
         foreach (var mat in new[] { _gridX, _gridY, _ones, _inside, _thin, _radius, _unitX, _unitY, _bias, _calm, _fray, _distance,
                                     _blotches, _behind, _ahead, _envelope, _angle, _cos, _profile, _step, _mapX, _mapY, _map,
                                     _mapFull, _noMap, _light, _lightColor, _lightFull, _waveLight, _rimLight, _visible,
-                                    _visibleFull, _matte, _pieces, _labels, _stats, _centroids, _fade, _depth, _depthSoft, _fadeFull, _edge, _edgeSoft,
+                                    _visibleFull, _matte, _pieces, _labels, _stats, _centroids, _fade, _depth, _core, _cores, _fadeFull, _edge, _edgeSoft,
                                     _edgeColor, _edgeFull, _shaded, _sample, _tint, _dark, _darkFull,
                                     _darkInverse, _held, _heldSoft, _freedom })
             mat.Dispose();
