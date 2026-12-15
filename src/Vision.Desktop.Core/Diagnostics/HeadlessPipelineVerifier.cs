@@ -89,7 +89,7 @@ public static class HeadlessPipelineVerifier
             receiver.Start();
 
             using var client = new TcpClient();
-            await client.ConnectAsync(IPAddress.Loopback, port, ct);
+            await client.ConnectAsync(IPAddress.Loopback, receiver.Port, ct);
             await using var stream = client.GetStream();
 
             uint number = 0;
