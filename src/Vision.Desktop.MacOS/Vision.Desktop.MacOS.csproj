@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    macOS (Apple silicon) head: wires the Vision.Desktop.MacOS.Platform services into the shared Avalonia UI.
+    scripts/macos/build-app.sh publishes it self-contained and wraps it into Vision.app.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vision.Desktop.MacOS</RootNamespace>
+    <AssemblyName>Vision</AssemblyName>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' and '$(_IsPublishing)' == 'true'">osx-arm64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.24.4" />
+    <PackageReference Include="OpenCvSharp4.runtime.osx.arm64" Version="4.14.0.20261127" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vision.Desktop.Avalonia\Vision.Desktop.Avalonia.csproj" />
+    <ProjectReference Include="..\Vision.Desktop.Core\Vision.Desktop.Core.csproj" />
+    <ProjectReference Include="..\Vision.Desktop.MacOS.Platform\Vision.Desktop.MacOS.Platform.csproj" />
+    <ProjectReference Include="..\Vision.Protocol\Vision.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Vision.Desktop.Windows\Assets\Backgrounds\black.png" Link="Assets\Backgrounds\black.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Vision.Desktop.Windows\Assets\Models\rvm_mobilenetv3_fp32.onnx" Link="Assets\Models\rvm_mobilenetv3_fp32.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Vision.Desktop.Windows\Assets\Models\palm_detection_full_inf_post_192x192.onnx" Link="Assets\Models\palm_detection_full_inf_post_192x192.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Vision.Desktop.Windows\Assets\Models\hand_landmark_sparse_Nx3x224x224.onnx" Link="Assets\Models\hand_landmark_sparse_Nx3x224x224.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
