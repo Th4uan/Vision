@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 using Vision.Desktop.MacOS.Platform.VirtualCam;
 
 namespace Vision.Desktop.MacOS.Platform.Tests.VirtualCam;
@@ -5,27 +7,36 @@ namespace Vision.Desktop.MacOS.Platform.Tests.VirtualCam;
 public sealed class KnownVirtualCamerasTests
 {
     [MacFact]
-    public void SelectPreferred_PicksVisionWhenItsExtensionIsPresent()
+    public void Preference_PutsVisionFirstAndObsLast()
     {
-        var target = KnownVirtualCameras.SelectPreferred(_ => true);
-
-        Assert.Same(KnownVirtualCameras.Vision, target);
+        // OBS is last: when nothing is installed its MissingDevice error tells the user to install OBS Studio.
+        Assert.Equal([KnownVirtualCameras.Vision, KnownVirtualCameras.Obs], KnownVirtualCameras.Preference);
     }
 
     [MacFact]
-    public void SelectPreferred_FallsBackToObsWhenVisionIsMissing()
+    public void SelectInstalled_ReturnsAPreferredTarget()
     {
-        var target = KnownVirtualCameras.SelectPreferred(candidate => candidate == KnownVirtualCameras.Obs);
-
-        Assert.Same(KnownVirtualCameras.Obs, target);
+        Assert.Contains(KnownVirtualCameras.SelectInstalled(), KnownVirtualCameras.Preference);
     }
 
     [MacFact]
-    public void SelectPreferred_ReturnsObsWhenNothingIsInstalled()
+    public void Vision_MatchesTheCameraExtensionContract()
     {
-        // CmioSinkVirtualCamera then reports MissingDevice for OBS, which tells the user to install OBS Studio.
-        var target = KnownVirtualCameras.SelectPreferred(_ => false);
+        string contractPath = Path.Combine(FindRepositoryRoot(), "native", "macos", "VisionCameraExtension", "contract.json");
+        using var contract = JsonDocument.Parse(File.ReadAllText(contractPath));
 
-        Assert.Same(KnownVirtualCameras.Obs, target);
+        Assert.Equal(contract.RootElement.GetProperty("deviceName").GetString(), KnownVirtualCameras.Vision.Name);
+        Assert.Equal(contract.RootElement.GetProperty("deviceUID").GetString(), KnownVirtualCameras.Vision.DeviceUid);
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "Vision.MacOS.slnx")))
+                return directory.FullName;
+        }
+
+        throw new DirectoryNotFoundException($"Vision.MacOS.slnx not found above {AppContext.BaseDirectory}.");
     }
 }
