@@ -242,7 +242,7 @@ sudo firewall-cmd --list-ports
 The macOS head (`src/Vision.Desktop.MacOS`) runs the same Avalonia UI as Linux, with AVFoundation cameras, a Carbon ⌃⌥⇧T global shortcut and a per-user LaunchAgent for **Start with system** (`src/Vision.Desktop.MacOS.Platform`).
 
 - **Virtual camera**: Vision pushes its output into the sink stream of a CoreMediaIO camera extension. Its own extension ("Vision", `native/macos`) can only be activated from an app signed with a paid Apple Developer account, so in practice Vision uses **OBS Virtual Camera**: install [OBS Studio](https://obsproject.com), click **Start Virtual Camera** once so macOS activates its extension, then quit OBS. Vision looks for the camera only at startup, so restart Vision after installing OBS and starting its virtual camera. In Zoom, Teams, Discord or FaceTime choose "OBS Virtual Camera".
-- **Phone port**: the AirPlay Receiver holds TCP 5000, so Vision listens on the next free port (usually 5002) and announces it through discovery on UDP 5001; the status bar shows the port. On macOS 15 the first discovery from the phone asks for **Local Network** access.
+- **Phone port**: the AirPlay Receiver holds TCP 5000, so Vision listens on the next free port (usually TCP 5001; TCP and UDP ports are separate, so it does not clash with discovery) and announces it through discovery on UDP 5001; the status bar shows the port. On macOS 15 the first discovery from the phone asks for **Local Network** access.
 - **Permissions**: the computer camera needs System Settings → Privacy & Security → **Camera**. macOS ties these grants (Camera and Local Network) to the app's code signature, and an ad-hoc signature changes with every build, so each rebuilt Vision.app asks again.
 - **Settings and backgrounds**: `~/Library/Application Support/Vision`.
 
@@ -276,7 +276,7 @@ xattr -dr com.apple.quarantine /Applications/Vision.app
 Test without a phone: `Vision.TestSender` takes the port as an optional third argument.
 
 ```bash
-dotnet run --project tools/Vision.TestSender -- 127.0.0.1 /path/to/image.jpg 5002
+dotnet run --project tools/Vision.TestSender -- 127.0.0.1 /path/to/image.jpg <port shown in the status bar>
 ```
 
 ## Troubleshooting
