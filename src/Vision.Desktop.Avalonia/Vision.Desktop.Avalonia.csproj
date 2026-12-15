@@ -10,6 +10,13 @@
     <UseOnnxCuda Condition="'$(UseOnnxCuda)' == ''">false</UseOnnxCuda>
   </PropertyGroup>
 
+  <!-- The target OS: an explicit runtime identifier (dotnet publish -r osx-arm64) wins over the host OS. -->
+  <PropertyGroup>
+    <TargetIsMac>false</TargetIsMac>
+    <TargetIsMac Condition="'$(RuntimeIdentifier)' != '' And $(RuntimeIdentifier.StartsWith('osx'))">true</TargetIsMac>
+    <TargetIsMac Condition="'$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">true</TargetIsMac>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.23" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
@@ -17,7 +24,8 @@
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="$(OnnxRuntimeVersion)" Condition="'$(UseOnnxCuda)' != 'true'" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu" Version="$(OnnxRuntimeVersion)" Condition="'$(UseOnnxCuda)' == 'true'" />
-    <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="4.14.0.20261127" />
+    <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="4.14.0.20261127" Condition="'$(TargetIsMac)' != 'true'" />
+    <PackageReference Include="OpenCvSharp4.runtime.osx.arm64" Version="4.14.0.20261127" Condition="'$(TargetIsMac)' == 'true'" />
   </ItemGroup>
 
   <ItemGroup>
