@@ -1,7 +1,11 @@
 using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media;
+using Avalonia.Platform;
+using Avalonia.Threading;
 
 using Vision.Desktop.Avalonia;
+using Vision.Desktop.Avalonia.Views;
 using Vision.Desktop.Core.Diagnostics;
 using Vision.Desktop.MacOS;
 using Vision.Desktop.MacOS.Platform.Services;
@@ -34,4 +38,21 @@ static AppBuilder BuildAvaloniaApp() =>
                 new FontFallback { FontFamily = new FontFamily("Hiragino Sans") },
             ],
         })
+        .AfterSetup(builder => RestoreWindowOnDockClick(builder.Instance!))
         .LogToTrace();
+
+// Clicking the Dock icon asks a running app to reopen; bring back the window that minimize-to-tray hid.
+static void RestoreWindowOnDockClick(Application app)
+{
+    if (app.TryGetFeature<IActivatableLifetime>() is not { } lifetime) return;
+
+    lifetime.Activated += (_, e) =>
+    {
+        if (e.Kind == ActivationKind.Reopen)
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (app.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: MainWindow window })
+                    window.ShowFromTray();
+            });
+    };
+}

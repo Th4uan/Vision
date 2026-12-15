@@ -104,7 +104,8 @@ public partial class MainWindow : Window
         _tray.Menu = new NativeMenu { Items = { show, teleport, new NativeMenuItemSeparator(), exit } };
     }
 
-    private void ShowFromTray()
+    /// <summary>Shows the window again after minimize-to-tray hid it, restores it and brings it to the front.</summary>
+    public void ShowFromTray()
     {
         Show();
         if (WindowState == WindowState.Minimized)
