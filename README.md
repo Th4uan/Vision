@@ -7,7 +7,7 @@
 
 **English** | [Polski](README.pl.md)
 
-Turn your Android phone - or any webcam - into a smarter camera for your Windows or Linux PC (Linux support is experimental), with custom backgrounds and 13 teleport effects.
+Turn your Android phone - or any webcam - into a smarter camera for your Windows or Linux PC (Linux support is experimental), with custom backgrounds and 15 teleport effects.
 
 Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam" on Windows, a `v4l2loopback` camera named "Vision" on Linux) in Teams, Zoom, Discord, OBS, or any browser.
 
@@ -18,7 +18,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Automatic connection** - your phone discovers your computer on the local network, no IP address needed.
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
-- **Teleportation** - disappear and reappear with one of 13 effects inspired by anime, comics and films (press **T**).
+- **Teleportation** - disappear and reappear with one of 15 effects inspired by anime, comics and films (press **T**).
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
 - **11 languages** - Polish, English, French, German, Spanish, Portuguese, Italian, Czech, Turkish, Japanese and Simplified Chinese, switchable without restarting.
@@ -40,6 +40,8 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Mjölnir | Thor |
 | Speed Force | The Flash |
 | Jack Out | The Matrix |
+| Rinnegan | Naruto |
+| Izanagi | Naruto |
 
 ## Requirements
 
@@ -115,7 +117,7 @@ The Linux desktop host is a first-class Avalonia UI application sharing the port
 What differs from Windows:
 
 - **UI shell**: Avalonia 11 (shared UI in `src/Vision.Desktop.Avalonia`, Linux head in `src/Vision.Desktop.Linux`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
-- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 13 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
+- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 15 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
 - **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720, 30 fps) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
 - **Local cameras**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` with enumeration from `/sys/class/video4linux`, excluding the virtual "Vision" device and Softcam nodes as well as metadata nodes (`index != 0`). OpenCV returns BGR24, which the pipeline consumes through `FramePipeline.SubmitBgr`.
 - **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line shows which one is active (`GPU` or `CPU`).

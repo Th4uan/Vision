@@ -2,7 +2,7 @@
 
 [English](README.md) | **Polski**
 
-Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows lub Linuksem (Linux eksperymentalnie), z własnym tłem i 13 efektami teleportacji.
+Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows lub Linuksem (Linux eksperymentalnie), z własnym tłem i 15 efektami teleportacji.
 
 Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam” na Windows, kamera „Vision” z `v4l2loopback` na Linuksie) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
 
@@ -13,7 +13,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Automatyczne łączenie** - telefon sam znajduje komputer w sieci lokalnej, bez wpisywania adresu IP.
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow. Aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła; wycinanie osoby działa na karcie graficznej (DirectML) albo na procesorze.
-- **Teleportacja** - znikanie i pojawianie się z jednym z 13 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
+- **Teleportacja** - znikanie i pojawianie się z jednym z 15 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
 - **11 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski, włoski, czeski, turecki, japoński i chiński uproszczony; zmiana bez restartu.
@@ -35,6 +35,8 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Mjölnir | Thor |
 | Speed Force | The Flash |
 | Jack Out | The Matrix |
+| Rinnegan | Naruto |
+| Izanagi | Naruto |
 
 ## Wymagania
 
