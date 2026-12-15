@@ -29,6 +29,9 @@ public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpd
 
     public string TeleportHotkeyText => CarbonGlobalHotkey.ShortcutText;
 
+    // The AirPlay Receiver holds TCP 5000 on macOS; the phone learns the port in use from discovery.
+    public bool FallBackToFreeFramesPort => true;
+
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 
     public Task<IReadOnlyList<CameraInfo>> FindCamerasAsync() => MacCameraEnumerator.FindAllAsync();

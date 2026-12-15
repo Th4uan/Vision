@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Security;
@@ -25,7 +25,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private readonly IDesktopPlatform _platform;
     private readonly AppSettings _settings = AppSettings.Load();
-    private readonly FrameReceiver _receiver = new(Ports.Frames);
+    private readonly FrameReceiver _receiver;
     private readonly DiscoveryResponder _discovery = new();
     private readonly FramePipeline _pipeline = new();
     private readonly GestureTeleportService _gestures = new();
@@ -51,6 +51,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel(IDesktopPlatform platform)
     {
         _platform = platform;
+        _receiver = new FrameReceiver(Ports.Frames, platform.FallBackToFreeFramesPort);
         _statsTimer = new Timer(_ => _platform.Post(OnStatsTick));
 
         Status = Loc.T("App.Starting");

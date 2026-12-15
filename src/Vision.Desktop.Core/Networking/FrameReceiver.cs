@@ -1,17 +1,21 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
-using Vision.Protocol;
 using Vision.Protocol.Frames;
 using Vision.Desktop.Core.Localization;
 
 namespace Vision.Desktop.Core.Networking;
 
-public sealed class FrameReceiver(int preferredPort) : IDisposable
+/// <param name="port">The TCP port to listen on.</param>
+/// <param name="fallBackToFreePort">
+/// When set and <paramref name="port"/> is taken, listens on the next free port instead of failing
+/// (see <see cref="PortListener"/>). Off by default: the receiver binds <paramref name="port"/> or throws.
+/// </param>
+public sealed class FrameReceiver(int port, bool fallBackToFreePort = false) : IDisposable
 {
     private readonly CancellationTokenSource _cts = new();
     private TcpListener? _listener;
@@ -26,7 +30,15 @@ public sealed class FrameReceiver(int preferredPort) : IDisposable
 
     public void Start()
     {
-        _listener = PortListener.StartFirstAvailable(IPAddress.Any, preferredPort, new HashSet<int> { Ports.Discovery });
+        if (fallBackToFreePort)
+        {
+            _listener = PortListener.StartFirstAvailable(IPAddress.Any, port);
+        }
+        else
+        {
+            _listener = new TcpListener(IPAddress.Any, port);
+            _listener.Start();
+        }
         Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
         _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
         StatusChanged?.Invoke(Loc.T("Phone.WaitingPort", Port));
