@@ -9,4 +9,12 @@
     <Authors>Adam Osmański</Authors>
     <Copyright>Copyright © 2026 Adam Osmański</Copyright>
   </PropertyGroup>
+
+  <!-- Native ONNX Runtime version. macOS needs a newer one: with 1.24 the CoreML provider splits the
+       model into many pieces and is no faster than the CPU. DirectML (Windows) has no release newer
+       than 1.24.4, so the other platforms stay on 1.24. -->
+  <PropertyGroup>
+    <OnnxRuntimeVersion>1.24.4</OnnxRuntimeVersion>
+    <OnnxRuntimeVersion Condition="$([MSBuild]::IsOSPlatform('OSX'))">1.32.0</OnnxRuntimeVersion>
+  </PropertyGroup>
 </Project>
