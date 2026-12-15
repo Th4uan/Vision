@@ -13,7 +13,7 @@ internal static class RinneganEye
 
     // Shape, as fractions of the half width of the eye. The pupil sits nearer the upper lid than the lower one.
     private const float UpperLid = 0.4f;
-    private const float LowerLid = 0.66f;
+    private const float LowerLid = 0.68f;
     private const float LidCurve = 0.62f;
     private const float Pupil = 0.09f;
     private const float Outermost = 0.95f;
@@ -21,11 +21,13 @@ internal static class RinneganEye
     private const float RingInk = 0.6f;
     private const float MinSpacing = 2.8f;
     private const float InnerGlow = 0.22f;
-    private const float EdgeGlow = 0.3f;
+    private const float BaseGlow = 0.15f;
+    private const float RimGlow = 0.22f;
     private const float MaxGlow = 1.5f;
-    // Toward the lids the eyeball darkens a little and the rings fade out, so the eye sits inside them.
-    private const float LidShade = 0.12f;
-    private const float LidReach = 0.2f;
+    // The edge fades in over this share of the half width; the lids and lashes, the dark pixels of the real eye
+    // within this share of it, stay on top.
+    private const float Feather = 0.1f;
+    private const float LidReach = 0.3f;
     private const float Highlight = 0.1f;
 
     // B, G, R.
@@ -42,13 +44,17 @@ internal static class RinneganEye
     /// <param name="rings">0..1: the rings ripple out of the pupil to their places as this rises.</param>
     /// <param name="breath">Phase of the rings' slow pulse, in turns.</param>
     /// <param name="glow">Strength of the glow; 1 is the resting glow.</param>
-    public static unsafe void Draw(Mat output, Point2f center, float width, float roll, float opacity, float rings, float breath, float glow)
+    /// <param name="lids">
+    /// The real eye as the camera saw it, the same size as <paramref name="output"/>, whose dark lids and lashes stay
+    /// on top of the painted eye; <paramref name="output"/> itself when it hasn't been painted over.
+    /// </param>
+    public static unsafe void Draw(Mat output, Mat lids, Point2f center, float width, float roll, float opacity, float rings, float breath, float glow)
     {
         if (opacity <= 0.002f || width < 4) return;
 
         float a = width / 2f;
         float upper = a * UpperLid, lower = a * LowerLid;
-        float feather = Math.Max(1.2f, a * 0.12f);
+        float feather = Math.Max(1.2f, a * Feather);
         float pupil = Math.Max(1.2f, a * Pupil);
         // Evenly spaced out to the corners, but never closer than a few pixels: a small eye shows fewer rings.
         float spacing = Math.Max(a * (Outermost - Pupil) / Rings, MinSpacing);
@@ -64,9 +70,7 @@ internal static class RinneganEye
             strength[k] = Math.Clamp(grow * 1.6f, 0f, 1f) * RingInk;
         }
 
-        float reach = a + 2;
-        var box = new Rect((int)MathF.Floor(center.X - reach), (int)MathF.Floor(center.Y - reach), (int)MathF.Ceiling(2 * reach) + 1, (int)MathF.Ceiling(2 * reach) + 1)
-                  & new Rect(0, 0, output.Cols, output.Rows);
+        var box = Bounds(center, width) & new Rect(0, 0, output.Cols, output.Rows);
         if (box.Width <= 0 || box.Height <= 0) return;
 
         float cos = MathF.Cos(roll), sin = MathF.Sin(roll);
@@ -74,11 +78,14 @@ internal static class RinneganEye
         float glowAmount = Math.Min(glow, MaxGlow) * opacity * Math.Min(1f, a / 20f);
         long step = output.Step();
         byte* data = (byte*)output.Data;
+        long lidStep = lids.Step();
+        byte* lidData = (byte*)lids.Data;
 
         for (int y = box.Top; y < box.Bottom; y++)
         {
             byte* pixel = data + y * step + box.Left * 3;
-            for (int x = box.Left; x < box.Right; x++, pixel += 3)
+            byte* real = lidData + y * lidStep + box.Left * 3;
+            for (int x = box.Left; x < box.Right; x++, pixel += 3, real += 3)
             {
                 float dx = x - center.X, dy = y - center.Y;
                 float u = dx * cos + dy * sin;
@@ -89,25 +96,29 @@ internal static class RinneganEye
                 float lid = MathF.Pow(1f - across * across, LidCurve);
                 float belowUpper = lid * upper + v, aboveLower = lid * lower - v;
                 float inside = Math.Min(Math.Min(belowUpper, aboveLower), a - MathF.Abs(u));
-                float cover = Math.Clamp(inside / feather + 0.5f, 0f, 1f) * opacity;
-
+                // Fades in from just outside the lids to a little inside them.
+                float cover = Easing.Smooth(inside / (2f * feather) + 0.25f);
                 if (cover <= 0) continue;
 
+                // Lids and lashes stay on top: near the edge, the darker the real pixel, the more of it shows.
                 float b = pixel[0], g = pixel[1], r = pixel[2];
+                float luma = 0.114f * real[0] + 0.587f * real[1] + 0.299f * real[2];
+                float lidZone = 1f - Math.Clamp(inside / (a * LidReach), 0f, 1f);
+                float lash = Math.Clamp((100f - luma) / 60f, 0f, 1f) * lidZone;
+                cover *= (1f - lash) * opacity;
+
                 float radius = MathF.Sqrt(u * u + v * v);
                 float t = MathF.Pow(Math.Min(1f, radius / a), 1.3f);
                 // The upper lid and lashes cast a soft shadow over the top of the eye.
                 float under = 1f - Math.Clamp(belowUpper / (upper * 0.7f), 0f, 1f);
-                // A little shading toward the lids, gone again right at the edge so it never draws an outline.
-                float near = 1f - Math.Clamp(inside / (a * LidReach), 0f, 1f);
-                float edge = Math.Clamp(inside / (2f * feather), 0f, 1f);
-                float shade = (1f - 0.5f * under * under) * (1f - LidShade * near * near * edge);
+                float shade = 1f - 0.5f * under * under;
 
                 // Lit from within: brightest around the pupil.
                 float within = 1f - Math.Min(1f, radius / a);
                 float light = InnerGlow * within * within * glowAmount;
-                // And a faint lavender glow that lifts the whole eyeball, strongest toward its rim.
-                float rimGlow = EdgeGlow * glowAmount * (0.4f + 0.6f * Math.Min(1f, radius / a));
+                // And a faint lavender glow over the eyeball, a little stronger just inside its rim.
+                float nearRim = Math.Clamp(inside / feather, 0f, 1f) * (1f - Math.Clamp(inside / (a * LidReach), 0f, 1f));
+                float rimGlow = (BaseGlow + RimGlow * nearRim) * glowAmount;
 
                 float dot = Math.Clamp(pupil - radius + 0.5f, 0f, 1f);
                 float ink = 0f;
@@ -127,6 +138,13 @@ internal static class RinneganEye
                 pixel[2] = (byte)Math.Clamp(r, 0f, 255f);
             }
         }
+    }
+
+    /// <summary>The pixels an eye of this size at <paramref name="center"/> may paint, unclipped.</summary>
+    public static Rect Bounds(Point2f center, float width)
+    {
+        float reach = width / 2f + 2;
+        return new Rect((int)MathF.Floor(center.X - reach), (int)MathF.Floor(center.Y - reach), (int)MathF.Ceiling(2 * reach) + 1, (int)MathF.Ceiling(2 * reach) + 1);
     }
 
     private static float Eyeball(int channel, float t, float shade, float light, float glow, float ink, float dot, float shine)
