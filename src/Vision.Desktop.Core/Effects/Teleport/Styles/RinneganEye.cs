@@ -3,33 +3,35 @@ using OpenCvSharp;
 namespace Vision.Desktop.Core.Effects.Teleport.Styles;
 
 /// <summary>
-/// Paints one Rinnegan-like eye over a real one: a lavender eyeball filling the whole eye opening, five dark purple
-/// rings evenly spaced from a small pupil out to the corners, and a soft glow hugging the lids. Procedural, pixel by
-/// pixel over the eye's own small patch.
+/// Paints one Rinnegan-like eye over a real one: a mid-lavender eyeball filling the whole eye opening, glowing softly
+/// from within, with five thin dark purple rings evenly spaced from a small pupil out to the corners. Procedural,
+/// pixel by pixel over the eye's own small patch.
 /// </summary>
 internal static class RinneganEye
 {
     public const int Rings = 5;
 
     // Shape, as fractions of the half width of the eye. The pupil sits nearer the upper lid than the lower one.
-    private const float UpperLid = 0.4f;
-    private const float LowerLid = 0.56f;
+    private const float UpperLid = 0.44f;
+    private const float LowerLid = 0.74f;
     private const float LidCurve = 0.62f;
-    private const float Pupil = 0.1f;
+    private const float Pupil = 0.09f;
     private const float Outermost = 0.95f;
-    private const float RingWidth = 0.32f;
-    private const float RingInk = 0.85f;
+    private const float RingWidth = 0.2f;
+    private const float RingInk = 0.6f;
     private const float MinSpacing = 2.8f;
-    private const float GlowReach = 0.15f;
-    private const float GlowLevel = 0.22f;
+    private const float InnerGlow = 0.22f;
+    private const float GlowReach = 0.08f;
+    private const float GlowLevel = 0.06f;
     private const float MaxGlow = 1.5f;
     private const float Highlight = 0.1f;
 
     // B, G, R.
-    private static readonly float[] Center = [234, 180, 202];
-    private static readonly float[] Edge = [192, 112, 146];
-    private static readonly float[] Ink = [86, 30, 64];
-    private static readonly float[] GlowColor = [255, 196, 222];
+    private static readonly float[] Center = [222, 160, 182];
+    private static readonly float[] Edge = [192, 116, 144];
+    private static readonly float[] Ink = [120, 52, 88];
+    private static readonly float[] PupilInk = [84, 30, 60];
+    private static readonly float[] GlowColor = [255, 170, 205];
 
     /// <param name="center">Center of the eye (the pupil), in pixels.</param>
     /// <param name="width">Width of the eye opening, corner to corner, in pixels.</param>
@@ -44,11 +46,11 @@ internal static class RinneganEye
 
         float a = width / 2f;
         float upper = a * UpperLid, lower = a * LowerLid;
-        float feather = Math.Max(0.8f, a * 0.06f);
+        float feather = Math.Max(1f, a * 0.09f);
         float pupil = Math.Max(1.2f, a * Pupil);
         // Evenly spaced out to the corners, but never closer than a few pixels: a small eye shows fewer rings.
         float spacing = Math.Max(a * (Outermost - Pupil) / Rings, MinSpacing);
-        float halfLine = Math.Max(0.6f, spacing * RingWidth / 2f);
+        float halfLine = Math.Max(0.45f, spacing * RingWidth / 2f);
 
         Span<float> radii = stackalloc float[Rings];
         Span<float> strength = stackalloc float[Rings];
@@ -96,19 +98,24 @@ internal static class RinneganEye
                 {
                     float radius = MathF.Sqrt(u * u + v * v);
                     float t = MathF.Pow(Math.Min(1f, radius / a), 1.3f);
-                    float shade = 1f - 0.25f * Math.Clamp(1f - belowUpper / (upper * 0.8f), 0f, 1f);
+                    float shade = 1f - 0.2f * Math.Clamp(1f - belowUpper / (upper * 0.8f), 0f, 1f);
 
-                    float ink = Math.Clamp(pupil - radius + 0.5f, 0f, 1f);
+                    // Lit from within: brightest around the pupil.
+                    float within = 1f - Math.Min(1f, radius / a);
+                    float light = InnerGlow * within * within * glowAmount;
+
+                    float dot = Math.Clamp(pupil - radius + 0.5f, 0f, 1f);
+                    float ink = 0f;
                     for (int k = 0; k < Rings; k++)
                         ink = Math.Max(ink, Math.Clamp(halfLine - MathF.Abs(radius - radii[k]) + 0.5f, 0f, 1f) * strength[k]);
 
                     float hx = u + a * 0.3f, hy = v + a * 0.2f;
                     float shine = Math.Clamp(1f - MathF.Sqrt(hx * hx + hy * hy) / (a * Highlight), 0f, 1f);
-                    shine *= shine * 0.6f;
+                    shine *= shine * 0.4f;
 
-                    b = Mix(b, Eyeball(0, t, shade, ink, shine), cover);
-                    g = Mix(g, Eyeball(1, t, shade, ink, shine), cover);
-                    r = Mix(r, Eyeball(2, t, shade, ink, shine), cover);
+                    b = Mix(b, Eyeball(0, t, shade, light, ink, dot, shine), cover);
+                    g = Mix(g, Eyeball(1, t, shade, light, ink, dot, shine), cover);
+                    r = Mix(r, Eyeball(2, t, shade, light, ink, dot, shine), cover);
                     add *= 1f - 0.8f * cover;
                 }
 
@@ -119,10 +126,12 @@ internal static class RinneganEye
         }
     }
 
-    private static float Eyeball(int channel, float t, float shade, float ink, float shine)
+    private static float Eyeball(int channel, float t, float shade, float light, float ink, float dot, float shine)
     {
         float color = (Center[channel] + (Edge[channel] - Center[channel]) * t) * shade;
+        color += (255f - color) * light;
         color += (Ink[channel] - color) * ink;
+        color += (PupilInk[channel] - color) * dot;
         return color + (255f - color) * shine;
     }
 
