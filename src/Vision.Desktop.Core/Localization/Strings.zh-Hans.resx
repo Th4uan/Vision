@@ -63,6 +63,8 @@
   <data name="Style.Lightning" xml:space="preserve"><value>雷神之锤</value></data>
   <data name="Style.Speed" xml:space="preserve"><value>神速力</value></data>
   <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>轮回眼</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>伊邪那岐</value></data>
   <data name="Color.Red" xml:space="preserve"><value>红色</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>蓝色</value></data>
   <data name="Color.Green" xml:space="preserve"><value>绿色</value></data>

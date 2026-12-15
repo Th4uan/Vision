@@ -63,6 +63,8 @@
   <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
   <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
   <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Color.Red" xml:space="preserve"><value>Rosso</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>Blu</value></data>
   <data name="Color.Green" xml:space="preserve"><value>Verde</value></data>
