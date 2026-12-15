@@ -235,6 +235,44 @@ sudo firewall-cmd --reload
 sudo firewall-cmd --list-ports
 ```
 
+## macOS port (experimental)
+
+> **Experimental:** Apple silicon (arm64), macOS 13 or newer. The app is ad-hoc signed, not notarized.
+
+The macOS head (`src/Vision.Desktop.MacOS`) runs the same Avalonia UI as Linux, with AVFoundation cameras, a Carbon ⌃⌥⇧T global shortcut and a per-user LaunchAgent for **Start with system** (`src/Vision.Desktop.MacOS.Platform`).
+
+- **Virtual camera**: Vision pushes its output into the sink stream of a CoreMediaIO camera extension. Its own extension ("Vision", `native/macos`) can only be activated from an app signed with a paid Apple Developer account, so in practice Vision uses **OBS Virtual Camera**: install [OBS Studio](https://obsproject.com), click **Start Virtual Camera** once so macOS activates its extension, then quit OBS. In Zoom, Teams, Discord or FaceTime choose "OBS Virtual Camera".
+- **Phone port**: the AirPlay Receiver holds TCP 5000, so Vision listens on the next free port (usually 5002) and announces it through discovery on UDP 5001; the status bar shows the port. On macOS 15 the first discovery from the phone asks for **Local Network** access.
+- **Permissions**: the computer camera needs System Settings → Privacy & Security → **Camera**.
+- **Settings and backgrounds**: `~/Library/Application Support/Vision`.
+
+Build, test and run from source (.NET 10 SDK and the Command Line Tools, no Xcode needed):
+
+```bash
+dotnet build Vision.MacOS.slnx
+dotnet test Vision.MacOS.slnx
+dotnet run --project src/Vision.Desktop.MacOS
+```
+
+Build the app bundle (optionally a disk image) into `artifacts/macos/`:
+
+```bash
+bash scripts/macos/build-app.sh          # artifacts/macos/Vision.app
+bash scripts/macos/build-app.sh --dmg    # also artifacts/macos/Vision-<version>-arm64.dmg
+```
+
+A copy of Vision.app that was downloaded (or copied from the DMG on another Mac) is quarantined, and Gatekeeper refuses ad-hoc signed apps ("Vision is damaged" or "cannot be verified"). Remove the quarantine flag after copying it to Applications:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Vision.app
+```
+
+Test without a phone: `Vision.TestSender` takes the port as an optional third argument.
+
+```bash
+dotnet run --project tools/Vision.TestSender -- 127.0.0.1 /path/to/image.jpg 5002
+```
+
 ## Troubleshooting
 
 ### Windows
@@ -343,12 +381,17 @@ src/
   Vision.Desktop.Windows/ Windows application (WPF, MVVM): WinRT cameras, DirectShow softcam, DirectML matting
   Vision.Desktop.Avalonia/ shared Avalonia UI for the Linux and macOS hosts (main window, themes, tray, preview)
   Vision.Desktop.Linux/   Linux application head: V4L2 cameras, v4l2loopback softcam, X11 hotkey, XDG autostart
+  Vision.Desktop.MacOS/   macOS application head (composition root, Vision.app via scripts/macos/build-app.sh)
+  Vision.Desktop.MacOS.Platform/ macOS services: AVFoundation cameras, CoreMediaIO virtual camera sink, Carbon hotkey, LaunchAgent
   Vision.Mobile/          Android application (.NET MAUI, CameraX): camera capture and video streaming
 tests/                    unit tests (protocol and desktop core/headless pipeline)
 tools/                    developer tools (e.g. Vision.TestSender: sends test video without a phone)
 third_party/              third-party libraries bundled with the Windows application
 installer/                Windows installer script
 scripts/linux/            Linux setup helpers (v4l2loopback, firewall)
+scripts/macos/            macOS app bundle and disk image build
+packaging/                Linux AppImage and macOS bundle metadata (Info.plist, entitlements)
+native/macos/             Vision CoreMediaIO camera extension (needs a paid Apple Developer account to activate)
 ```
 
 ### How it works
