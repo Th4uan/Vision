@@ -137,6 +137,9 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Start with system</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>In Teams, Zoom, Discord or OBS, choose the “Vision” virtual camera (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>No picture? Make sure your user is in the video group and another app is not using the camera.</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>Virtual camera missing — install OBS Studio and start its virtual camera once (see README)</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>In Zoom, Teams, Discord or FaceTime, choose the “OBS Virtual Camera” camera. OBS itself doesn't need to be open.</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>No picture? Allow Vision in System Settings → Privacy &amp; Security → Camera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Trigger with hand gesture (hold ~0.5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Peace sign (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Open palm (🖐️)</value></data>
