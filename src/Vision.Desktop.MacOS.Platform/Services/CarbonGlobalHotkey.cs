@@ -16,6 +16,7 @@ namespace Vision.Desktop.MacOS.Platform.Services;
 /// </summary>
 public sealed unsafe class CarbonGlobalHotkey : IGlobalHotkey
 {
+    /// <summary>The shortcut as macOS menus show it; the head reports it as the teleport hotkey text.</summary>
     public const string ShortcutText = "⌃⌥⇧T";
 
     private const uint Signature = 0x5649534E; // 'VISN'
@@ -25,8 +26,6 @@ public sealed unsafe class CarbonGlobalHotkey : IGlobalHotkey
     private GCHandle _self;
     private nint _handler;
     private nint _hotKey;
-
-    public string Text => ShortcutText;
 
     public event Action? Pressed;
 
