@@ -18,4 +18,8 @@ public class HeadlessVerifyCommandTests
     [Fact]
     public async Task UnknownOption_ReturnsUsageError() =>
         Assert.Equal(2, await HeadlessVerifyCommand.RunAsync(["--headless-verify", "in.jpg", "out.png", "--bogus"]));
+
+    [Fact]
+    public async Task NoBackgroundWithoutRoom_ReturnsUsageError() =>
+        Assert.Equal(2, await HeadlessVerifyCommand.RunAsync(["--headless-verify", "in.jpg", "out.png", "--background", "none"]));
 }

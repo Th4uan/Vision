@@ -53,6 +53,36 @@ public class HeadlessPipelineTests : IDisposable
     }
 
     [Fact]
+    public async Task HeadlessVerifier_WithoutBackground_LeavesIdleFramesUntouchedAndTeleportsOverTheRoom()
+    {
+        string model = Path.Combine(AppContext.BaseDirectory, "Assets", "Models", "rvm_mobilenetv3_fp32.onnx");
+
+        using var jpegFrame = new Mat(480, 640, MatType.CV_8UC3, new Scalar(40, 80, 190));
+        Cv2.Rectangle(jpegFrame, new Rect(240, 110, 150, 300), new Scalar(30, 40, 215), -1);
+        Cv2.ImEncode(".jpg", jpegFrame, out var jpeg);
+        var composed = new byte[OutputFormat.BufferSize];
+        using (var composer = new FrameComposer())
+            Assert.True(composer.Compose(jpeg, 0, false, composed));
+
+        string roomPath = Path.Combine(_root, "room.png");
+        using (var room = new Mat(720, 1280, MatType.CV_8UC3, new Scalar(120, 160, 60)))
+            Cv2.ImWrite(roomPath, room);
+
+        var result = await HeadlessPipelineVerifier.RunAsync(
+            jpeg, model, backgroundPath: null, teleportStyleId: "blink", useGpu: false, roomPath: roomPath);
+
+        Assert.Equal(composed, result.IdleFrame);
+        Assert.False(result.MattedWhileIdle);
+        Assert.Equal(result.BackgroundFrame, result.HiddenFrame);
+        Assert.Equal(new byte[] { 120, 160, 60 }, result.HiddenFrame[..3]);
+    }
+
+    [Fact]
+    public async Task HeadlessVerifier_WithoutBackgroundOrRoom_IsRejected() =>
+        await Assert.ThrowsAsync<ArgumentException>(() => HeadlessPipelineVerifier.RunAsync(
+            [1], Path.Combine(AppContext.BaseDirectory, "Assets", "Models", "rvm_mobilenetv3_fp32.onnx"), backgroundPath: null));
+
+    [Fact]
     public void Localization_EmbeddedNewLinuxStringsExist()
     {
         string text = Loc.T("VirtualCam.LinuxMissing");
