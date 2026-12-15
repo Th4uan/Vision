@@ -38,11 +38,11 @@ public sealed class HandGestureDetector : IDisposable
 
     public HandGestureDetector(string palmModelPath, string landmarkModelPath, bool useGpu = true)
     {
-        (_palmSession, string palmProvider) = CreateSession(palmModelPath, useGpu);
-        (_landmarkSession, string landmarkProvider) = CreateSession(landmarkModelPath, useGpu);
+        (_palmSession, string palmProvider) = MattingProviderSelection.CreateSession(palmModelPath, useGpu);
+        (_landmarkSession, string landmarkProvider) = MattingProviderSelection.CreateSession(landmarkModelPath, useGpu);
         _palmInputName = _palmSession.InputMetadata.Keys.First();
         _landmarkInputName = _landmarkSession.InputMetadata.Keys.First();
-        Provider = palmProvider == "GPU" && landmarkProvider == "GPU" ? "GPU" : landmarkProvider;
+        Provider = palmProvider == landmarkProvider ? palmProvider : $"{palmProvider}+{landmarkProvider}";
     }
 
     public string Provider { get; }
@@ -206,25 +206,6 @@ public sealed class HandGestureDetector : IDisposable
 
     private static double NormalizeRadians(double angle) =>
         angle - 2.0 * Math.PI * Math.Floor((angle + Math.PI) / (2.0 * Math.PI));
-
-    private static (InferenceSession Session, string Provider) CreateSession(string path, bool useGpu) =>
-        MattingProviderSelection.Create(
-            useGpu,
-            "GPU",
-            () =>
-            {
-                using var options = new SessionOptions
-                {
-                    EnableMemoryPattern = false,
-                    ExecutionMode = ExecutionMode.ORT_SEQUENTIAL,
-                };
-                if (OperatingSystem.IsWindows())
-                    options.AppendExecutionProvider_DML(0);
-                else
-                    options.AppendExecutionProvider_CUDA(0);
-                return new InferenceSession(path, options);
-            },
-            () => new InferenceSession(path));
 
     public void Dispose()
     {
