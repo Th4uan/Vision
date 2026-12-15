@@ -19,7 +19,7 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
 
     public bool IsStartupEnabled => StartupService.IsEnabled;
 
-    public string TeleportHotkeyText => X11GlobalHotkey.Shortcut;
+    public string TeleportHotkeyText => X11GlobalHotkey.Text;
 
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 
