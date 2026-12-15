@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using OpenCvSharp;
 using Vision.Desktop.Core.Video;
+using Vision.Desktop.MacOS.Platform.Sources;
 using Vision.Desktop.MacOS.Platform.VirtualCam;
 using Xunit.Abstractions;
 
@@ -48,7 +49,8 @@ public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
 
         try
         {
-            int index = AvFoundationIndexOf(KnownVirtualCameras.Obs);
+            // A CoreMediaIO device UID is its AVFoundation uniqueID.
+            int index = MacCameraEnumerator.ResolveOpenCvIndex(KnownVirtualCameras.Obs.DeviceUid);
             using var capture = new VideoCapture(index, VideoCaptureAPIs.AVFOUNDATION);
             Assert.True(capture.IsOpened(), $"AVFoundation device #{index} did not open (Camera permission granted?).");
 
@@ -108,12 +110,6 @@ public sealed class ObsVirtualCameraReadbackTests(ITestOutputHelper output)
         }
         return frame;
     }
-
-    /// <summary>OpenCV numbers AVFoundation devices in uniqueID order; a CMIO device UID is its AVFoundation uniqueID.</summary>
-    private static int AvFoundationIndexOf(VirtualCameraTarget target) =>
-        CmioDeviceLocator.EnumerateDevices()
-            .Where(device => CmioDeviceLocator.EnumerateStreams(device.Id).Any(stream => stream.Direction != 0))
-            .Count(device => string.CompareOrdinal(device.Uid, target.DeviceUid) < 0);
 
     private static bool Close(Vec3b expected, Vec3b actual) =>
         Math.Abs(expected.Item0 - actual.Item0) <= Tolerance

@@ -2,7 +2,8 @@ namespace Vision.Desktop.MacOS.Platform.VirtualCam;
 
 /// <summary>
 /// A CoreMediaIO camera extension that exposes a sink stream Vision can push frames into.
-/// The device is matched by <paramref name="DeviceUid"/> first and by <paramref name="Name"/> as a fallback.
+/// The device is matched by <paramref name="DeviceUid"/> first and by <paramref name="Name"/> as a fallback;
+/// either way it must expose a sink stream.
 /// </summary>
 public sealed record VirtualCameraTarget(string Name, string DeviceUid);
 
@@ -20,13 +21,17 @@ public static class KnownVirtualCameras
     /// </summary>
     public static VirtualCameraTarget Vision { get; } = new("Vision", "27BE6D1F-1227-4A4B-9CD9-B3324810BAF7");
 
-    /// <summary>The preferred camera among the extensions installed and enabled on this Mac.</summary>
-    public static VirtualCameraTarget SelectInstalled() => SelectPreferred(CmioDeviceLocator.IsPresent);
+    /// <summary>
+    /// Vision's own camera first, then OBS Virtual Camera. Vision's extension can only be activated by an app signed
+    /// with a paid Apple Developer account, so most installs end up on OBS, the fallback whose missing-device error
+    /// tells the user to install it.
+    /// </summary>
+    public static IReadOnlyList<VirtualCameraTarget> Preference { get; } = [Vision, Obs];
 
     /// <summary>
-    /// Vision's own camera when <paramref name="isPresent"/> finds it, otherwise OBS Virtual Camera. Vision's extension
-    /// can only be activated by an app signed with a paid Apple Developer account, so most installs end up on OBS.
+    /// The preferred camera among the extensions installed with a usable sink stream; OBS when there is none.
+    /// <c>new CmioSinkVirtualCamera()</c> makes the same choice while opening it, with a single device enumeration.
     /// </summary>
-    public static VirtualCameraTarget SelectPreferred(Func<VirtualCameraTarget, bool> isPresent) =>
-        isPresent(Vision) ? Vision : Obs;
+    public static VirtualCameraTarget SelectInstalled() =>
+        CmioDeviceLocator.TryResolve(CmioDeviceLocator.EnumerateDevices(), Preference)?.Target ?? Obs;
 }
