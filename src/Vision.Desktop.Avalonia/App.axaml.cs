@@ -3,11 +3,11 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
 using Vision.Desktop.Core.Localization;
-using Vision.Desktop.Linux.Localization;
+using Vision.Desktop.Avalonia.Localization;
 using Vision.Desktop.Core.Settings;
-using Vision.Desktop.Linux.Views;
+using Vision.Desktop.Avalonia.Views;
 
-namespace Vision.Desktop.Linux;
+namespace Vision.Desktop.Avalonia;
 
 public partial class App : Application
 {

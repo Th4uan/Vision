@@ -10,14 +10,14 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 
 using Vision.Desktop.Core.Localization;
-using Vision.Desktop.Linux.Localization;
+using Vision.Desktop.Avalonia.Localization;
 using Vision.Desktop.Core.Platform;
-using Vision.Desktop.Linux.Platform;
+using Vision.Desktop.Avalonia.Platform;
 using Vision.Desktop.Core.Services;
-using Vision.Desktop.Linux.Services;
+using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.ViewModels;
 
-namespace Vision.Desktop.Linux.Views;
+namespace Vision.Desktop.Avalonia.Views;
 
 public partial class MainWindow : Window
 {

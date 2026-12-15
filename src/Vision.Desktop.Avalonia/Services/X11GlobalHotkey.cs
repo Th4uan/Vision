@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace Vision.Desktop.Linux.Services;
+namespace Vision.Desktop.Avalonia.Services;
 
 public sealed partial class X11GlobalHotkey : IDisposable
 {

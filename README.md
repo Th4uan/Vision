@@ -114,7 +114,7 @@ The Linux desktop host is a first-class Avalonia UI application sharing the port
 
 What differs from Windows:
 
-- **UI shell**: Avalonia 11 (`src/Vision.Desktop.Linux`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
+- **UI shell**: Avalonia 11 (`src/Vision.Desktop.Avalonia`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
 - **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 13 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
 - **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720, 30 fps) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
 - **Local cameras**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` with enumeration from `/sys/class/video4linux`, excluding the virtual "Vision" device and Softcam nodes as well as metadata nodes (`index != 0`). OpenCV returns BGR24, which the pipeline consumes through `FramePipeline.SubmitBgr`.
@@ -128,10 +128,10 @@ What differs from Windows:
 Requires the .NET SDK 10.0.403 or newer; `global.json` requests `10.0.403` with `rollForward: latestFeature`. The Linux solution excludes `Vision.Mobile` (the MAUI Android workload is not required) and the Windows WPF project.
 
 ```bash
-dotnet build Vision.Linux.slnx
+dotnet build Vision.Avalonia.slnx
 dotnet test tests/Vision.Protocol.Tests/Vision.Protocol.Tests.csproj
 dotnet test tests/Vision.Desktop.Core.Tests/Vision.Desktop.Core.Tests.csproj
-dotnet run --project src/Vision.Desktop.Linux
+dotnet run --project src/Vision.Desktop.Avalonia
 ```
 
 Run the folder picker/background dialog with a desktop portal or GTK file chooser available (Avalonia `StorageProvider`); on minimal window managers install `xdg-desktop-portal` and a compatible backend.
@@ -139,7 +139,7 @@ Run the folder picker/background dialog with a desktop portal or GTK file choose
 Optional CUDA matting build (uses `Microsoft.ML.OnnxRuntime.Gpu` instead of the CPU package and tries CUDA first):
 
 ```bash
-dotnet build src/Vision.Desktop.Linux/Vision.Desktop.Linux.csproj -p:UseOnnxCuda=true
+dotnet build src/Vision.Desktop.Avalonia/Vision.Desktop.Avalonia.csproj -p:UseOnnxCuda=true
 ```
 
 If CUDA is unavailable at runtime, Vision logs the active provider as `CPU` in the status line and keeps working.
@@ -148,7 +148,7 @@ Headless verification does not need a GUI, a camera or a desktop session. It ope
 
 ```bash
 # any test image works; --background is optional (defaults to the built-in black background)
-dotnet run --project src/Vision.Desktop.Linux -- \
+dotnet run --project src/Vision.Desktop.Avalonia -- \
   --headless-verify /tmp/test.jpg /tmp/vision-out.png \
   --background /tmp/background.png --teleport blink
 ```
@@ -207,7 +207,7 @@ ffplay -f v4l2 -i /dev/video10
 If the device has a different name, point Vision at it explicitly:
 
 ```bash
-VISION_V4L2_DEVICE=/dev/video10 dotnet run --project src/Vision.Desktop.Linux
+VISION_V4L2_DEVICE=/dev/video10 dotnet run --project src/Vision.Desktop.Avalonia
 ```
 
 ## Linux firewall
@@ -307,7 +307,7 @@ dotnet build Vision.slnx
 dotnet test
 ```
 
-On Linux use `Vision.Linux.slnx` as shown in [Linux build and run](#linux-build-and-run).
+On Linux use `Vision.Avalonia.slnx` as shown in [Linux build and run](#linux-build-and-run).
 
 The Windows virtual camera requires one-time Softcam registration (run as administrator):
 
@@ -341,7 +341,7 @@ src/
   Vision.Protocol/        shared protocol for phone and computer (frames, discovery, ports)
   Vision.Desktop.Core/    portable pipeline for desktop hosts (networking, video, effects, backgrounds, matting, localization, settings, Linux V4L2/V4L2loopback helpers)
   Vision.Desktop.Windows/ Windows application (WPF, MVVM): WinRT cameras, DirectShow softcam, DirectML matting
-  Vision.Desktop.Linux/   Linux application (Avalonia, MVVM): V4L2 cameras, v4l2loopback softcam, XDG autostart
+  Vision.Desktop.Avalonia/   Linux application (Avalonia, MVVM): V4L2 cameras, v4l2loopback softcam, XDG autostart
   Vision.Mobile/          Android application (.NET MAUI, CameraX): camera capture and video streaming
 tests/                    unit tests (protocol and desktop core/headless pipeline)
 tools/                    developer tools (e.g. Vision.TestSender: sends test video without a phone)

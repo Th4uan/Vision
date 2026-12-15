@@ -5,7 +5,7 @@ using Avalonia.Data.Converters;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 
-namespace Vision.Desktop.Linux;
+namespace Vision.Desktop.Avalonia;
 
 public sealed class ImageBytesConverter : IValueConverter
 {

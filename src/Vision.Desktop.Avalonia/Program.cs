@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Media;
 
 using Vision.Desktop.Core;
-using Vision.Desktop.Linux;
+using Vision.Desktop.Avalonia;
 using Vision.Desktop.Core.Diagnostics;
 using Vision.Desktop.Core.Video;
 
