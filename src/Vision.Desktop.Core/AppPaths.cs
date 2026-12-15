@@ -18,5 +18,7 @@ public static class AppPaths
 
     public static string UserBackgrounds => Path.Combine(UserData, "Backgrounds");
 
+    public static string Rooms => Path.Combine(UserData, "Rooms");
+
     public static string SettingsFile => Path.Combine(UserData, "settings.json");
 }
