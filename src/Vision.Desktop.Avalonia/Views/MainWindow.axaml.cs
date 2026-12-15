@@ -9,27 +9,29 @@ using Avalonia.Threading;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 
+using Vision.Desktop.Avalonia.Localization;
+using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.Localization;
-using Vision.Desktop.Linux.Localization;
 using Vision.Desktop.Core.Platform;
-using Vision.Desktop.Linux.Platform;
-using Vision.Desktop.Core.Services;
-using Vision.Desktop.Linux.Services;
 using Vision.Desktop.Core.ViewModels;
 
-namespace Vision.Desktop.Linux.Views;
+namespace Vision.Desktop.Avalonia.Views;
 
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
-    private readonly X11GlobalHotkey _hotkey = new();
+    private readonly IGlobalHotkey _hotkey;
     private TrayIcon? _tray;
 
-    public MainWindow()
+    public MainWindow(DesktopHost host)
     {
         InitializeComponent();
 
-        _viewModel = new MainViewModel(new LinuxPlatform(
+        VirtualCamPickHelp.Bind(TextBlock.TextProperty, TExtension.CreateBinding(host.Help.VirtualCamPick));
+        LocalCameraPrivacyHelp.Bind(TextBlock.TextProperty, TExtension.CreateBinding(host.Help.LocalCameraPrivacy));
+
+        _hotkey = host.CreateGlobalHotkey();
+        _viewModel = new MainViewModel(host.CreatePlatform(
             new AvaloniaFilePickerService(this),
             () => PreviewImage.InvalidateVisual()));
         DataContext = _viewModel;
@@ -78,7 +80,7 @@ public partial class MainWindow : Window
 
         _tray = new TrayIcon
         {
-            Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://Vision/Assets/appicon.png"))),
+            Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://Vision.Desktop.Avalonia/Assets/appicon.png"))),
             ToolTipText = "Vision",
             IsVisible = true,
         };

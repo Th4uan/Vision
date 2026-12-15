@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Vision.Desktop.Avalonia/Vision.Desktop.Avalonia.csproj" />
     <Project Path="src/Vision.Desktop.Core/Vision.Desktop.Core.csproj" />
     <Project Path="src/Vision.Desktop.MacOS.Platform/Vision.Desktop.MacOS.Platform.csproj" />
     <Project Path="src/Vision.Protocol/Vision.Protocol.csproj" />
