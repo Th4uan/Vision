@@ -154,6 +154,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
     private readonly Mat _edgeColor = new();
     private readonly Mat _edgeFull = new();
     private readonly Mat _shaded = new();
+    private readonly Mat _lids = new(H, W, MatType.CV_8UC3, Scalar.All(0));
     private readonly Mat _dark = new();
     private readonly Mat _darkFull = new();
     private readonly Mat _darkInverse = new();
@@ -241,20 +242,31 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
             return;
         }
 
+        // The real eyes as they come, for their lids and lashes to stay on top of the painted ones.
+        float eyes = Easing.Smooth((p - EyesFrom) / EyesIn);
+        float width = _eyes.Distance * EyeWidth;
+        var eyeArea = (RinneganEye.Bounds(_eyes.Left, width) | RinneganEye.Bounds(_eyes.Right, width)) & new Rect(0, 0, W, H);
         float shade = (p - ShadeFrom) / ShadeSpan;
+        bool keepLids = shade > 0 && eyes > 0.002f && eyeArea.Width > 0 && eyeArea.Height > 0;
+        if (keepLids)
+        {
+            using var from = new Mat(person, eyeArea);
+            using var to = new Mat(_lids, eyeArea);
+            from.CopyTo(to);
+        }
+
         if (shade > 0)
             Shade(person, Math.Min(shade, 1f));
 
         // On the person, so they come apart with the face.
-        float eyes = Easing.Smooth((p - EyesFrom) / EyesIn);
         if (eyes > 0.002f)
         {
             float rings = Easing.Smooth((p - RingsFrom) / RingsIn);
             float glow = 1f + 1.4f * Easing.Pulse(p, WaveFrom + 0.01f, 0.035f);
-            float width = _eyes.Distance * EyeWidth;
             float breath = p * (float)Duration * 0.8f;
-            RinneganEye.Draw(person, _eyes.Left, width, _eyes.Roll, eyes, rings, breath, glow);
-            RinneganEye.Draw(person, _eyes.Right, width, _eyes.Roll, eyes, rings, breath + 0.5f, glow);
+            var lids = keepLids ? _lids : person;
+            RinneganEye.Draw(person, lids, _eyes.Left, width, _eyes.Roll, eyes, rings, breath, glow);
+            RinneganEye.Draw(person, lids, _eyes.Right, width, _eyes.Roll, eyes, rings, breath + 0.5f, glow);
         }
 
         float dissolve = (p - DissolveFrom) / DissolveSpan;
@@ -749,7 +761,7 @@ public sealed class RinneganTeleportStyle : ITeleportStyle
                                     _mapFull, _noMap, _light, _lightColor, _lightFull, _waveLight, _rimLight, _visible,
                                     _visibleFull, _matte, _pieces, _labels, _stats, _centroids, _fade, _depth, _core, _cores, _fadeFull, _edge, _edgeSoft,
                                     _edgeColor, _edgeFull, _shaded, _sample, _tint, _dark, _darkFull,
-                                    _darkInverse, _held, _heldSoft, _freedom })
+                                    _darkInverse, _lids, _held, _heldSoft, _freedom })
             mat.Dispose();
     }
 }
