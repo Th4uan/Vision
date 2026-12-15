@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 
 using Vision.Desktop.Core.Segmentation;
+using Vision.Desktop.Core.Settings;
 
 namespace Vision.Desktop.Core.Tests;
 
@@ -31,6 +32,20 @@ public class GpuExecutionProviderTests
 
         Assert.Same(GpuExecutionProvider.Cuda, provider);
         Assert.Equal("CUDA", provider.Name);
+    }
+
+    [Fact]
+    public void CoreML_IsOffByDefault_OtherProvidersOn()
+    {
+        Assert.False(GpuExecutionProvider.CoreML.EnabledByDefault);
+        Assert.True(GpuExecutionProvider.DirectML.EnabledByDefault);
+        Assert.True(GpuExecutionProvider.Cuda.EnabledByDefault);
+    }
+
+    [Fact]
+    public void NewSettings_UseGpuFollowsCurrentProviderDefault()
+    {
+        Assert.Equal(GpuExecutionProvider.Current.EnabledByDefault, new AppSettings().UseGpu);
     }
 
     [Fact]

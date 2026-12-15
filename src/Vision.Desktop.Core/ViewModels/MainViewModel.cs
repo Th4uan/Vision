@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Security;
@@ -26,7 +26,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly IDesktopPlatform _platform;
     private readonly AppSettings _settings = AppSettings.Load();
     private readonly FrameReceiver _receiver = new(Ports.Frames);
-    private readonly DiscoveryResponder _discovery = new(Ports.Frames);
+    private readonly DiscoveryResponder _discovery = new();
     private readonly FramePipeline _pipeline = new();
     private readonly GestureTeleportService _gestures = new();
     private readonly SemaphoreSlim _switchLock = new(1, 1);
@@ -418,7 +418,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         CheckUpdated();
         StartVirtualCamera();
         _receiver.Start();
-        _discovery.Start();
+        _discovery.Start(_receiver.Port);
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
         TeleportStyles.Load();

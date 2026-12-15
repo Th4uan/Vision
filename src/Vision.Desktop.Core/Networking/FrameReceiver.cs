@@ -1,19 +1,23 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
+using Vision.Protocol;
 using Vision.Protocol.Frames;
 using Vision.Desktop.Core.Localization;
 
 namespace Vision.Desktop.Core.Networking;
 
-public sealed class FrameReceiver(int port) : IDisposable
+public sealed class FrameReceiver(int preferredPort) : IDisposable
 {
     private readonly CancellationTokenSource _cts = new();
     private TcpListener? _listener;
+
+    /// <summary>The port actually listened on; valid after <see cref="Start"/>.</summary>
+    public int Port { get; private set; }
 
     public event Action<byte[], int>? FrameReceived;
     public event Action<string>? StatusChanged;
@@ -22,10 +26,10 @@ public sealed class FrameReceiver(int port) : IDisposable
 
     public void Start()
     {
-        _listener = new TcpListener(IPAddress.Any, port);
-        _listener.Start();
+        _listener = PortListener.StartFirstAvailable(IPAddress.Any, preferredPort, new HashSet<int> { Ports.Discovery });
+        Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
         _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
-        StatusChanged?.Invoke(Loc.T("Phone.WaitingPort", port));
+        StatusChanged?.Invoke(Loc.T("Phone.WaitingPort", Port));
     }
 
     private async Task AcceptLoopAsync(CancellationToken ct)
