@@ -1,8 +1,8 @@
 ﻿using Avalonia.Media;
 using Avalonia.Threading;
 
+using Vision.Desktop.Avalonia.Platform;
 using Vision.Desktop.Core.Localization;
-using Vision.Desktop.Linux.Localization;
 using Vision.Desktop.Core.Services;
 using Vision.Desktop.Linux.Services;
 using Vision.Desktop.Core.Sources;
@@ -19,7 +19,7 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
 
     public bool IsStartupEnabled => StartupService.IsEnabled;
 
-    public string TeleportHotkeyText => X11GlobalHotkey.Text;
+    public string TeleportHotkeyText => X11GlobalHotkey.Shortcut;
 
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 

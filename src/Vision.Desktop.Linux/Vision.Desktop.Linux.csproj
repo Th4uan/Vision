@@ -6,27 +6,23 @@
     <RootNamespace>Vision.Desktop.Linux</RootNamespace>
     <AssemblyName>Vision</AssemblyName>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
     <UseOnnxCuda Condition="'$(UseOnnxCuda)' == ''">false</UseOnnxCuda>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.23" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.24.4" Condition="'$(UseOnnxCuda)' != 'true'" />
     <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu" Version="1.24.4" Condition="'$(UseOnnxCuda)' == 'true'" />
     <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="4.14.0.20261127" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Vision.Desktop.Avalonia\Vision.Desktop.Avalonia.csproj" />
     <ProjectReference Include="..\Vision.Desktop.Core\Vision.Desktop.Core.csproj" />
     <ProjectReference Include="..\Vision.Protocol\Vision.Protocol.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <AvaloniaResource Include="Assets\appicon.png" />
     <None Include="..\Vision.Desktop.Windows\Assets\Backgrounds\black.png" Link="Assets\Backgrounds\black.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
