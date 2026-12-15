@@ -1,75 +1,129 @@
+using Vision.Desktop.Core.VirtualCam;
 using Vision.Desktop.MacOS.Platform.VirtualCam;
 
 namespace Vision.Desktop.MacOS.Platform.Tests.VirtualCam;
 
 public sealed class CmioDeviceLocatorTests
 {
+    private const uint Sink = 0;
+    private const uint Source = 1;
+
     private static readonly VirtualCameraTarget Target = KnownVirtualCameras.Obs;
 
-    [Fact]
-    public void Match_FindsDeviceByUidIgnoringCase()
+    private static readonly CmioDeviceInfo FaceTime =
+        new(34, "FDF90FEB-59E5-4FCF-AABD-DA03C4E19BFB", "FaceTime HD Camera", [new(35, Source)]);
+
+    [MacFact]
+    public void FindEndpoint_FindsDeviceByUidIgnoringCase()
+    {
+        CmioDeviceInfo[] devices = [FaceTime, Extension(37, Target.DeviceUid.ToLowerInvariant(), "Renamed Camera")];
+
+        Assert.Equal(new CmioSinkEndpoint(37, 39), CmioDeviceLocator.FindEndpoint(devices, Target));
+    }
+
+    [MacFact]
+    public void FindEndpoint_PrefersUidOverAnEarlierDeviceWithTheSameName()
+    {
+        CmioDeviceInfo[] devices = [Extension(10, "SOME-OTHER-UID", Target.Name), Extension(37, Target.DeviceUid, Target.Name)];
+
+        Assert.Equal(37u, CmioDeviceLocator.FindEndpoint(devices, Target)?.DeviceId);
+    }
+
+    [MacFact]
+    public void FindEndpoint_FallsBackToNameWhenUidIsUnknown()
+    {
+        CmioDeviceInfo[] devices = [FaceTime, Extension(52, "NEW-UID", " obs virtual camera ")];
+
+        Assert.Equal(52u, CmioDeviceLocator.FindEndpoint(devices, Target)?.DeviceId);
+    }
+
+    [MacFact]
+    public void FindEndpoint_IgnoresSameNamedDeviceWithoutSinkStream()
+    {
+        CmioDeviceInfo[] devices = [new(60, "SOME-CAMERA", Target.Name, [new(61, Source)])];
+
+        Assert.Null(CmioDeviceLocator.FindEndpoint(devices, Target));
+    }
+
+    [MacFact]
+    public void FindEndpoint_ReturnsNullWhenNothingMatches()
+    {
+        Assert.Null(CmioDeviceLocator.FindEndpoint([FaceTime], Target));
+        Assert.Null(CmioDeviceLocator.FindEndpoint([], Target));
+    }
+
+    [MacFact]
+    public void SinkStreamId_PicksTheOutputDirectionStream()
+    {
+        var device = new CmioDeviceInfo(37, "UID", "Camera", [new(38, Source), new(39, Sink)]);
+
+        Assert.Equal(39u, device.SinkStreamId);
+        Assert.Null(FaceTime.SinkStreamId);
+    }
+
+    [MacFact]
+    public void Resolve_PicksTheFirstOpenableTargetInPreferenceOrder()
     {
         CmioDeviceInfo[] devices =
         [
-            new(34, "FDF90FEB-59E5-4FCF-AABD-DA03C4E19BFB", "FaceTime HD Camera"),
-            new(37, Target.DeviceUid.ToLowerInvariant(), "Renamed Camera"),
+            Extension(37, KnownVirtualCameras.Obs.DeviceUid, KnownVirtualCameras.Obs.Name),
+            Extension(40, KnownVirtualCameras.Vision.DeviceUid, KnownVirtualCameras.Vision.Name),
         ];
 
-        Assert.Equal(37u, CmioDeviceLocator.Match(devices, Target)?.Id);
+        var (target, endpoint) = CmioDeviceLocator.Resolve(devices, KnownVirtualCameras.Preference);
+
+        Assert.Same(KnownVirtualCameras.Vision, target);
+        Assert.Equal(new CmioSinkEndpoint(40, 42), endpoint);
     }
 
-    [Fact]
-    public void Match_PrefersUidOverAnEarlierDeviceWithTheSameName()
+    [MacFact]
+    public void Resolve_FallsBackToObsWhenAnotherCameraIsNamedVision()
     {
+        // A source-only camera that happens to be called "Vision" (e.g. a phone webcam app) must not shadow OBS.
         CmioDeviceInfo[] devices =
         [
-            new(10, "SOME-OTHER-UID", Target.Name),
-            new(37, Target.DeviceUid, Target.Name),
+            new(20, "SOME-PHONE-CAMERA", KnownVirtualCameras.Vision.Name, [new(21, Source)]),
+            Extension(37, KnownVirtualCameras.Obs.DeviceUid, KnownVirtualCameras.Obs.Name),
         ];
 
-        Assert.Equal(37u, CmioDeviceLocator.Match(devices, Target)?.Id);
+        var (target, endpoint) = CmioDeviceLocator.Resolve(devices, KnownVirtualCameras.Preference);
+
+        Assert.Same(KnownVirtualCameras.Obs, target);
+        Assert.Equal(37u, endpoint.DeviceId);
     }
 
-    [Fact]
-    public void Match_FallsBackToNameWhenUidIsUnknown()
+    [MacFact]
+    public void Resolve_ReportsMissingFallbackWhenNothingIsInstalled()
     {
-        CmioDeviceInfo[] devices =
-        [
-            new(34, "FDF90FEB-59E5-4FCF-AABD-DA03C4E19BFB", "FaceTime HD Camera"),
-            new(52, "NEW-UID", " obs virtual camera "),
-        ];
+        var exception = Assert.Throws<VirtualCameraException>(() => CmioDeviceLocator.Resolve([FaceTime], KnownVirtualCameras.Preference));
 
-        Assert.Equal(52u, CmioDeviceLocator.Match(devices, Target)?.Id);
+        Assert.Equal(VirtualCameraError.MissingDevice, exception.Error);
+        Assert.Contains(KnownVirtualCameras.Obs.Name, exception.Message);
     }
 
-    [Fact]
-    public void Match_ReturnsNullWhenNothingMatches()
+    [MacFact]
+    public void Resolve_ReportsUnsupportedWhenTheFallbackHasNoSinkStream()
     {
-        CmioDeviceInfo[] devices = [new(34, "FDF90FEB-59E5-4FCF-AABD-DA03C4E19BFB", "FaceTime HD Camera")];
+        CmioDeviceInfo[] devices = [new(37, Target.DeviceUid, Target.Name, [new(38, Source)])];
 
-        Assert.Null(CmioDeviceLocator.Match(devices, Target));
-        Assert.Null(CmioDeviceLocator.Match([], Target));
+        var exception = Assert.Throws<VirtualCameraException>(() => CmioDeviceLocator.Resolve(devices, [Target]));
+
+        Assert.Equal(VirtualCameraError.UnsupportedDevice, exception.Error);
     }
 
-    [Fact]
-    public void FindSinkStream_PicksTheOutputDirectionStream()
+    [MacFact]
+    public void TryResolve_ReturnsNullWhenNoTargetCanBeOpened()
     {
-        CmioStreamInfo[] streams = [new(38, Direction: 1), new(39, Direction: 0)];
-
-        Assert.Equal(39u, CmioDeviceLocator.FindSinkStream(streams));
+        Assert.Null(CmioDeviceLocator.TryResolve([FaceTime], KnownVirtualCameras.Preference));
     }
 
-    [Fact]
-    public void FindSinkStream_ReturnsNullForSourceOnlyDevice()
-    {
-        CmioStreamInfo[] streams = [new(35, Direction: 1)];
-
-        Assert.Null(CmioDeviceLocator.FindSinkStream(streams));
-    }
-
-    [Fact]
+    [MacFact]
     public void KnownTargets_HaveDistinctUids()
     {
         Assert.NotEqual(KnownVirtualCameras.Obs.DeviceUid, KnownVirtualCameras.Vision.DeviceUid, StringComparer.OrdinalIgnoreCase);
     }
+
+    /// <summary>A camera extension device: source stream at <c>id + 1</c>, sink stream at <c>id + 2</c>.</summary>
+    private static CmioDeviceInfo Extension(uint id, string uid, string name) =>
+        new(id, uid, name, [new(id + 1, Source), new(id + 2, Sink)]);
 }

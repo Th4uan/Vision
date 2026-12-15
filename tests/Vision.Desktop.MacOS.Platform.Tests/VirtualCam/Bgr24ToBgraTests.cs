@@ -4,7 +4,7 @@ namespace Vision.Desktop.MacOS.Platform.Tests.VirtualCam;
 
 public sealed class Bgr24ToBgraTests
 {
-    [Theory]
+    [MacTheory]
     [InlineData(1, 1)]
     [InlineData(3, 2)]
     [InlineData(4, 1)]
@@ -22,7 +22,7 @@ public sealed class Bgr24ToBgraTests
         Assert.Equal(Reference(bgr, width, height, width * 4), bgra);
     }
 
-    [Fact]
+    [MacFact]
     public void Convert_HonoursPaddedTargetStrideAndLeavesPaddingUntouched()
     {
         const int width = 9, height = 3, stride = 64;
@@ -35,7 +35,7 @@ public sealed class Bgr24ToBgraTests
         Assert.Equal(expected, bgra);
     }
 
-    [Fact]
+    [MacFact]
     public void Convert_AcceptsTargetWithoutPaddingAfterLastRow()
     {
         const int width = 8, height = 2, stride = 48;
@@ -48,25 +48,25 @@ public sealed class Bgr24ToBgraTests
         Assert.Equal(0xFF, bgra[^1]);
     }
 
-    [Fact]
+    [MacFact]
     public void Convert_RejectsShortSource()
     {
         Assert.Throws<ArgumentException>(() => Bgr24ToBgra.Convert(new byte[11], new byte[16], 2, 2, 8));
     }
 
-    [Fact]
+    [MacFact]
     public void Convert_RejectsShortTarget()
     {
         Assert.Throws<ArgumentException>(() => Bgr24ToBgra.Convert(new byte[12], new byte[15], 2, 2, 8));
     }
 
-    [Fact]
+    [MacFact]
     public void Convert_RejectsStrideNarrowerThanRow()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => Bgr24ToBgra.Convert(new byte[12], new byte[16], 2, 2, 7));
     }
 
-    [Theory]
+    [MacTheory]
     [InlineData(0, 1)]
     [InlineData(1, 0)]
     public void Convert_RejectsEmptyDimensions(int width, int height)

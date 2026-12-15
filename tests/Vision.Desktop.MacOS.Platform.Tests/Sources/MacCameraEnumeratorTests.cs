@@ -7,7 +7,7 @@ namespace Vision.Desktop.MacOS.Platform.Tests.Sources;
 
 public sealed class MacCameraEnumeratorTests(ITestOutputHelper output)
 {
-    [Theory]
+    [MacTheory]
     [InlineData("OBS Virtual Camera", true)]
     [InlineData("obs virtual camera", true)]
     [InlineData("Vision", true)]
@@ -20,7 +20,7 @@ public sealed class MacCameraEnumeratorTests(ITestOutputHelper output)
         Assert.Equal(expected, MacCameraEnumerator.IsVirtualCamera(name));
     }
 
-    [Fact]
+    [MacFact]
     public void ExcludeVirtualCameras_KeepsRealCamerasInOrder()
     {
         CameraInfo[] devices =
@@ -36,7 +36,7 @@ public sealed class MacCameraEnumeratorTests(ITestOutputHelper output)
         Assert.Equal([devices[0], devices[2]], cameras);
     }
 
-    [Fact]
+    [MacFact]
     public void IndexOf_CountsVirtualCamerasLikeOpenCv()
     {
         CameraInfo[] openCvOrder =

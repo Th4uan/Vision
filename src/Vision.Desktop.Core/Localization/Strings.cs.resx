@@ -137,6 +137,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Spouštět se systémem</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>V Teams, Zoomu, Discordu nebo OBS vyberte virtuální kameru „Vision“ (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Žádný obraz? Zkontrolujte, že je uživatel ve skupině video a kameru nepoužívá jiná aplikace.</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>Chybí virtuální kamera — nainstalujte OBS Studio, jednou v něm spusťte virtuální kameru a pak Vision restartujte (viz README)</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>V Zoomu, Teams, Discordu nebo FaceTime zvolte kameru „OBS Virtual Camera“. Samotné OBS nemusí být otevřené.</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>Žádný obraz? Povolte aplikaci Vision v Nastavení systému → Soukromí a zabezpečení → Kamera.</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>Telefon se připojuje přes TCP port {0} (vyhledávání používá UDP 5001). Port 5000 v macOS používá Přijímač AirPlay, proto Vision zvolí další volný port.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Spustit gestem ruky (podržte ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Gesto míru (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otevřená dlaň (🖐️)</value></data>

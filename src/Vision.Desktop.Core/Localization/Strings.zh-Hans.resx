@@ -137,6 +137,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>随系统启动</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision”虚拟摄像头（v4l2loopback）。</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>没有画面？请确认当前用户在 video 组中，并且没有其他应用正在使用该摄像头。</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>缺少虚拟摄像头 — 请安装 OBS Studio 并启动一次其虚拟摄像头，然后重新启动 Vision（参见 README）</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>在 Zoom、Teams、Discord 或 FaceTime 中选择“OBS Virtual Camera”摄像头。无需保持 OBS 打开。</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>没有画面？请在“系统设置 → 隐私与安全性 → 摄像头”中允许 Vision 访问。</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>手机通过 TCP 端口 {0} 连接（发现使用 UDP 5001）。在 macOS 上，端口 5000 被“隔空播放接收器”占用，因此 Vision 会选择下一个空闲端口。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>使用手势触发（保持约 0.5 秒）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>剪刀手 (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>张开手掌 (🖐️)</value></data>

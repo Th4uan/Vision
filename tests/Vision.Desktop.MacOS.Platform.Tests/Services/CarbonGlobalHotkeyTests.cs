@@ -4,12 +4,23 @@ namespace Vision.Desktop.MacOS.Platform.Tests.Services;
 
 public sealed class CarbonGlobalHotkeyTests
 {
-    [Fact]
-    public void Text_ShowsMacModifierSymbols()
+    [MacFact]
+    public void ShortcutText_ShowsMacModifierSymbols()
+    {
+        Assert.Equal("⌃⌥⇧T", CarbonGlobalHotkey.ShortcutText);
+    }
+
+    [MacFact]
+    public void RaisePressed_SwallowsSubscriberExceptions()
     {
         using var hotkey = new CarbonGlobalHotkey();
+        int presses = 0;
+        hotkey.Pressed += () => presses++;
+        hotkey.Pressed += () => throw new InvalidOperationException("handler bug");
 
-        Assert.Equal("⌃⌥⇧T", hotkey.Text);
+        hotkey.RaisePressed();
+
+        Assert.Equal(1, presses);
     }
 
     // Registration only; delivering presses needs the app's main run loop.
