@@ -6,11 +6,13 @@ namespace Vision.Desktop.MacOS.Platform.Services;
 
 /// <summary>
 /// Start-at-login through a per-user LaunchAgent (~/Library/LaunchAgents/&lt;bundle id&gt;.plist).
-/// launchd picks the file up at the next login; nothing is loaded into the current session.
+/// launchd picks the file up at the next login; nothing is loaded into the current session. The agent names
+/// Vision's bundle identifier so System Settings > General > Login Items lists it as Vision.
 /// </summary>
 public static class MacLaunchAgent
 {
     private const string OpenTool = "/usr/bin/open";
+    private const string TranslocationDirectory = "/AppTranslocation/";
 
     public static string GetPlistPath(string? launchAgentsDirectory = null)
     {
@@ -36,6 +38,8 @@ public static class MacLaunchAgent
                 new XElement("dict",
                     new XElement("key", "Label"),
                     new XElement("string", MacBundle.Identifier),
+                    new XElement("key", "AssociatedBundleIdentifiers"),
+                    new XElement("array", new XElement("string", MacBundle.Identifier)),
                     new XElement("key", "ProgramArguments"),
                     new XElement("array", BuildProgramArguments(executablePath).Select(argument => new XElement("string", argument))),
                     new XElement("key", "RunAtLoad"),
@@ -65,18 +69,33 @@ public static class MacLaunchAgent
         }
     }
 
-    public static void SetEnabled(bool enabled, string executablePath, string? launchAgentsDirectory = null)
+    /// <summary>
+    /// Gatekeeper runs a quarantined app that the user hasn't moved from a random read-only copy under
+    /// <c>.../AppTranslocation/</c>, which is gone after the next reboot.
+    /// </summary>
+    public static bool IsTranslocated(string executablePath) =>
+        executablePath.Contains(TranslocationDirectory, StringComparison.Ordinal);
+
+    /// <summary>
+    /// Writes or removes the LaunchAgent. Returns false, changing nothing, when asked to enable a translocated copy
+    /// (see <see cref="IsTranslocated"/>): the agent would point at a path that won't exist at the next login.
+    /// </summary>
+    public static bool SetEnabled(bool enabled, string executablePath, string? launchAgentsDirectory = null)
     {
         var path = GetPlistPath(launchAgentsDirectory);
         if (!enabled)
         {
             if (File.Exists(path))
                 File.Delete(path);
-            return;
+            return true;
         }
+
+        if (IsTranslocated(executablePath))
+            return false;
 
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, BuildPlist(executablePath));
+        return true;
     }
 
     private static IReadOnlyList<string> ReadProgramArguments(string plistPath)
