@@ -315,7 +315,7 @@ sudo firewall-cmd --list-ports
 - Jeśli nie ma obrazu wcale, zezwól aplikacjom klasycznym na dostęp do kamery w *Ustawienia → Prywatność i zabezpieczenia → Kamera*.
 
 **Aplikacja nie widzi kamery „DirectShow Softcam”**
-- Zamknij aplikację (np. Discorda także z zasobnika systemowego) i uruchom ją ponownie — lista kamer jest odczytywana przy starcie.
+- Zamknij aplikację (np. Discorda także z zasobnika systemowego) i uruchom ją ponownie - lista kamer jest odczytywana przy starcie.
 - Aplikacje 32-bitowe nie widzą 64-bitowej kamery wirtualnej.
 
 ### macOS
@@ -487,4 +487,4 @@ Vision jest darmowy i ma otwarty kod. Jeśli Ci się przydaje, możesz postawić
 
 Vision jest udostępniany na licencji [GNU GPL v3.0](LICENSE).
 
-Projekt korzysta z bibliotek i modeli innych autorów — szczegóły w [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Projekt korzysta z bibliotek i modeli innych autorów - szczegóły w [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
