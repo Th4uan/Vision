@@ -19,8 +19,6 @@ public class BackgroundMatterTests
         Assert.Equal("CPU", matter.Provider);
     }
 
-    // The CoreML copy has fixed shapes and no downsample_ratio input: the matter must size its
-    // recurrent state from the model and leave the ratio out.
     [Fact]
     public void FixedShapeModel_RunsTwice_CarryingState()
     {
@@ -33,7 +31,6 @@ public class BackgroundMatterTests
         Assert.Equal(first.Length, second.Length);
     }
 
-    // Both models describe the same network, so a blank frame must give the same picture.
     [Fact]
     public void FixedShapeModel_MatchesDynamicModel()
     {

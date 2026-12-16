@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Sockets;
+﻿using System.Net.Sockets;
 using System.Text;
 
 using Vision.Protocol;
 
 namespace Vision.Desktop.Core.Networking;
 
-public sealed class DiscoveryResponder(int framesPort) : IDisposable
+public sealed class DiscoveryResponder(Func<DiscoveryReply> reply) : IDisposable
 {
     private readonly UdpClient _udp = new(Ports.Discovery);
     private readonly CancellationTokenSource _cts = new();
@@ -16,20 +14,20 @@ public sealed class DiscoveryResponder(int framesPort) : IDisposable
 
     private async Task LoopAsync()
     {
-        var reply = Encoding.UTF8.GetBytes(
-            $"{Discovery.ResponsePrefix}{framesPort}|{Environment.MachineName}");
-
         try
         {
             while (!_cts.IsCancellationRequested)
             {
                 var result = await _udp.ReceiveAsync(_cts.Token);
-                if (Encoding.UTF8.GetString(result.Buffer) == Discovery.Request)
-                    await _udp.SendAsync(reply, reply.Length, result.RemoteEndPoint);
+                if (Encoding.UTF8.GetString(result.Buffer) != Discovery.Request) continue;
+
+                var bytes = reply().ToBytes();
+                await _udp.SendAsync(bytes, bytes.Length, result.RemoteEndPoint);
             }
         }
         catch (OperationCanceledException) { }
         catch (ObjectDisposedException) { }
+        catch (SocketException) { }
     }
 
     public void Dispose()

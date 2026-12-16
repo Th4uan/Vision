@@ -10,7 +10,6 @@
     <UseOnnxCuda Condition="'$(UseOnnxCuda)' == ''">false</UseOnnxCuda>
   </PropertyGroup>
 
-  <!-- The target OS: an explicit runtime identifier (dotnet publish -r osx-arm64) wins over the host OS. -->
   <PropertyGroup>
     <TargetIsMac>false</TargetIsMac>
     <TargetIsMac Condition="'$(RuntimeIdentifier)' != '' And $(RuntimeIdentifier.StartsWith('osx'))">true</TargetIsMac>
@@ -52,8 +51,6 @@
     </None>
   </ItemGroup>
 
-  <!-- macOS only: a small C API over AVFoundation (cameras), CoreMediaIO (OBS virtual camera) and
-       ServiceManagement (open at login). It needs the Xcode Command Line Tools, not full Xcode. -->
   <PropertyGroup>
     <NativeLibraryPath>$(MSBuildProjectDirectory)/$(BaseIntermediateOutputPath)libvisionmac.dylib</NativeLibraryPath>
   </PropertyGroup>

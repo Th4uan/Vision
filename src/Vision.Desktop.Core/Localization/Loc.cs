@@ -44,8 +44,6 @@ public static class Loc
         }
     }
 
-    // Texts that differ per platform have a "<key>.Mac" or "<key>.Linux" version that is used there
-    // instead of the plain key. Windows uses the plain keys.
     private static readonly string? PlatformSuffix =
         OperatingSystem.IsMacOS() ? ".Mac" : OperatingSystem.IsLinux() ? ".Linux" : null;
 

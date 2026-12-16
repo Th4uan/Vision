@@ -177,4 +177,39 @@
   <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Teams、Zoom、Discord で「OBS Virtual Camera」を選択してください。</value></data>
   <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>映像が出ない場合は、システム設定 → プライバシーとセキュリティ → カメラ で Vision を許可してください。</value></data>
   <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>ポート：5002（TCP、映像）、5001（UDP、検出）。</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>スマートフォン</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>USB で {0} に接続しました</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>スマートフォンの接続を拒否しました: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>このスマートフォンはペアリングされていません。もう一度ペアリングしてください</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>ペアリングが有効になっていません</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>PIN またはコードが正しくありません</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>USB 接続はこのコンピューターから行う必要があります</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>スマートフォンの Vision アプリを更新してください</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>接続データが無効です</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>{0} にペアリング</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>コードの有効期限まで {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>バッテリー {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>バッテリー {0}%（充電中）</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>スマートフォンが熱くなっています</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>バッテリー残量が少なくなっています</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>スマートフォンの状態</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>ペアリング</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>スマートフォンをペアリングすると、そのスマートフォンだけがこのコンピューターに接続できます。ペアリング後は自動的に接続されます。</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>新しいスマートフォンをペアリング</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>スマートフォンの Vision アプリで QR コードをスキャンするか、このコンピューターを選んで PIN を入力してください。</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>ペアリング済みのスマートフォン</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>ペアリング済みのスマートフォンはありません。</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>ペアリングを解除</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB ケーブル</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>USB ケーブルでスマートフォンを接続</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>adb ツールが見つかりません。USB 接続は使用できません</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>USB ケーブルでスマートフォンを接続してください（USB デバッグを有効にしてください）</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>スマートフォンの画面で USB デバッグを許可してください</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} が USB で接続されています。Vision アプリで接続をタップしてください</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>USB 接続はオフです</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>スマートフォンの開発者向けオプションで USB デバッグを一度だけ有効にしてください。手順は Vision アプリの設定に表示されます。コンピューターがスマートフォンを認識しない場合は、メーカーの USB ドライバーをインストールしてください。</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>USB 接続は「スマートフォン」パネルでオフになっています</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>ライト/ダーク テーマを切り替え</value></data>
 </root>

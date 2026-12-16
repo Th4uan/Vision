@@ -1,11 +1,3 @@
-"""Creates the fixed-size copy of the Robust Video Matting model used with CoreML on macOS.
-
-The original model accepts any frame size. CoreML cannot run such a graph in one piece, which makes it
-slower than the CPU. Vision always feeds 640x360 frames at ratio 0.5, so the sizes can be baked in.
-
-    pip install onnx onnxsim
-    python tools/make_coreml_model.py
-"""
 from pathlib import Path
 
 import numpy as np
@@ -18,13 +10,11 @@ STATES = {"r1": [1, 16, 90, 160], "r2": [1, 20, 45, 80], "r3": [1, 40, 23, 40], 
 INPUTS = {"src": [1, 3, 360, 640], **{f"{name}i": shape for name, shape in STATES.items()}}
 OUTPUTS = {"fgr": [1, 3, 360, 640], "pha": [1, 1, 360, 640], **{f"{name}o": shape for name, shape in STATES.items()}}
 
-
 def set_shape(value, shape):
     dims = value.type.tensor_type.shape
     dims.ClearField("dim")
     for size in shape:
         dims.dim.add().dim_value = size
-
 
 model = onnx.load(MODELS / "rvm_mobilenetv3_fp32.onnx")
 graph = model.graph

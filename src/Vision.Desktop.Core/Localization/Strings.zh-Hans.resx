@@ -177,4 +177,39 @@
   <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“OBS Virtual Camera”摄像头。</value></data>
   <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>没有画面？请在“系统设置”→“隐私与安全性”→“摄像头”中允许 Vision。</value></data>
   <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>端口：5002（TCP，视频）、5001（UDP，发现）。</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>手机</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>已通过 USB 连接到 {0}</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>已拒绝手机连接：{0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>此手机未配对，请重新配对</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>未开启配对</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>PIN 或代码错误</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>USB 连接必须来自这台电脑</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>请更新手机上的 Vision 应用</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>连接数据无效</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>配对于 {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>代码将在 {0} 后过期</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>电量 {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>电量 {0}%（充电中）</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>手机正在发热</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>电量不足</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>手机状态</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>配对</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>配对手机后，只有该手机能连接这台电脑。配对后的手机会自动连接。</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>配对新手机</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>在手机上的 Vision 应用中扫描二维码，或选择这台电脑并输入 PIN。</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>已配对的手机</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>没有已配对的手机。</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>取消配对</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB 数据线</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>通过 USB 数据线连接手机</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>缺少 adb 工具，无法使用 USB 连接</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>请用 USB 数据线连接手机（需开启 USB 调试）</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>请在手机屏幕上允许 USB 调试</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} 已通过 USB 连接，请在 Vision 应用中点按连接</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>USB 连接已关闭</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>请在手机的开发者选项中开启一次 USB 调试，Vision 应用的设置中有操作说明。如果电脑无法识别手机，请安装手机厂商的 USB 驱动程序。</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>USB 连接已在“手机”面板中关闭</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>切换浅色/深色主题</value></data>
 </root>

@@ -1,6 +1,3 @@
-// Thin C API over AVFoundation (camera capture), CoreMediaIO (OBS virtual camera),
-// ServiceManagement (open at login) and Carbon (global hotkey). Built with the Command Line Tools; full Xcode is not needed.
-
 #import <AVFoundation/AVFoundation.h>
 #import <Accelerate/Accelerate.h>
 #import <Carbon/Carbon.h>
@@ -47,14 +44,12 @@ VM_EXPORT void vm_list_cameras(vm_camera_found found, void *context) {
                                                                    mediaType:AVMediaTypeVideo
                                                                     position:AVCaptureDevicePositionUnspecified];
         for (AVCaptureDevice *device in session.devices) {
-            // Our own output must not be offered as an input.
             if (!IsOBSCamera(device))
                 found(context, device.uniqueID.UTF8String, device.localizedName.UTF8String);
         }
     }
 }
 
-// Blocks until the user answers the system prompt; call off the main thread.
 VM_EXPORT int vm_request_camera_access(void) {
     switch ([AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo]) {
         case AVAuthorizationStatusAuthorized:
@@ -158,7 +153,6 @@ VM_EXPORT int vm_request_camera_access(void) {
     });
 }
 
-// After this returns no callback is running or will run.
 - (void)stop {
     [NSNotificationCenter.defaultCenter removeObserver:self];
     dispatch_sync(_queue, ^{ self->_stopped = YES; });
@@ -237,13 +231,11 @@ static void QueueAltered(CMIOStreamID stream, void *token, void *context) {}
     if (_device == kCMIOObjectUnknown)
         return VM_NOT_FOUND;
 
-    // The extension publishes its source stream first and the sink second.
     NSData *streams = CopyProperty(_device, kCMIODevicePropertyStreams);
     if (streams.length < 2 * sizeof(CMIOStreamID))
         return VM_FAILED;
     _sink = ((const CMIOStreamID *)streams.bytes)[1];
 
-    // Frames are forwarded unchanged, so they must match the format the camera announces to apps.
     CMVideoDimensions size = {1920, 1080};
     NSData *value = CopyProperty(_sink, kCMIOStreamPropertyFormatDescription);
     if (value.length == sizeof(CMFormatDescriptionRef)) {
@@ -270,8 +262,6 @@ static void QueueAltered(CMIOStreamID stream, void *token, void *context) {}
         return VM_FAILED;
     _started = YES;
 
-    // The camera only forwards what it receives. Repeating the last frame keeps the picture alive for
-    // apps that connect while the source is idle.
     _queue = dispatch_queue_create("vision.virtualcam", DISPATCH_QUEUE_SERIAL);
     _timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, _queue);
     dispatch_source_set_timer(_timer, DISPATCH_TIME_NOW, (uint64_t)(NSEC_PER_SEC / fps), NSEC_PER_MSEC);
@@ -284,7 +274,6 @@ static void QueueAltered(CMIOStreamID stream, void *token, void *context) {}
 - (int)send:(const uint8_t *)bgr {
     vImage_Buffer source = {(void *)bgr, (vImagePixelCount)_height, (vImagePixelCount)_width, (size_t)_width * 3};
     vImage_Buffer full = {_bgra.mutableBytes, (vImagePixelCount)_height, (vImagePixelCount)_width, (size_t)_width * 4};
-    // Only the position of the alpha byte matters here, so the RGB variant also fits BGR.
     if (vImageConvert_RGB888toRGBA8888(&source, NULL, 255, &full, false, kvImageNoFlags) != kvImageNoError)
         return VM_FAILED;
 
@@ -321,7 +310,6 @@ static void QueueAltered(CMIOStreamID stream, void *token, void *context) {}
 
     CMSampleTimingInfo timing = {kCMTimeInvalid, CMClockGetTime(CMClockGetHostTimeClock()), kCMTimeInvalid};
     CMSampleBufferRef sample = NULL;
-    // The consumer releases the sample it dequeues.
     if (CMSampleBufferCreateForImageBuffer(NULL, buffer, true, NULL, NULL, _format, &timing, &sample) == noErr &&
         CMSimpleQueueEnqueue(_bufferQueue, sample) != noErr)
         CFRelease(sample);
@@ -375,7 +363,6 @@ VM_EXPORT int vm_login_item_enabled(void) {
     return SMAppService.mainAppService.status == SMAppServiceStatusEnabled;
 }
 
-// Returns NULL on success or an error message to release with free().
 VM_EXPORT char *vm_login_item_set(int enabled) {
     @autoreleasepool {
         NSError *error = nil;
@@ -402,8 +389,6 @@ static OSStatus HotkeyEvent(EventHandlerCallRef next, EventRef event, void *user
     return noErr;
 }
 
-// Registers Ctrl+Option+Shift+<keyCode>. This needs no accessibility permission, and the
-// callback arrives on the main thread. Returns NULL when the combination is taken.
 VM_EXPORT void *vm_hotkey_register(int keyCode, vm_hotkey_pressed pressed, void *context) {
     VMHotkey *hotkey = calloc(1, sizeof(VMHotkey));
     hotkey->pressed = pressed;

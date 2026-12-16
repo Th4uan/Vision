@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.adamosmanski.Vision</id>
+  <name>Vision</name>
+  <summary>Phone or webcam as a smart virtual camera</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="io.github.adamosmanski">
+    <name>Adam Osmański</name>
+  </developer>
+  <description>
+    <p>
+      Vision turns an Android phone or any webcam into a smarter camera for your computer.
+      The picture appears as a regular webcam in Teams, Zoom, Discord, OBS or a browser.
+    </p>
+    <ul>
+      <li>Phone camera over Wi-Fi or USB, or a webcam connected to the computer</li>
+      <li>Custom image and video backgrounds and background blur</li>
+      <li>Auto framing, digital zoom and image correction</li>
+      <li>Special effects triggered by a button, a hotkey or a hand gesture</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.adamosmanski.Vision.desktop</launchable>
+  <url type="homepage">https://github.com/adamosmanski/Vision</url>
+  <url type="bugtracker">https://github.com/adamosmanski/Vision/issues</url>
+  <content_rating type="oars-1.1" />
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+  </categories>
+  <releases>
+    <release version="@VERSION@" date="@DATE@" />
+  </releases>
+</component>

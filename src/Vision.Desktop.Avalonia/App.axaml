@@ -1,7 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Vision.Desktop.Avalonia.App"
-             RequestedThemeVariant="Dark"
              Name="Vision">
     <Application.Styles>
         <FluentTheme />

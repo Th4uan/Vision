@@ -51,4 +51,14 @@ public sealed class WindowsPlatform : IDesktopPlatform
     }
 
     public void SetStartupEnabled(bool enabled) => StartupService.SetEnabled(enabled);
+
+    public void ApplyTheme(AppTheme mode) => ThemeManager.Apply(mode);
+
+    public bool IsDarkTheme => ThemeManager.IsDark;
+
+    public event Action? ThemeChanged
+    {
+        add => ThemeManager.Changed += value;
+        remove => ThemeManager.Changed -= value;
+    }
 }

@@ -12,11 +12,8 @@ namespace Vision.Desktop.Avalonia.Platform;
 
 public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpdated) : IDesktopPlatform
 {
-    // 5000 is taken by AirPlay Receiver on most Macs and 5001 is the discovery port. The phone learns the
-    // port from the discovery reply, and 0 lets the system choose when both are taken.
     public IReadOnlyList<int> FramePorts { get; } = [5002, 5003, 0];
 
-    // OBS's camera may be set up while Vision is already running.
     public bool RetryVirtualCamera => true;
 
     public IPreviewSurface Preview { get; } = new AvaloniaPreviewSurface(previewUpdated);
@@ -47,4 +44,14 @@ public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpd
         new SolidColorBrush(Color.FromRgb(red, green, blue));
 
     public void SetStartupEnabled(bool enabled) => MacLoginItem.SetEnabled(enabled);
+
+    public void ApplyTheme(AppTheme mode) => ThemeSwitcher.Apply(mode);
+
+    public bool IsDarkTheme => ThemeSwitcher.IsDark;
+
+    public event Action? ThemeChanged
+    {
+        add => ThemeSwitcher.Changed += value;
+        remove => ThemeSwitcher.Changed -= value;
+    }
 }

@@ -4,7 +4,7 @@
 <dict>
     <key>CFBundleName</key><string>Vision</string>
     <key>CFBundleDisplayName</key><string>Vision</string>
-    <key>CFBundleIdentifier</key><string>io.github.laurilarjo.vision</string>
+    <key>CFBundleIdentifier</key><string>io.github.adamosmanski.vision</string>
     <key>CFBundleExecutable</key><string>Vision</string>
     <key>CFBundleIconFile</key><string>Vision</string>
     <key>CFBundlePackageType</key><string>APPL</string>

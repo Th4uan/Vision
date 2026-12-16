@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = _viewModel;
+        RestorePlacement();
 
         _tray = new TrayIcon(() => _viewModel.TeleportCommand.CanExecute(null));
         _tray.ShowRequested += ShowFromTray;
@@ -51,6 +52,7 @@ public partial class MainWindow : Window
                     _tray.ShowNotification(Loc.T("Update.NotifyTitle"), _viewModel.UpdatedText);
             }
         };
+        Closing += (_, _) => SavePlacement();
         Closed += (_, _) =>
         {
             Loc.LanguageChanged -= ApplyLanguage;
@@ -61,6 +63,32 @@ public partial class MainWindow : Window
         };
     }
 
+    private void RestorePlacement()
+    {
+        if (_viewModel.SavedWindow is not { } saved || saved.Width < MinWidth || saved.Height < MinHeight) return;
+
+        var screen = new Rect(SystemParameters.VirtualScreenLeft, SystemParameters.VirtualScreenTop,
+            SystemParameters.VirtualScreenWidth, SystemParameters.VirtualScreenHeight);
+        var window = new Rect(saved.Left, saved.Top, saved.Width, saved.Height);
+        if (!screen.IntersectsWith(window)) return;
+
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = saved.Left;
+        Top = saved.Top;
+        Width = saved.Width;
+        Height = saved.Height;
+        if (saved.Maximized && !_viewModel.StartMinimized)
+            WindowState = WindowState.Maximized;
+    }
+
+    private void SavePlacement()
+    {
+        var bounds = WindowState == WindowState.Normal ? new Rect(Left, Top, Width, Height) : RestoreBounds;
+        if (bounds.IsEmpty || bounds.Width <= 0) return;
+        _viewModel.SaveWindow(new Core.Settings.WindowPlacement(
+            bounds.Left, bounds.Top, bounds.Width, bounds.Height, WindowState == WindowState.Maximized));
+    }
+
     private void OnStateChanged()
     {
         UpdateMaximizedState();
@@ -68,7 +96,7 @@ public partial class MainWindow : Window
             Hide();
     }
 
-    private void ShowFromTray()
+    public void ShowFromTray()
     {
         Show();
         if (WindowState == WindowState.Minimized)

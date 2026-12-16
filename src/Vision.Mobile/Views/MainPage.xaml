@@ -7,18 +7,14 @@
              x:Class="Vision.Mobile.Views.MainPage"
              x:DataType="vm:MainViewModel"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="#0E0E12">
+             BackgroundColor="{DynamicResource PageBackground}">
 
     <ContentPage.Resources>
         <Color x:Key="Accent">#512BD4</Color>
         <Color x:Key="AccentLight">#8B6CF0</Color>
-        <Color x:Key="Surface">#1A1A22</Color>
-        <Color x:Key="Card">#24242E</Color>
-        <Color x:Key="Hairline">#3A3A48</Color>
-        <Color x:Key="TextMuted">#9A9AA8</Color>
 
         <Style x:Key="CardLabel" TargetType="Label">
-            <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+            <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontAttributes" Value="Bold" />
             <Setter Property="CharacterSpacing" Value="0.5" />
@@ -26,7 +22,7 @@
         </Style>
 
         <Style x:Key="CardBox" TargetType="Border">
-            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource Card}" />
             <Setter Property="StrokeThickness" Value="0" />
             <Setter Property="Padding" Value="14,12" />
             <Setter Property="StrokeShape" Value="RoundRectangle 18" />
@@ -38,23 +34,28 @@
             <Setter Property="CornerRadius" Value="22" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="FontSize" Value="20" />
-            <Setter Property="TextColor" Value="White" />
-            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource Card}" />
         </Style>
 
         <Style x:Key="OptionBorder" TargetType="Border">
             <Setter Property="StrokeThickness" Value="1" />
-            <Setter Property="Stroke" Value="#3A3A48" />
-            <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+            <Setter Property="Stroke" Value="{DynamicResource Hairline}" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource Card}" />
             <Setter Property="StrokeShape" Value="RoundRectangle 12" />
             <Setter Property="VisualStateManager.VisualStateGroups">
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CommonStates">
-                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{DynamicResource Card}" />
+                                <Setter Property="Stroke" Value="{DynamicResource Hairline}" />
+                            </VisualState.Setters>
+                        </VisualState>
                         <VisualState x:Name="Selected">
                             <VisualState.Setters>
-                                <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
-                                <Setter Property="Stroke" Value="#8B6CF0" />
+                                <Setter Property="BackgroundColor" Value="{DynamicResource OptionSelected}" />
+                                <Setter Property="Stroke" Value="{DynamicResource OptionSelectedStroke}" />
                             </VisualState.Setters>
                         </VisualState>
                     </VisualStateGroup>
@@ -71,8 +72,8 @@
             <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
             <Style.Triggers>
                 <DataTrigger TargetType="Button" Binding="{Binding IsConnected}" Value="True">
-                    <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
-                    <Setter Property="TextColor" Value="#FF8A80" />
+                    <Setter Property="BackgroundColor" Value="{DynamicResource Card}" />
+                    <Setter Property="TextColor" Value="{DynamicResource Danger}" />
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -97,15 +98,15 @@
                     <Label Text="V" TextColor="White" FontSize="17" FontAttributes="Bold"
                            HorizontalOptions="Center" VerticalOptions="Center" />
                 </Border>
-                <Label Grid.Column="1" Text="Vision" TextColor="White" FontSize="20" FontAttributes="Bold"
+                <Label Grid.Column="1" Text="Vision" TextColor="{DynamicResource TextPrimary}" FontSize="20" FontAttributes="Bold"
                        VerticalOptions="Center" />
 
                 <Border Grid.Column="2" Padding="10,6" StrokeThickness="0" VerticalOptions="Center"
-                        BackgroundColor="{StaticResource Card}" StrokeShape="RoundRectangle 14">
+                        BackgroundColor="{DynamicResource Card}" StrokeShape="RoundRectangle 14">
                     <HorizontalStackLayout Spacing="6">
                         <Ellipse WidthRequest="8" HeightRequest="8" VerticalOptions="Center"
                                  Style="{StaticResource StatusDot}" />
-                        <Label Text="{Binding ConnectionText}" TextColor="White" FontSize="12"
+                        <Label Text="{Binding ConnectionText}" TextColor="{DynamicResource TextPrimary}" FontSize="12"
                                VerticalOptions="Center" MaxLines="1" LineBreakMode="TailTruncation" />
                     </HorizontalStackLayout>
                 </Border>
@@ -121,11 +122,15 @@
                     <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8" Padding="24">
                         <Label Text="📷" FontSize="40" HorizontalOptions="Center" />
                         <Label Text="{loc:T Key=Preview_Placeholder}"
-                               TextColor="{StaticResource TextMuted}" FontSize="14"
+                               TextColor="{DynamicResource TextMuted}" FontSize="14"
                                HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
 
                     <Grid x:Name="PreviewHost" />
+
+                    <Border x:Name="FocusRing" WidthRequest="72" HeightRequest="72" StrokeThickness="2" Stroke="White"
+                            StrokeShape="Ellipse" BackgroundColor="Transparent" InputTransparent="True"
+                            HorizontalOptions="Start" VerticalOptions="Start" Opacity="0" />
 
                     <Border VerticalOptions="Start" HorizontalOptions="Center"
                             Margin="16" Padding="14,7" StrokeThickness="0"
@@ -144,6 +149,12 @@
                         </Border>
 
                         <Grid ColumnDefinitions="56,*,56" ColumnSpacing="12">
+                            <Button Text="☾" Command="{Binding ToggleBlackScreenCommand}"
+                                    Style="{StaticResource RoundIconButton}" IsVisible="{Binding CanDimScreen}"
+                                    WidthRequest="54" HeightRequest="54" CornerRadius="27" FontSize="22"
+                                    BackgroundColor="#B3000000" TextColor="White" VerticalOptions="Center"
+                                    SemanticProperties.Description="{loc:T Key=Button_BlackScreen}" />
+
                             <Button Grid.Column="1" Text="{Binding ConnectButtonText}"
                                     Command="{Binding ToggleConnectionCommand}"
                                     Style="{StaticResource ConnectButton}" />
@@ -151,7 +162,7 @@
                             <Button Grid.Column="2" Text="⇄" Command="{Binding SwitchCameraCommand}"
                                     Style="{StaticResource RoundIconButton}"
                                     WidthRequest="54" HeightRequest="54" CornerRadius="27" FontSize="22"
-                                    BackgroundColor="#B3000000" VerticalOptions="Center"
+                                    BackgroundColor="#B3000000" TextColor="White" VerticalOptions="Center"
                                     SemanticProperties.Description="{loc:T Key=Button_SwitchCamera}" />
                         </Grid>
                     </VerticalStackLayout>
@@ -168,14 +179,14 @@
             <BoxView x:Name="SettingsDim" Color="#99000000" InputTransparent="True" />
 
             <Border x:Name="SettingsSheet" VerticalOptions="End" Margin="0,48,0,0"
-                    BackgroundColor="{StaticResource Surface}" StrokeThickness="0"
+                    BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
                     StrokeShape="RoundRectangle 28,28,0,0">
                 <Grid RowDefinitions="Auto,*">
                     <VerticalStackLayout Spacing="12" Padding="20,10,20,8" BackgroundColor="Transparent">
                         <BoxView WidthRequest="44" HeightRequest="5" CornerRadius="2.5"
-                                 Color="#5A5A6A" HorizontalOptions="Center" />
+                                 Color="{DynamicResource Handle}" HorizontalOptions="Center" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="{loc:T Key=Label_Settings}" TextColor="White" FontSize="20"
+                            <Label Text="{loc:T Key=Label_Settings}" TextColor="{DynamicResource TextPrimary}" FontSize="20"
                                    FontAttributes="Bold" VerticalOptions="Center" />
                             <Button Grid.Column="1" Text="✕" Style="{StaticResource RoundIconButton}"
                                     FontSize="16" Command="{Binding CloseSettingsCommand}"
@@ -185,6 +196,54 @@
 
                 <ScrollView Grid.Row="1">
                     <VerticalStackLayout Spacing="14" Padding="20,6,20,24">
+
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{loc:T Key=Label_Connection}" Style="{StaticResource CardLabel}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Label Text="{loc:T Key=Label_AutoConnect}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
+                                           VerticalOptions="Center" />
+                                    <Switch Grid.Column="1" IsToggled="{Binding AutoConnect}"
+                                            OnColor="{StaticResource Accent}" ThumbColor="White" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                    <Button Text="{loc:T Key=Button_ChooseComputer}" Command="{Binding ChooseComputerCommand}"
+                                            BackgroundColor="{DynamicResource Hairline}" TextColor="{DynamicResource TextPrimary}"
+                                            CornerRadius="14" HeightRequest="44" FontSize="13" />
+                                    <Button Grid.Column="1" Text="{loc:T Key=Button_ScanQr}" Command="{Binding ScanQrCommand}"
+                                            BackgroundColor="{DynamicResource Hairline}" TextColor="{DynamicResource TextPrimary}"
+                                            CornerRadius="14" HeightRequest="44" FontSize="13" />
+                                </Grid>
+                                <Label Text="{loc:T Key=Label_PairedComputers}" Style="{StaticResource CardLabel}" Margin="0,6,0,0" />
+                                <Label Text="{loc:T Key=Paired_None}" TextColor="{DynamicResource TextMuted}" FontSize="13"
+                                       IsVisible="{Binding HasNoPaired}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding PairedList}" Spacing="4">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PairedComputerItem">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <Label Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
+                                                       VerticalOptions="Center" MaxLines="1" LineBreakMode="TailTruncation" />
+                                                <Button Grid.Column="1" Text="{loc:T Key=Button_Forget}" Clicked="OnForgetComputerClicked"
+                                                        BackgroundColor="Transparent" TextColor="{DynamicResource Danger}"
+                                                        FontSize="13" Padding="8,0" HeightRequest="36" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{loc:T Key=Label_Usb}" Style="{StaticResource CardLabel}" />
+                                <Label Text="{loc:T Key=Usb_Steps}" TextColor="{DynamicResource TextPrimary}" FontSize="14" />
+                                <Label Text="{Binding UsbDebugText}" TextColor="{DynamicResource AccentText}" FontSize="13"
+                                       FontAttributes="Bold" />
+                                <Button Text="{Binding UsbSettingsButtonText}" Command="{Binding OpenUsbSettingsCommand}"
+                                        BackgroundColor="{DynamicResource Hairline}" TextColor="{DynamicResource TextPrimary}"
+                                        CornerRadius="14" HeightRequest="44" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Border>
 
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="10">
@@ -199,9 +258,9 @@
                                         <DataTemplate x:DataType="cam:ResolutionOption">
                                             <Border Padding="0,8" Style="{StaticResource OptionBorder}">
                                                 <VerticalStackLayout Spacing="0">
-                                                    <Label Text="{Binding Label}" TextColor="White" FontSize="15"
+                                                    <Label Text="{Binding Label}" TextColor="{DynamicResource TextPrimary}" FontSize="15"
                                                            FontAttributes="Bold" HorizontalTextAlignment="Center" />
-                                                    <Label Text="{Binding Size}" TextColor="#C8C8D4" FontSize="10"
+                                                    <Label Text="{Binding Size}" TextColor="{DynamicResource TextSecondary}" FontSize="10"
                                                            HorizontalTextAlignment="Center" />
                                                 </VerticalStackLayout>
                                             </Border>
@@ -212,19 +271,62 @@
                         </Border>
 
                         <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{loc:T Key=Label_FrameRate}" Style="{StaticResource CardLabel}" />
+                                <CollectionView ItemsSource="{Binding FrameRates}"
+                                                SelectedItem="{Binding SelectedFrameRate, Mode=TwoWay}"
+                                                SelectionMode="Single" HeightRequest="46">
+                                    <CollectionView.ItemsLayout>
+                                        <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="8" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FrameRateOption">
+                                            <Border Padding="0,10" Style="{StaticResource OptionBorder}">
+                                                <Label Text="{Binding Label}" TextColor="{DynamicResource TextPrimary}" FontSize="15"
+                                                       FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                                <Label Text="{loc:T Key=FrameRate_Hint}" TextColor="{DynamicResource TextMuted}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="4">
                                 <Grid ColumnDefinitions="*,Auto">
                                     <Label Text="{loc:T Key=Label_Quality}" Style="{StaticResource CardLabel}" />
                                     <Label Grid.Column="1"
                                            Text="{Binding JpegQuality, StringFormat='{0:F0}'}"
-                                           TextColor="{StaticResource AccentLight}"
+                                           TextColor="{DynamicResource AccentText}"
                                            FontSize="13" FontAttributes="Bold" />
                                 </Grid>
                                 <Slider Minimum="30" Maximum="95"
                                         Value="{Binding JpegQuality}"
                                         MinimumTrackColor="{StaticResource Accent}"
-                                        MaximumTrackColor="{StaticResource Hairline}"
+                                        MaximumTrackColor="{DynamicResource Hairline}"
                                         ThumbColor="{StaticResource AccentLight}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{loc:T Key=Label_Theme}" Style="{StaticResource CardLabel}" />
+                                <CollectionView ItemsSource="{Binding Themes}"
+                                                SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                                                SelectionMode="Single" HeightRequest="46">
+                                    <CollectionView.ItemsLayout>
+                                        <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="8" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="loc:LocalizedText">
+                                            <Border Padding="4,10" Style="{StaticResource OptionBorder}">
+                                                <Label Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
+                                                       HorizontalTextAlignment="Center" MaxLines="1" LineBreakMode="TailTruncation" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
                             </VerticalStackLayout>
                         </Border>
 
@@ -239,7 +341,7 @@
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="loc:LocalizedText">
                                     <Border Padding="12,0" HeightRequest="44" Style="{StaticResource OptionBorder}">
-                                        <Label Text="{Binding Name}" TextColor="White" FontSize="14"
+                                        <Label Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
                                                VerticalOptions="Center" MaxLines="1" LineBreakMode="TailTruncation" />
                                     </Border>
                                 </DataTemplate>
@@ -249,27 +351,35 @@
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="8">
                                 <Label Text="{loc:T Key=Help_Title}" Style="{StaticResource CardLabel}" />
-                                <Label TextColor="White" FontSize="14">
+                                <Label TextColor="{DynamicResource TextPrimary}" FontSize="14">
                                     <Label.FormattedText>
                                         <FormattedString>
-                                            <Span Text="1.  " TextColor="{StaticResource AccentLight}" FontAttributes="Bold" />
+                                            <Span Text="1.  " TextColor="{DynamicResource AccentText}" FontAttributes="Bold" />
                                             <Span Text="{loc:T Key=Help_Step1}" />
                                         </FormattedString>
                                     </Label.FormattedText>
                                 </Label>
-                                <Label TextColor="White" FontSize="14">
+                                <Label TextColor="{DynamicResource TextPrimary}" FontSize="14">
                                     <Label.FormattedText>
                                         <FormattedString>
-                                            <Span Text="2.  " TextColor="{StaticResource AccentLight}" FontAttributes="Bold" />
+                                            <Span Text="2.  " TextColor="{DynamicResource AccentText}" FontAttributes="Bold" />
                                             <Span Text="{loc:T Key=Help_Step2}" />
                                         </FormattedString>
                                     </Label.FormattedText>
                                 </Label>
-                                <Label TextColor="White" FontSize="14">
+                                <Label TextColor="{DynamicResource TextPrimary}" FontSize="14">
                                     <Label.FormattedText>
                                         <FormattedString>
-                                            <Span Text="3.  " TextColor="{StaticResource AccentLight}" FontAttributes="Bold" />
+                                            <Span Text="3.  " TextColor="{DynamicResource AccentText}" FontAttributes="Bold" />
                                             <Span Text="{loc:T Key=Help_Step3}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label TextColor="{DynamicResource TextPrimary}" FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="4.  " TextColor="{DynamicResource AccentText}" FontAttributes="Bold" />
+                                            <Span Text="{loc:T Key=Help_Step4}" />
                                         </FormattedString>
                                     </Label.FormattedText>
                                 </Label>
@@ -277,17 +387,71 @@
                         </Border>
 
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="{Binding AppVersion}" TextColor="{StaticResource TextMuted}" FontSize="12"
+                            <Label Text="{Binding AppVersion}" TextColor="{DynamicResource TextMuted}" FontSize="12"
                                    VerticalOptions="Center" />
                             <Button Grid.Column="1" Text="{loc:T Key=Button_GitHub}"
                                     Command="{Binding OpenRepositoryCommand}"
-                                    BackgroundColor="Transparent" TextColor="{StaticResource AccentLight}"
+                                    BackgroundColor="Transparent" TextColor="{DynamicResource AccentText}"
                                     FontSize="13" Padding="8,0" HeightRequest="36" />
                         </Grid>
                     </VerticalStackLayout>
                 </ScrollView>
                 </Grid>
             </Border>
+        </Grid>
+
+        <Grid x:Name="PickerOverlay" IsVisible="{Binding IsPickerOpen}">
+            <BoxView Color="#99000000">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ClosePickerCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+            <Border VerticalOptions="End" BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 28,28,0,0" Padding="20,18,20,24">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{loc:T Key=Picker_Title}" TextColor="{DynamicResource TextPrimary}" FontSize="20"
+                               FontAttributes="Bold" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="✕" Style="{StaticResource RoundIconButton}" FontSize="16"
+                                Command="{Binding ClosePickerCommand}"
+                                SemanticProperties.Description="{loc:T Key=Button_Close}" />
+                    </Grid>
+                    <Label Text="{loc:T Key=Picker_Empty}" TextColor="{DynamicResource TextMuted}" FontSize="14"
+                           IsVisible="{Binding HasNoComputers}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Computers}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ComputerItem">
+                                <Border Style="{StaticResource CardBox}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnComputerTapped" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="16" FontAttributes="Bold"
+                                               MaxLines="1" LineBreakMode="TailTruncation" />
+                                        <Label Text="{Binding Detail}" TextColor="{DynamicResource TextMuted}" FontSize="12" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Text="{loc:T Key=Button_ScanQr}" Command="{Binding ScanQrCommand}"
+                                BackgroundColor="{StaticResource Accent}" TextColor="White"
+                                CornerRadius="22" HeightRequest="48" FontSize="14" FontAttributes="Bold" />
+                        <Button Grid.Column="1" Text="{loc:T Key=Button_SearchAgain}" Command="{Binding SearchAgainCommand}"
+                                BackgroundColor="{DynamicResource Card}" TextColor="{DynamicResource TextPrimary}"
+                                CornerRadius="22" HeightRequest="48" FontSize="14" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid IsVisible="{Binding IsBlackScreen}" BackgroundColor="Black">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleBlackScreenCommand}" />
+            </Grid.GestureRecognizers>
+            <Label Text="{loc:T Key=BlackScreen_Hint}" TextColor="#3A3A48" FontSize="13"
+                   VerticalOptions="End" HorizontalTextAlignment="Center" Margin="24,0,24,40" />
         </Grid>
     </Grid>
 </ContentPage>

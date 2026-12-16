@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Niepołączony</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Szukam komputera...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Nie znaleziono komputera. Sprawdź, czy Vision działa na PC i czy oba urządzenia są w tej samej sieci Wi-Fi.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Nie znaleziono komputera. Sprawdź, czy Vision działa na PC i czy oba urządzenia są w tej samej sieci Wi-Fi – albo podłącz telefon kablem USB.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>Łączę z {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>Połączono z {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Brak zgody na użycie kamery</value></data>
@@ -26,8 +26,57 @@
   <data name="Language_Auto" xml:space="preserve"><value>Automatycznie (system)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Jak połączyć</value></data>
   <data name="Help_Step1" xml:space="preserve"><value>Uruchom Vision na komputerze.</value></data>
-  <data name="Help_Step2" xml:space="preserve"><value>Telefon i komputer muszą być w tej samej sieci Wi-Fi.</value></data>
-  <data name="Help_Step3" xml:space="preserve"><value>Stuknij „Połącz z komputerem”, a w Teams lub Zoom wybierz kamerę „DirectShow Softcam”.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>Telefon i komputer muszą być w tej samej sieci Wi-Fi – albo połączone kablem USB.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Stuknij „Połącz z komputerem”. Za pierwszym razem sparuj telefon: zeskanuj kod QR albo wpisz PIN z panelu Telefon w Vision na komputerze.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Zamknij</value></data>
   <data name="Button_GitHub" xml:space="preserve"><value>Projekt na GitHubie</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Ponowne łączenie</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Wybierz komputer</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>Komputer odrzucił połączenie: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>komputer nie odpowiada</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Połączono z {0} przez USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Utracono połączenie – łączę ponownie…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Wybierz komputer</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>W tej sieci nie znaleziono komputera z Vision. Upewnij się, że Vision działa i oba urządzenia są w tej samej sieci Wi-Fi – albo zeskanuj kod QR wyświetlony w Vision na komputerze.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Sparowany</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Gotowy do parowania</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Niesparowany</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Zeskanuj kod QR</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Szukaj ponownie</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Parowanie z {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>Na komputerze otwórz w Vision panel Telefon, kliknij „Sparuj nowy telefon” i wpisz wyświetlony PIN.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Sparuj</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Skieruj aparat na kod QR wyświetlony w Vision na komputerze</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>To nie jest kod parowania Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>ten telefon nie jest już sparowany – sparuj go ponownie</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>najpierw kliknij „Sparuj nowy telefon” w panelu Telefon na komputerze</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>nieprawidłowy PIN lub kod</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>zaktualizuj Vision na komputerze</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>to nie jest wybrany komputer</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>nieprawidłowa odpowiedź komputera</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Połączenie</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Łącz automatycznie ze sparowanym komputerem</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Wybierz komputer</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Sparowane komputery</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Brak sparowanych komputerów.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Zapomnij</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Klatki na sekundę</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 kl./s działa tylko na telefonach, które to obsługują, i mocniej obciąża telefon.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Wygaś ekran</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision nadal przesyła obraz. Dotknij, aby wybudzić ekran.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>W Teams, Zoomie lub przeglądarce wybierz kamerę Vision – na Windows nazywa się „DirectShow Softcam”.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>Kabel USB</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Włącz opcje programisty: w Ustawieniach → Informacje o telefonie stuknij 7 razy „Numer kompilacji”.
+2. W opcjach programisty włącz „Debugowanie USB”.
+3. Podłącz telefon kablem do komputera z uruchomionym Vision i zezwól na debugowanie. Telefon połączy się sam.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>Debugowanie USB jest włączone</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>Debugowanie USB jest wyłączone</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Otwórz opcje programisty</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Otwórz „Informacje o telefonie”</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>połączenie USB jest wyłączone w Vision na komputerze</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Motyw</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Jak w systemie</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Jasny</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Ciemny</value></data>
 </root>

@@ -5,7 +5,6 @@ using Vision.Desktop.Core.Services;
 
 namespace Vision.Desktop.Avalonia.Platform;
 
-/// <summary>Chooses the backends for the operating system the Avalonia app is running on.</summary>
 public static class HostPlatform
 {
     public static IDesktopPlatform Create(IFilePickerService filePicker, Action previewUpdated) =>

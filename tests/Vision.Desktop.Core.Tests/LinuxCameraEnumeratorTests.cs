@@ -20,7 +20,7 @@ public class LinuxCameraEnumeratorTests : IDisposable
             File.WriteAllText(Path.Combine(directory, "index"), index + "\n");
     }
 
-    [Fact]
+    [LinuxFact]
     public void FindAll_ParsesSysfs_ExcludesMetadataAndVirtualDevices()
     {
         AddNode("video0", "USB Camera: USB Camera", "0");

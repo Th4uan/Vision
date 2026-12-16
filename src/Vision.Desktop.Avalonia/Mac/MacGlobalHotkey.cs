@@ -3,7 +3,6 @@ using Vision.Desktop.Avalonia.Services;
 
 namespace Vision.Desktop.Avalonia.Mac;
 
-/// <summary>Ctrl+Option+Shift+T through Carbon's hotkey API, which needs no accessibility permission.</summary>
 public sealed unsafe class MacGlobalHotkey : IGlobalHotkey
 {
     private const int KeyCodeT = 0x11; // kVK_ANSI_T, the key's position rather than its character

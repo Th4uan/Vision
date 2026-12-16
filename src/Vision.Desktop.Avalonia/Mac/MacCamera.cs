@@ -5,7 +5,6 @@ using Vision.Desktop.Core.Sources;
 
 namespace Vision.Desktop.Avalonia.Mac;
 
-/// <summary>A camera connected to the Mac (built-in, USB or Continuity), read through AVFoundation.</summary>
 public sealed class MacCamera : ICameraSource
 {
     private GCHandle _self;
@@ -32,7 +31,6 @@ public sealed class MacCamera : ICameraSource
         return cameras;
     }
 
-    // Both the permission prompt and starting the session block, so they run off the UI thread.
     public Task StartAsync(string deviceId) => Task.Run(() => Start(deviceId));
 
     private unsafe void Start(string deviceId)
@@ -54,7 +52,6 @@ public sealed class MacCamera : ICameraSource
         var handle = Interlocked.Exchange(ref _handle, 0);
         if (handle == 0) return;
 
-        // After this returns no callback is running or will run.
         await Task.Run(() => NativeMethods.vm_camera_stop(handle)).ConfigureAwait(false);
         _self.Free();
     }
@@ -69,7 +66,6 @@ public sealed class MacCamera : ICameraSource
     {
         var camera = (MacCamera)GCHandle.FromIntPtr(context).Target!;
 
-        // The pipeline expects tightly packed rows, the camera's buffer may have padding.
         int row = width * 4;
         if (camera._buffer.Length != row * height)
             camera._buffer = new byte[row * height];
@@ -83,7 +79,6 @@ public sealed class MacCamera : ICameraSource
         }
         catch (Exception ex)
         {
-            // An exception must not cross into native code.
             camera.Failed?.Invoke(ex.Message);
         }
     }

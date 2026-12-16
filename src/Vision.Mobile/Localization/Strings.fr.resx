@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Non connecté</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Recherche de l'ordinateur...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Ordinateur introuvable. Vérifiez que Vision est lancé sur le PC et que les deux appareils sont sur le même réseau Wi-Fi.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Aucun ordinateur trouvé. Vérifiez que Vision est lancé sur le PC et que les deux appareils sont sur le même réseau Wi-Fi – ou branchez le téléphone avec un câble USB.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>Connexion à {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>Connecté à {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Accès à la caméra refusé</value></data>
@@ -26,8 +26,57 @@
   <data name="Language_Auto" xml:space="preserve"><value>Automatique (système)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Comment se connecter</value></data>
   <data name="Help_Step1" xml:space="preserve"><value>Lancez Vision sur votre ordinateur.</value></data>
-  <data name="Help_Step2" xml:space="preserve"><value>Le téléphone et l'ordinateur doivent être sur le même réseau Wi-Fi.</value></data>
-  <data name="Help_Step3" xml:space="preserve"><value>Appuyez sur « Se connecter à l'ordinateur », puis choisissez la caméra « DirectShow Softcam » dans Teams ou Zoom.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>Le téléphone et l’ordinateur doivent être sur le même réseau Wi-Fi – ou reliés par un câble USB.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Touchez « Se connecter à l'ordinateur ». La première fois, associez le téléphone : scannez le code QR ou saisissez le PIN du panneau Téléphone de Vision sur l’ordinateur.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Fermer</value></data>
   <data name="Button_GitHub" xml:space="preserve"><value>Projet sur GitHub</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Reconnexion</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Choisissez votre ordinateur</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>L’ordinateur a refusé la connexion : {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>l’ordinateur ne répond pas</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Connecté à {0} par USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Connexion perdue – reconnexion…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Choisir un ordinateur</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>Aucun ordinateur avec Vision n’a été trouvé sur ce réseau. Vérifiez que Vision est lancé et que les deux appareils sont sur le même Wi-Fi – ou scannez le code QR affiché dans Vision sur l’ordinateur.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Associé</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Prêt pour l’association</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Non associé</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Scanner le code QR</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Rechercher à nouveau</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Association avec {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>Sur l’ordinateur, ouvrez le panneau Téléphone de Vision, cliquez sur « Associer un nouveau téléphone » et saisissez le PIN affiché.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Associer</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Pointez l’appareil photo vers le code QR affiché dans Vision sur l’ordinateur</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Ce n’est pas un code d’association Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>ce téléphone n’est plus associé – associez-le à nouveau</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>cliquez d’abord sur « Associer un nouveau téléphone » dans le panneau Téléphone de l’ordinateur</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>PIN ou code incorrect</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>mettez à jour Vision sur l’ordinateur</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>ce n’est pas l’ordinateur choisi</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>réponse de l’ordinateur invalide</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Connexion</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Se connecter automatiquement à un ordinateur associé</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Choisir un ordinateur</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Ordinateurs associés</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Aucun ordinateur associé.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Oublier</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Images par seconde</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 i/s ne fonctionne que sur les téléphones compatibles et sollicite davantage le téléphone.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Assombrir l’écran</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision continue d’envoyer la vidéo. Touchez pour réveiller l’écran.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Dans Teams, Zoom ou le navigateur, choisissez la caméra Vision – sous Windows, elle s’appelle « DirectShow Softcam ».</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>Câble USB</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Activez les options pour les développeurs : dans Paramètres → À propos du téléphone, touchez 7 fois « Numéro de build ».
+2. Dans les options pour les développeurs, activez « Débogage USB ».
+3. Branchez le téléphone par câble à un ordinateur où Vision est lancé et autorisez le débogage. Le téléphone se connecte ensuite tout seul.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>Le débogage USB est activé</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>Le débogage USB est désactivé</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Ouvrir les options pour les développeurs</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Ouvrir « À propos du téléphone »</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>la connexion USB est désactivée dans Vision sur l’ordinateur</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Thème</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Comme le système</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Clair</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
 </root>

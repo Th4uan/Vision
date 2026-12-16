@@ -1,6 +1,4 @@
 #!/bin/bash
-# Builds artifacts/mac/Vision.app and a zip of it. Requires the .NET SDK and the Xcode Command Line Tools.
-# Set CODESIGN_IDENTITY to sign with a certificate; the default is an ad-hoc signature for local use.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -15,7 +13,6 @@ dotnet publish $PROJECT -c Release -r osx-arm64 --self-contained true -p:DebugTy
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-# Assets live in Resources so the signature covers them; AppPaths looks there first.
 mv "$WORK/publish/Assets" "$APP/Contents/Resources/Assets"
 cp -R "$WORK/publish/" "$APP/Contents/MacOS/"
 sed "s/@VERSION@/$VERSION/" installer/macos/Info.plist > "$APP/Contents/Info.plist"

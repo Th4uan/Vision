@@ -177,4 +177,39 @@
   <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Wähle in Teams, Zoom oder Discord die Kamera „OBS Virtual Camera“.</value></data>
   <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Kein Bild? Erlaube Vision in Systemeinstellungen → Datenschutz &amp; Sicherheit → Kamera.</value></data>
   <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Ports: 5002 (TCP, Video), 5001 (UDP, Erkennung).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Über USB mit {0} verbunden</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>Telefonverbindung abgelehnt: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>dieses Telefon ist nicht gekoppelt – koppeln Sie es erneut</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>die Kopplung ist nicht aktiviert</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>falsche PIN oder falscher Code</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>eine USB-Verbindung muss von diesem Computer kommen</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>aktualisieren Sie die Vision-App auf dem Telefon</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>ungültige Verbindungsdaten</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Gekoppelt am {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>Der Code läuft in {0} ab</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Akku {0} %</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Akku {0} % (lädt)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>das Telefon wird heiß</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>niedriger Akkustand</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Telefonstatus</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Kopplung</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Koppeln Sie Ihr Telefon, damit nur es sich mit diesem Computer verbinden kann. Ein gekoppeltes Telefon verbindet sich danach automatisch.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Neues Telefon koppeln</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>Scannen Sie in der Vision-App auf dem Telefon den QR-Code oder wählen Sie diesen Computer und geben Sie die PIN ein.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Gekoppelte Telefone</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>Keine gekoppelten Telefone.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Kopplung entfernen</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB-Kabel</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Telefon per USB-Kabel verbinden</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>Das Werkzeug adb fehlt – USB-Verbindung nicht verfügbar</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Schließen Sie das Telefon per USB-Kabel an (mit aktiviertem USB-Debugging)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Erlauben Sie USB-Debugging auf dem Telefonbildschirm</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} ist per USB verbunden – tippen Sie in der Vision-App auf Verbinden</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>USB-Verbindung ist ausgeschaltet</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>Aktivieren Sie auf dem Telefon einmalig USB-Debugging in den Entwickleroptionen – die Vision-App zeigt in ihren Einstellungen, wie das geht. Wenn der Computer das Telefon nicht sieht, installieren Sie den USB-Treiber des Herstellers.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>die USB-Verbindung ist im Panel „Telefon“ ausgeschaltet</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Helles/dunkles Design umschalten</value></data>
 </root>

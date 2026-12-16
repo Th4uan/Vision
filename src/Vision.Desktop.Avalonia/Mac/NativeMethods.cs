@@ -2,7 +2,6 @@ using System.Runtime.InteropServices;
 
 namespace Vision.Desktop.Avalonia.Mac;
 
-/// <summary>Functions exported by Native/visionmac.m.</summary>
 internal static unsafe partial class NativeMethods
 {
     private const string Library = "visionmac";
