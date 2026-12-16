@@ -1,5 +1,5 @@
 ﻿#ifndef AppVersion
-  #define AppVersion "3.0.0"
+  #define AppVersion "3.1.0"
 #endif
 
 #define AppName "Vision"
@@ -101,6 +101,7 @@ Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags
 Filename: "{app}\{#AppExe}"; Flags: nowait runasoriginaluser; Check: ShouldRelaunch
 
 [UninstallRun]
+Filename: "{app}\adb\adb.exe"; Parameters: "kill-server"; Flags: runhidden waituntilterminated skipifdoesntexist; RunOnceId: "StopAdb"
 Filename: "{sys}\regsvr32.exe"; Parameters: "/u /s ""{app}\softcam.dll"""; Flags: runhidden waituntilterminated; RunOnceId: "UnregisterSoftcam"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (obraz)"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveFirewallFrames"
 Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=""Vision (wykrywanie)"""; Flags: runhidden waituntilterminated; RunOnceId: "RemoveFirewallDiscovery"
@@ -109,4 +110,15 @@ Filename: "{sys}\netsh.exe"; Parameters: "advfirewall firewall delete rule name=
 function ShouldRelaunch: Boolean;
 begin
   Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Adb: String;
+  ResultCode: Integer;
+begin
+  Adb := ExpandConstant('{app}\adb\adb.exe');
+  if FileExists(Adb) then
+    Exec(Adb, 'kill-server', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Result := '';
 end;

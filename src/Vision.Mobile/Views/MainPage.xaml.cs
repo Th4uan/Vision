@@ -1,12 +1,14 @@
 ﻿using System.ComponentModel;
 
 using Vision.Mobile.Camera;
+using Vision.Mobile.Localization;
 using Vision.Mobile.Services;
 using Vision.Mobile.ViewModels;
+using Vision.Protocol.Session;
 
 namespace Vision.Mobile.Views;
 
-public partial class MainPage : ContentPage, ICameraHost
+public partial class MainPage : ContentPage, ICameraHost, IPageServices
 {
     private readonly MainViewModel _viewModel;
     private CameraPreview? _camera;
@@ -18,7 +20,7 @@ public partial class MainPage : ContentPage, ICameraHost
     public MainPage()
     {
         InitializeComponent();
-        BindingContext = _viewModel = new MainViewModel(this);
+        BindingContext = _viewModel = new MainViewModel(this, this);
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
     }
 
@@ -33,6 +35,7 @@ public partial class MainPage : ContentPage, ICameraHost
 
         _camera = new CameraPreview(_useFrontCamera);
         _camera.FrameReady += _viewModel.OnFrame;
+        _camera.Focused += OnCameraFocused;
         PreviewHost.Children.Clear();
         PreviewHost.Children.Add(_camera);
         return true;
@@ -46,6 +49,7 @@ public partial class MainPage : ContentPage, ICameraHost
         _camera = null;
         _useFrontCamera = camera.UseFrontCamera;
         camera.FrameReady -= _viewModel.OnFrame;
+        camera.Focused -= OnCameraFocused;
         PreviewHost.Children.Remove(camera);
         camera.Handler?.DisconnectHandler();
         DeviceDisplay.Current.KeepScreenOn = false;
@@ -55,8 +59,57 @@ public partial class MainPage : ContentPage, ICameraHost
 
     public void ApplyCameraSettings() => _camera?.ApplySettings();
 
+    public Task<string?> PromptPinAsync(string computerName) =>
+        DisplayPromptAsync(
+            Loc.T("Pin_Title", computerName), Loc.T("Pin_Message"), Loc.T("Pin_Accept"), Loc.T("Button_Cancel"),
+            "000000", PairingSecrets.PinLength, Keyboard.Numeric);
+
+    public async Task<string?> ScanQrAsync()
+    {
+        var page = new ScanPage();
+        await Navigation.PushModalAsync(page);
+        return await page.Result;
+    }
+
+    private void OnComputerTapped(object? sender, TappedEventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is ComputerItem item)
+            _viewModel.SelectComputerCommand.Execute(item);
+    }
+
+    private void OnForgetComputerClicked(object? sender, EventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is PairedComputerItem item)
+            _viewModel.ForgetComputerCommand.Execute(item);
+    }
+
+    private void OnCameraFocused(double x, double y) => MainThread.BeginInvokeOnMainThread(async () =>
+    {
+        Haptics.Play(HapticKind.Tick);
+        FocusRing.CancelAnimations();
+        FocusRing.TranslationX = x * PreviewHost.Width - FocusRing.WidthRequest / 2;
+        FocusRing.TranslationY = y * PreviewHost.Height - FocusRing.HeightRequest / 2;
+        FocusRing.Scale = 1.3;
+        FocusRing.Opacity = 1;
+        await FocusRing.ScaleToAsync(1, 180, Easing.CubicOut);
+        await Task.Delay(700);
+        await FocusRing.FadeToAsync(0, 250);
+    });
+
     protected override bool OnBackButtonPressed()
     {
+        if (_viewModel.IsBlackScreen)
+        {
+            _viewModel.ToggleBlackScreenCommand.Execute(null);
+            return true;
+        }
+
+        if (_viewModel.IsPickerOpen)
+        {
+            _viewModel.ClosePickerCommand.Execute(null);
+            return true;
+        }
+
         if (!_viewModel.IsSettingsOpen) return base.OnBackButtonPressed();
 
         _viewModel.CloseSettingsCommand.Execute(null);

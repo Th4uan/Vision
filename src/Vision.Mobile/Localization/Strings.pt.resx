@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Não conectado</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Procurando o computador...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Computador não encontrado. Verifique se o Vision está aberto no PC e se os dois aparelhos estão na mesma rede Wi-Fi.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Nenhum computador encontrado. Verifique se o Vision está aberto no PC e se os dois aparelhos estão na mesma rede Wi-Fi – ou conecte o celular com um cabo USB.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>Conectando a {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>Conectado a {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Permissão da câmera negada</value></data>
@@ -26,8 +26,57 @@
   <data name="Language_Auto" xml:space="preserve"><value>Automático (sistema)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Como conectar</value></data>
   <data name="Help_Step1" xml:space="preserve"><value>Abra o Vision no computador.</value></data>
-  <data name="Help_Step2" xml:space="preserve"><value>O celular e o computador devem estar na mesma rede Wi-Fi.</value></data>
-  <data name="Help_Step3" xml:space="preserve"><value>Toque em “Conectar ao computador” e escolha a câmera “DirectShow Softcam” no Teams ou Zoom.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>O celular e o computador precisam estar na mesma rede Wi-Fi – ou conectados por cabo USB.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Toque em “Conectar ao computador”. Na primeira vez, pareie o celular: escaneie o código QR ou digite o PIN do painel Celular do Vision no computador.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Fechar</value></data>
   <data name="Button_GitHub" xml:space="preserve"><value>Projeto no GitHub</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Reconectando</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Escolha seu computador</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>O computador recusou a conexão: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>o computador não responde</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Conectado a {0} por USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Conexão perdida – reconectando…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Escolher um computador</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>Nenhum computador com o Vision foi encontrado nesta rede. Verifique se o Vision está aberto e se os dois aparelhos estão no mesmo Wi-Fi – ou escaneie o código QR exibido no Vision do computador.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Pareado</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Pronto para parear</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Não pareado</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Escanear código QR</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Buscar novamente</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Parear com {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>No computador, abra o painel Celular do Vision, clique em “Parear novo celular” e digite o PIN exibido.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Parear</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Aponte a câmera para o código QR exibido no Vision do computador</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Este não é um código de pareamento do Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>este celular não está mais pareado – pareie-o novamente</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>primeiro clique em “Parear novo celular” no painel Celular do computador</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>PIN ou código incorreto</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>atualize o Vision no computador</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>este não é o computador escolhido</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>resposta inválida do computador</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Conexão</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Conectar automaticamente a um computador pareado</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Escolher computador</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Computadores pareados</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Nenhum computador pareado.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Esquecer</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Quadros por segundo</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps só funciona em celulares compatíveis e exige mais do aparelho.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Escurecer tela</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>O Vision continua enviando vídeo. Toque para acordar a tela.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>No Teams, Zoom ou navegador, escolha a câmera do Vision – no Windows ela se chama “DirectShow Softcam”.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>Cabo USB</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Ative as opções do desenvolvedor: em Configurações → Sobre o telefone, toque 7 vezes em “Número da versão”.
+2. Nas opções do desenvolvedor, ative “Depuração USB”.
+3. Conecte o celular com um cabo a um computador com o Vision aberto e permita a depuração. O celular se conecta sozinho.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>A depuração USB está ativada</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>A depuração USB está desativada</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Abrir opções do desenvolvedor</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Abrir “Sobre o telefone”</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>a conexão USB está desativada no Vision do computador</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Igual ao sistema</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Claro</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Escuro</value></data>
 </root>

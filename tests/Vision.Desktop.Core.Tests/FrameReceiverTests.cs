@@ -2,16 +2,21 @@ using System.Net;
 using System.Net.Sockets;
 
 using Vision.Desktop.Core.Networking;
+using Vision.Protocol.Session;
 
 namespace Vision.Desktop.Core.Tests;
 
 public sealed class FrameReceiverTests
 {
+    private static readonly ServerIdentity Identity = new("pc", "pc");
+
+    private static FrameReceiver Create(IReadOnlyList<int> ports) => new(ports, Identity, new LocalOnlyAuthenticator());
+
     [Fact]
     public void Start_UsesFirstPort_WhenFree()
     {
         int free = ReserveFreePort();
-        using var receiver = new FrameReceiver([free]);
+        using var receiver = Create([free]);
 
         receiver.Start();
 
@@ -25,7 +30,7 @@ public sealed class FrameReceiverTests
         occupied.Start();
         int busy = ((IPEndPoint)occupied.LocalEndpoint).Port;
 
-        using var receiver = new FrameReceiver([busy, 0]);
+        using var receiver = Create([busy, 0]);
         receiver.Start();
 
         Assert.NotEqual(busy, receiver.Port);
@@ -39,14 +44,14 @@ public sealed class FrameReceiverTests
         occupied.Start();
         int busy = ((IPEndPoint)occupied.LocalEndpoint).Port;
 
-        using var receiver = new FrameReceiver([busy]);
+        using var receiver = Create([busy]);
 
         Assert.Throws<SocketException>(receiver.Start);
     }
 
     [Fact]
     public void Constructor_RejectsEmptyPortList() =>
-        Assert.Throws<ArgumentException>(() => new FrameReceiver([]));
+        Assert.Throws<ArgumentException>(() => Create([]));
 
     private static int ReserveFreePort()
     {

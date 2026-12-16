@@ -21,7 +21,6 @@ public sealed class BackgroundMatter : IDisposable
     public BackgroundMatter(string modelPath, bool useGpu = true)
     {
         (_session, Provider) = CreateSession(modelPath, useGpu);
-        // The fixed-size model used with CoreML has the downsample ratio baked in.
         _takesRatio = _session.InputMetadata.ContainsKey("downsample_ratio");
         (_r1, _r2, _r3, _r4) = (EmptyState("r1i"), EmptyState("r2i"), EmptyState("r3i"), EmptyState("r4i"));
     }
@@ -80,8 +79,6 @@ public sealed class BackgroundMatter : IDisposable
 
     private static DenseTensor<float> Clone(Tensor<float> t) => new(t.ToArray(), t.Dimensions.ToArray());
 
-    // The original model expands a 1x1x1x1 state by itself. A model with fixed shapes (the CoreML one)
-    // declares the real size and needs zeros of exactly that size.
     private DenseTensor<float> EmptyState(string input)
     {
         var dimensions = _session.InputMetadata[input].Dimensions;
@@ -110,8 +107,6 @@ public sealed class BackgroundMatter : IDisposable
                 }
                 else if (OperatingSystem.IsMacOS())
                 {
-                    // CoreML cannot run a graph with dynamic shapes in one piece, which makes it slower
-                    // than the CPU, so it gets a copy with the sizes baked in.
                     model = AppPaths.CoreMlMattingModel;
                     options.AppendExecutionProvider("CoreML", new Dictionary<string, string>
                     {

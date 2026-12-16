@@ -4,7 +4,6 @@ namespace Vision.Desktop.Core;
 
 public static class AppPaths
 {
-    // In a macOS app bundle the program is in Contents/MacOS and its data in Contents/Resources.
     private static string Assets { get; } = new[]
     {
         Path.Combine(AppContext.BaseDirectory, "..", "Resources", "Assets"),
@@ -13,7 +12,6 @@ public static class AppPaths
 
     public static string MattingModel => Path.Combine(Assets, "Models", "rvm_mobilenetv3_fp32.onnx");
 
-    /// <summary>Fixed-size variant of the matting model for CoreML, see tools/make_coreml_model.py. Shipped only with the macOS app.</summary>
     public static string CoreMlMattingModel => Path.Combine(Assets, "Models", "rvm_mobilenetv3_fp32_coreml.onnx");
 
     public static string PalmModel => Path.Combine(Assets, "Models", "palm_detection_full_inf_post_192x192.onnx");

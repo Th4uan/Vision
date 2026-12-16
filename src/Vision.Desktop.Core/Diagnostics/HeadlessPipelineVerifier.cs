@@ -9,7 +9,7 @@ using Vision.Desktop.Core.Effects.Teleport;
 using Vision.Desktop.Core.Networking;
 using Vision.Desktop.Core.Segmentation;
 using Vision.Desktop.Core.Video;
-using Vision.Protocol.Frames;
+using Vision.Protocol.Session;
 
 namespace Vision.Desktop.Core.Diagnostics;
 
@@ -45,7 +45,7 @@ public static class HeadlessPipelineVerifier
             port = ((IPEndPoint)probe.LocalEndpoint).Port;
         }
 
-        using var receiver = new FrameReceiver(port);
+        using var receiver = new FrameReceiver([port], new ServerIdentity("headless", "headless"), new LocalOnlyAuthenticator());
         using var pipeline = new FramePipeline();
         var matter = new BackgroundMatter(modelPath, useGpu);
         var compositor = new BackgroundCompositor(matter);
@@ -91,13 +91,15 @@ public static class HeadlessPipelineVerifier
             using var client = new TcpClient();
             await client.ConnectAsync(IPAddress.Loopback, port, ct);
             await using var stream = client.GetStream();
+            using var session = await Handshake.ConnectAsync(
+                stream, new ClientCredentials(HandshakeMode.Usb, "headless", "headless", _ => PairingSecrets.ForUsb()), ct);
 
             uint number = 0;
             var timeout = TimeSpan.FromSeconds(Math.Max(4, style.DurationSeconds * 6));
             var clock = Stopwatch.StartNew();
             while (!hiddenTcs.Task.IsCompleted && clock.Elapsed < timeout)
             {
-                await FrameWriter.WriteFrameAsync(stream, number++, jpeg, 0, ct);
+                await session.Channel.SendAsync(MessageType.Frame, Messages.EncodeFrame(number++, 0, jpeg), ct);
                 framesSent++;
                 await Task.Delay(50, ct);
             }

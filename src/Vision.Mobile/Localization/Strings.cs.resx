@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Nepřipojeno</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Hledám počítač...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Počítač nebyl nalezen. Zkontrolujte, že Vision běží na PC a obě zařízení jsou ve stejné síti Wi-Fi.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Počítač nebyl nalezen. Zkontrolujte, že na PC běží Vision a obě zařízení jsou ve stejné síti Wi-Fi – nebo připojte telefon kabelem USB.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>Připojuji k {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>Připojeno k {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Přístup ke kameře byl odepřen</value></data>
@@ -26,8 +26,57 @@
   <data name="Language_Auto" xml:space="preserve"><value>Automaticky (systém)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Jak se připojit</value></data>
   <data name="Help_Step1" xml:space="preserve"><value>Spusťte Vision na počítači.</value></data>
-  <data name="Help_Step2" xml:space="preserve"><value>Telefon a počítač musí být ve stejné síti Wi-Fi.</value></data>
-  <data name="Help_Step3" xml:space="preserve"><value>Klepněte na „Připojit k počítači“ a v Teams nebo Zoomu zvolte kameru „DirectShow Softcam“.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>Telefon a počítač musí být ve stejné síti Wi-Fi – nebo propojené kabelem USB.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Klepněte na „Připojit k počítači“. Napoprvé telefon spárujte: naskenujte QR kód nebo zadejte PIN z panelu Telefon ve Vision na počítači.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Zavřít</value></data>
   <data name="Button_GitHub" xml:space="preserve"><value>Projekt na GitHubu</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Znovu se připojuji</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Vyberte svůj počítač</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>Počítač odmítl připojení: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>počítač neodpovídá</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Připojeno k {0} přes USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Spojení ztraceno – znovu se připojuji…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Vyberte počítač</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>V této síti nebyl nalezen žádný počítač s Vision. Zkontrolujte, že Vision běží a obě zařízení jsou ve stejné Wi-Fi – nebo naskenujte QR kód, který Vision zobrazuje na počítači.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Spárováno</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Připraveno ke spárování</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Nespárováno</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Naskenovat QR kód</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Hledat znovu</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Spárovat s {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>Na počítači otevřete ve Vision panel Telefon, klikněte na „Spárovat nový telefon“ a zadejte zobrazený PIN.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Spárovat</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Namiřte fotoaparát na QR kód, který Vision zobrazuje na počítači</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Toto není párovací kód Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>tento telefon už není spárovaný – spárujte ho znovu</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>nejdřív na počítači v panelu Telefon klikněte na „Spárovat nový telefon“</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>nesprávný PIN nebo kód</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>aktualizujte Vision v počítači</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>toto není vybraný počítač</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>neplatná odpověď počítače</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Připojení</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Automaticky se připojit ke spárovanému počítači</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Vybrat počítač</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Spárované počítače</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Žádné spárované počítače.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Zapomenout</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Snímky za sekundu</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps funguje jen na telefonech, které to podporují, a telefon víc zatěžuje.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Ztmavit obrazovku</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision dál odesílá obraz. Klepnutím obrazovku probudíte.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>V Teams, Zoomu nebo prohlížeči vyberte kameru Vision – ve Windows se jmenuje „DirectShow Softcam“.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>Kabel USB</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Zapněte možnosti pro vývojáře: v Nastavení → O telefonu klepněte 7× na „Číslo sestavení“.
+2. V možnostech pro vývojáře zapněte „Ladění USB“.
+3. Připojte telefon kabelem k počítači se spuštěným Vision a povolte ladění. Telefon se pak připojí sám.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>Ladění USB je zapnuté</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>Ladění USB je vypnuté</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Otevřít možnosti pro vývojáře</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Otevřít „O telefonu“</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>připojení přes USB je ve Vision na počítači vypnuté</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Motiv</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Podle systému</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Světlý</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Tmavý</value></data>
 </root>

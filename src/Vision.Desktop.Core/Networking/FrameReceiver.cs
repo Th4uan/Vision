@@ -1,49 +1,58 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
+﻿using System.IO;
 using System.Net;
 using System.Net.Sockets;
-using System.Text;
 
-using Vision.Protocol.Frames;
-using Vision.Desktop.Core.Localization;
+using Vision.Protocol.Session;
 
 namespace Vision.Desktop.Core.Networking;
 
-/// <summary>Accepts the phone's video stream on the first free TCP port of a list.</summary>
 public sealed class FrameReceiver : IDisposable
 {
+    private static readonly TimeSpan HandshakeTimeout = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan IdleTimeout = TimeSpan.FromSeconds(10);
+
     private readonly IReadOnlyList<int> _ports;
+    private readonly ServerIdentity _identity;
+    private readonly IServerAuthenticator _authenticator;
     private readonly CancellationTokenSource _cts = new();
     private TcpListener? _listener;
+    private CancellationTokenSource? _session;
 
-    public FrameReceiver(int port) : this([port])
-    {
-    }
-
-    /// <param name="ports">Ports to try in order. 0 lets the system choose, so a list ending in 0 always succeeds.</param>
-    public FrameReceiver(IReadOnlyList<int> ports)
+    public FrameReceiver(IReadOnlyList<int> ports, ServerIdentity identity, IServerAuthenticator authenticator)
     {
         if (ports.Count == 0)
             throw new ArgumentException("At least one port is required.", nameof(ports));
         _ports = ports;
+        _identity = identity;
+        _authenticator = authenticator;
     }
 
     public event Action<byte[], int>? FrameReceived;
-    public event Action<string>? StatusChanged;
-    public event Action? Connected;
+    public event Action<PhoneStatus>? PhoneStatusReceived;
+    public event Action<ClientHello>? Connected;
+    public event Action<ClientHello, byte[]>? Paired;
+    public event Action<string>? Rejected;
+    public event Action<string>? Failed;
     public event Action? Disconnected;
 
-    /// <summary>The port in use after <see cref="Start"/>. The phone learns it from the discovery reply.</summary>
     public int Port { get; private set; }
 
-    /// <exception cref="SocketException">None of the ports could be used.</exception>
+    public void DisconnectPhone()
+    {
+        try
+        {
+            Volatile.Read(ref _session)?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+    }
+
     public void Start()
     {
         _listener = Listen();
         Port = ((IPEndPoint)_listener.LocalEndpoint).Port;
         _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
-        StatusChanged?.Invoke(Loc.T("Phone.WaitingPort", Port));
     }
 
     private TcpListener Listen()
@@ -58,7 +67,6 @@ public sealed class FrameReceiver : IDisposable
             }
             catch (SocketException) when (i < _ports.Count - 1)
             {
-                // In use, for example by AirPlay Receiver on macOS: try the next one.
                 listener.Dispose();
             }
         }
@@ -72,34 +80,89 @@ public sealed class FrameReceiver : IDisposable
             {
                 using var client = await _listener!.AcceptTcpClientAsync(ct);
                 client.NoDelay = true;
-                StatusChanged?.Invoke(Loc.T("Phone.Connected", client.Client.RemoteEndPoint));
-                Connected?.Invoke();
-
-                try
-                {
-                    await ReceiveLoopAsync(client.GetStream(), ct);
-                    StatusChanged?.Invoke(Loc.T("Phone.Disconnected"));
-                }
-                finally
-                {
-                    Disconnected?.Invoke();
-                }
+                await ServeAsync(client, ct);
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                break;
+            }
+            catch (ObjectDisposedException) when (ct.IsCancellationRequested)
             {
                 break;
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or SocketException)
             {
-                StatusChanged?.Invoke(Loc.T("Phone.Error", ex.Message));
+                Failed?.Invoke(ex.Message);
             }
         }
     }
 
-    private async Task ReceiveLoopAsync(Stream stream, CancellationToken ct)
+    private async Task ServeAsync(TcpClient client, CancellationToken ct)
     {
-        while (await FrameReader.ReadFrameAsync(stream, ct) is { } frame)
-            FrameReceived?.Invoke(frame.Payload, frame.Header.Rotation);
+        bool loopback = client.Client.RemoteEndPoint is IPEndPoint remote && IPAddress.IsLoopback(remote.Address);
+        var stream = client.GetStream();
+
+        ServerSession session;
+        try
+        {
+            using var handshake = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            handshake.CancelAfter(HandshakeTimeout);
+            session = await Handshake.AcceptAsync(stream, _identity, _authenticator, loopback, handshake.Token);
+        }
+        catch (HandshakeException ex)
+        {
+            Rejected?.Invoke(ex.Reason);
+            return;
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            Rejected?.Invoke(HandshakeException.Malformed);
+            return;
+        }
+
+        using var sessionCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        Volatile.Write(ref _session, sessionCts);
+        using (session)
+        {
+            if (session.PairingKey is { } key)
+                Paired?.Invoke(session.Hello, key);
+
+            Connected?.Invoke(session.Hello);
+            try
+            {
+                await ReceiveLoopAsync(session.Channel, sessionCts.Token);
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+            }
+            finally
+            {
+                Volatile.Write(ref _session, null);
+                Disconnected?.Invoke();
+            }
+        }
+    }
+
+    private async Task ReceiveLoopAsync(SecureChannel channel, CancellationToken ct)
+    {
+        while (true)
+        {
+            using var idle = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            idle.CancelAfter(IdleTimeout);
+
+            if (await channel.ReceiveAsync(idle.Token) is not { } message) return;
+
+            switch (message.Type)
+            {
+                case MessageType.Frame when Messages.TryDecodeFrame(message.Payload, out _, out var rotation, out var jpeg):
+                    FrameReceived?.Invoke(jpeg.ToArray(), rotation);
+                    break;
+
+                case MessageType.PhoneStatus when Messages.DecodeStatus(message.Payload) is { } status:
+                    PhoneStatusReceived?.Invoke(status);
+                    break;
+            }
+        }
     }
 
     public void Dispose()

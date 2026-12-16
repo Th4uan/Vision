@@ -16,6 +16,7 @@ using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.Video;
 using Vision.Desktop.Core.VirtualCam;
 using Vision.Protocol;
+using Vision.Protocol.Session;
 
 namespace Vision.Desktop.Core.ViewModels;
 
@@ -27,7 +28,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private readonly IDesktopPlatform _platform;
     private readonly AppSettings _settings = AppSettings.Load();
+    private readonly PairingService _pairing;
     private readonly FrameReceiver _receiver;
+    private readonly AdbBridge _usb;
     private DiscoveryResponder? _discovery;
     private readonly FramePipeline _pipeline = new();
     private readonly GestureTeleportService _gestures = new();
@@ -41,7 +44,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private ICameraSource? _camera;
     private volatile VideoSourceItem _source = VideoSourceItem.Phone;
     private volatile CameraPixelFormat _cameraFormat;
-    private string _phoneStatus = string.Empty;
+    private Func<string> _phoneStatus = () => string.Empty;
+    private volatile bool _phoneOverUsb;
     private Func<string> _virtualCameraText = () => string.Empty;
     private int _previewPending;
     private int _frameCount;
@@ -54,7 +58,18 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel(IDesktopPlatform platform)
     {
         _platform = platform;
-        _receiver = new FrameReceiver(platform.FramePorts);
+        _pairing = new PairingService(_settings);
+        _receiver = new FrameReceiver(platform.FramePorts, _pairing.Identity, _pairing);
+        platform.ThemeChanged += () => _platform.Post(() => OnPropertyChanged(nameof(IsDarkTheme)));
+        _usb = new AdbBridge(() => _receiver.Port);
+        Phone = new PhoneViewModel(_pairing, () => _receiver.Port, _settings, _usb);
+        _usb.Changed += () => _platform.Post(Phone.RefreshUsb);
+        Phone.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(PhoneViewModel.UsbEnabled) && !Phone.UsbEnabled && _phoneOverUsb)
+                _receiver.DisconnectPhone();
+        };
+        _pairing.Changed += () => _platform.Post(Phone.Refresh);
         _statsTimer = new Timer(_ => _platform.Post(OnStatsTick));
 
         Status = Loc.T("App.Starting");
@@ -92,26 +107,35 @@ public partial class MainViewModel : ObservableObject, IDisposable
         });
 
         _receiver.FrameReceived += OnFrameReceived;
-        _receiver.Connected += () =>
+        _receiver.Connected += hello =>
         {
             _phoneConnected = true;
+            _phoneOverUsb = hello.Mode == HandshakeMode.Usb;
             NotifySourceState();
+            var name = hello.PhoneName;
+            var key = hello.Mode == HandshakeMode.Usb ? "Phone.ConnectedUsb" : "Phone.Connected";
+            SetPhoneStatus(() => Loc.T(key, name));
         };
+        _receiver.Paired += (hello, key) => _pairing.Remember(hello, key);
         _receiver.Disconnected += () =>
         {
             _phoneConnected = false;
+            _platform.Post(() => Phone.UpdateStatus(null));
             NotifySourceState();
             if (_source.IsPhone)
                 ClearOutput();
+            SetPhoneStatus(() => Loc.T("Phone.Disconnected"));
         };
-        _receiver.StatusChanged += s => _platform.Post(() =>
+        _receiver.Rejected += reason => SetPhoneStatus(() => Loc.T("Phone.Rejected", DescribeRejection(reason)));
+        _receiver.Failed += message => SetPhoneStatus(() => Loc.T("Phone.Error", message));
+        _receiver.PhoneStatusReceived += status => _platform.Post(() =>
         {
-            _phoneStatus = s;
-            if (_source.IsPhone)
-                Status = s;
+            Phone.UpdateStatus(status);
+            OnPropertyChanged(nameof(IsPhoneInfoVisible));
         });
 
         Loc.LanguageChanged += OnLanguageChanged;
+        ActivePanel = _settings.LastPanel;
     }
 
     protected AppSettings Settings => _settings;
@@ -121,6 +145,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public BackgroundsViewModel Backgrounds { get; }
 
     public TeleportStylesViewModel TeleportStyles { get; }
+
+    public PhoneViewModel Phone { get; }
 
     public object Preview => _platform.Preview.Image;
 
@@ -151,12 +177,18 @@ public partial class MainViewModel : ObservableObject, IDisposable
         {
             if (!SetProperty(ref field, value)) return;
 
+            if (_settings.LastPanel != value)
+            {
+                _settings.LastPanel = value;
+                _settings.Save();
+            }
             OnPropertyChanged(nameof(IsPanelOpen));
             OnPropertyChanged(nameof(IsBackgroundsPanel));
             OnPropertyChanged(nameof(IsImagePanel));
             OnPropertyChanged(nameof(IsTeleportPanel));
             OnPropertyChanged(nameof(IsHelpPanel));
             OnPropertyChanged(nameof(IsSettingsPanel));
+            OnPropertyChanged(nameof(IsPhonePanel));
         }
     }
 
@@ -166,8 +198,11 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public bool IsTeleportPanel => ActivePanel == "Teleport";
     public bool IsHelpPanel => ActivePanel == "Help";
     public bool IsSettingsPanel => ActivePanel == "Settings";
+    public bool IsPhonePanel => ActivePanel == "Phone";
 
     public bool IsSourceConnected => _source.IsPhone ? _phoneConnected : _cameraRunning;
+
+    public bool IsPhoneInfoVisible => _source.IsPhone && _phoneConnected && Phone.HasInfo;
 
     public string TeleportHint => CanTeleport()
         ? Loc.T("Teleport.HintReady")
@@ -392,6 +427,25 @@ public partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
+    public bool IsDarkTheme => _platform.IsDarkTheme;
+
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        _settings.Theme = (int)(_platform.IsDarkTheme ? AppTheme.Light : AppTheme.Dark);
+        _settings.Save();
+        _platform.ApplyTheme((AppTheme)_settings.Theme);
+        OnPropertyChanged(nameof(IsDarkTheme));
+    }
+
+    public WindowPlacement? SavedWindow => _settings.Window;
+
+    public void SaveWindow(WindowPlacement placement)
+    {
+        _settings.Window = placement;
+        _settings.Save();
+    }
+
     public IReadOnlyList<LocalizedText> Languages { get; } =
     [
         new(() => Loc.T("Language.Auto")),
@@ -433,17 +487,39 @@ public partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             _receiver.Start();
-            // The phone reads the video port from the discovery reply, so the port it is given
-            // can differ from the default when that one was taken.
-            _discovery = new DiscoveryResponder(_receiver.Port);
+            var port = _receiver.Port;
+            _phoneStatus = () => Loc.T("Phone.WaitingPort", port);
+            if (_source.IsPhone)
+                Status = _phoneStatus();
+            _discovery = new DiscoveryResponder(() =>
+                new DiscoveryReply(_pairing.Identity.PcId, _pairing.Identity.PcName, _receiver.Port, _pairing.IsOpen));
             _discovery.Start();
+            _usb.Start(_settings.UsbEnabled);
         }
         catch (SocketException ex)
         {
-            _phoneStatus = Loc.T("Phone.Error", ex.Message);
-            Status = _phoneStatus;
+            _phoneStatus = () => Loc.T("Phone.Error", ex.Message);
+            Status = _phoneStatus();
         }
     }
+
+    private void SetPhoneStatus(Func<string> text) => _platform.Post(() =>
+    {
+        _phoneStatus = text;
+        if (_source.IsPhone)
+            Status = text();
+    });
+
+    private static string DescribeRejection(string reason) => reason switch
+    {
+        HandshakeException.UnknownPhone => Loc.T("Reject.UnknownPhone"),
+        HandshakeException.PairingClosed => Loc.T("Reject.PairingClosed"),
+        HandshakeException.WrongSecret => Loc.T("Reject.WrongSecret"),
+        HandshakeException.NotLocal => Loc.T("Reject.NotLocal"),
+        HandshakeException.UsbDisabled => Loc.T("Reject.UsbDisabled"),
+        HandshakeException.Version => Loc.T("Reject.Version"),
+        _ => Loc.T("Reject.Other"),
+    };
 
     [RelayCommand]
     private void RotateRight() => _pipeline.RotateClockwise();
@@ -582,8 +658,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(GlobalTeleportHelp));
         OnPropertyChanged(nameof(UpdatedText));
 
+        Phone.OnLanguageChanged();
+
         if (_source.IsPhone)
-            Status = string.IsNullOrEmpty(_phoneStatus) ? Loc.T("Phone.Waiting") : _phoneStatus;
+            Status = PhoneStatusText();
         else if (_camera is not null)
             Status = Loc.T("Camera.Active", _source.Name);
     }
@@ -633,7 +711,6 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         if (_virtualCamera is null)
         {
-            // Set up after Vision started? Look again every few ticks until it appears.
             if (_platform.RetryVirtualCamera && ++_virtualCameraRetryTicks % VirtualCameraRetryTicks == 0)
                 StartVirtualCamera();
             return;
@@ -662,7 +739,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
             if (item.IsPhone)
             {
-                Status = string.IsNullOrEmpty(_phoneStatus) ? Loc.T("Phone.Waiting") : _phoneStatus;
+                Status = PhoneStatusText();
                 return;
             }
 
@@ -747,8 +824,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
         });
     }
 
-    private void NotifySourceState() =>
-        _platform.Post(() => OnPropertyChanged(nameof(IsSourceConnected)));
+    private string PhoneStatusText() => _phoneStatus() is { Length: > 0 } text ? text : Loc.T("Phone.Waiting");
+
+    private void NotifySourceState() => _platform.Post(() =>
+    {
+        OnPropertyChanged(nameof(IsSourceConnected));
+        OnPropertyChanged(nameof(IsPhoneInfoVisible));
+    });
 
     private void ClearOutput()
     {
@@ -767,6 +849,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
         UpdateStats();
         UpdateVirtualCameraUsage();
+        Phone.Tick();
     }
 
     private void UpdateStats()
@@ -791,6 +874,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             Task.Run(() => camera.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(2));
         }
         _receiver.Dispose();
+        _usb.Dispose();
         _discovery?.Dispose();
         _virtualCamera?.Dispose();
         _gestures.Dispose();

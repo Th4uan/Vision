@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>Not connected</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>Looking for your computer...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>Computer not found. Make sure Vision is running on your PC and both devices are on the same Wi-Fi network.</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>No computer found. Check that Vision is running on the PC and that both devices are on the same Wi-Fi network – or connect the phone with a USB cable.</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>Connecting to {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>Connected to {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>Camera permission denied</value></data>
@@ -26,8 +26,57 @@
   <data name="Language_Auto" xml:space="preserve"><value>Automatic (system)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>How to connect</value></data>
   <data name="Help_Step1" xml:space="preserve"><value>Start Vision on your computer.</value></data>
-  <data name="Help_Step2" xml:space="preserve"><value>Your phone and computer must be on the same Wi-Fi network.</value></data>
-  <data name="Help_Step3" xml:space="preserve"><value>Tap “Connect to computer”, then pick the “DirectShow Softcam” camera in Teams or Zoom.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>The phone and the computer must be on the same Wi-Fi network – or connected with a USB cable.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Tap “Connect to computer”. The first time, pair the phone: scan the QR code or enter the PIN from the Phone panel in Vision on the computer.</value></data>
   <data name="Button_Close" xml:space="preserve"><value>Close</value></data>
   <data name="Button_GitHub" xml:space="preserve"><value>Project on GitHub</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Reconnecting</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Choose your computer</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>The computer refused the connection: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>the computer did not respond</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Connected to {0} over USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Connection lost – reconnecting…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Choose a computer</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>No computer with Vision was found on this network. Make sure Vision is running and both devices are on the same Wi-Fi – or scan the QR code shown in Vision on the computer.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Paired</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Ready to pair</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Not paired</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Scan QR code</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Search again</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Pair with {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>On the computer, open the Phone panel in Vision, click “Pair a new phone” and enter the PIN shown there.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Pair</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Point the camera at the QR code shown in Vision on your computer</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>This is not a Vision pairing code</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>this phone is no longer paired – pair it again</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>click “Pair a new phone” in the Phone panel on the computer first</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>wrong PIN or code</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>update Vision on the computer</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>this is not the selected computer</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>invalid response from the computer</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Connection</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Connect automatically to a paired computer</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Choose computer</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Paired computers</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>No paired computers.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Forget</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Frames per second</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps works only on phones that support it and puts more load on the phone.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Turn the screen dark</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision is still sending video. Tap to wake the screen.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>In Teams, Zoom or your browser, choose the Vision camera – on Windows it is called “DirectShow Softcam”.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB cable</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Turn on the developer options: in Settings → About phone, tap “Build number” 7 times.
+2. In the developer options, turn on “USB debugging”.
+3. Connect the phone with a cable to a computer running Vision and allow debugging. The phone then connects by itself.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>USB debugging is on</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>USB debugging is off</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Open developer options</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Open “About phone”</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>USB connection is turned off in Vision on the computer</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Like the system</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
 </root>

@@ -6,7 +6,7 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Status_NotConnected" xml:space="preserve"><value>未连接</value></data>
   <data name="Status_Searching" xml:space="preserve"><value>正在查找电脑...</value></data>
-  <data name="Status_NotFound" xml:space="preserve"><value>未找到电脑。请确认电脑上已运行 Vision，且两台设备连接在同一个 Wi-Fi 网络。</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>未找到电脑。请确认电脑上的 Vision 正在运行，且两台设备连接到同一 Wi-Fi 网络，或使用 USB 数据线连接手机。</value></data>
   <data name="Status_Connecting" xml:space="preserve"><value>正在连接 {0}...</value></data>
   <data name="Status_Connected" xml:space="preserve"><value>已连接到 {0}</value></data>
   <data name="Status_NoCamera" xml:space="preserve"><value>未获得摄像头权限</value></data>
@@ -26,8 +26,57 @@
   <data name="Language_Auto" xml:space="preserve"><value>自动 (系统)</value></data>
   <data name="Help_Title" xml:space="preserve"><value>如何连接</value></data>
   <data name="Help_Step1" xml:space="preserve"><value>在电脑上启动 Vision。</value></data>
-  <data name="Help_Step2" xml:space="preserve"><value>手机和电脑必须连接到同一个 Wi-Fi 网络。</value></data>
-  <data name="Help_Step3" xml:space="preserve"><value>点击“连接电脑”，然后在 Teams 或 Zoom 中选择“DirectShow Softcam”摄像头。</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>手机和电脑必须连接到同一 Wi-Fi 网络，或通过 USB 数据线连接。</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>轻触“连接电脑”。首次使用时请配对手机：扫描电脑上 Vision“手机”面板中的二维码，或输入 PIN。</value></data>
   <data name="Button_Close" xml:space="preserve"><value>关闭</value></data>
   <data name="Button_GitHub" xml:space="preserve"><value>GitHub 项目</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>正在重新连接</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>请选择你的电脑</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>电脑拒绝了连接：{0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>电脑没有响应</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>已通过 USB 连接到 {0}</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>连接已断开，正在重新连接…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>选择电脑</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>在此网络中未找到运行 Vision 的电脑。请确认 Vision 正在运行且两台设备连接到同一 Wi-Fi，或扫描电脑上 Vision 显示的二维码。</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>已配对</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>可以配对</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>未配对</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>扫描二维码</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>重新搜索</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>与 {0} 配对</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>在电脑上的 Vision 中打开“手机”面板，点击“配对新手机”，然后输入显示的 PIN。</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>配对</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>将相机对准电脑上 Vision 显示的二维码</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>这不是 Vision 配对码</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>此手机已不再配对，请重新配对</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>请先在电脑上的“手机”面板中点击“配对新手机”</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>PIN 或代码错误</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>请更新电脑上的 Vision</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>这不是所选的电脑</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>电脑返回的数据无效</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>连接</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>自动连接已配对的电脑</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>选择电脑</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>已配对的电脑</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>没有已配对的电脑。</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>忘记</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>每秒帧数</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps 仅适用于支持该功能的手机，且会增加手机负担。</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>熄灭屏幕</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision 仍在发送视频。轻触以唤醒屏幕。</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>在 Teams、Zoom 或浏览器中选择 Vision 摄像头，在 Windows 上它的名称是“DirectShow Softcam”。</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB 数据线</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. 开启开发者选项：在“设置 → 关于手机”中点按“版本号”7 次。
+2. 在开发者选项中开启“USB 调试”。
+3. 用数据线将手机连接到运行 Vision 的电脑，并允许调试。之后手机会自动连接。</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>USB 调试已开启</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>USB 调试已关闭</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>打开开发者选项</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>打开“关于手机”</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>电脑上的 Vision 已关闭 USB 连接</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>主题</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>浅色</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>深色</value></data>
 </root>

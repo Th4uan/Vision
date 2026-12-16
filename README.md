@@ -2,6 +2,7 @@
 [![Downloads](https://img.shields.io/github/downloads/adamosmanski/Vision/total)](https://github.com/adamosmanski/Vision/releases)
 [![Release](https://img.shields.io/github/v/release/adamosmanski/Vision?include_prereleases)](https://github.com/adamosmanski/Vision/releases)
 [![License](https://img.shields.io/github/license/adamosmanski/Vision)](LICENSE)
+[![AppImage](https://img.shields.io/badge/AppImage-catalog-1F6FEB?logo=linux&logoColor=white)](https://appimage.github.io/Vision/)
 [![buycoffee.to](https://img.shields.io/badge/buycoffee.to-%E2%98%95-FFDD00)](https://buycoffee.to/laos144)
 
 
@@ -15,12 +16,16 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 
 - **Phone as a webcam** - use the front or rear camera, choose the resolution (480p, 720p, 1080p) and image quality.
 - **Computer cameras too** - built-in laptop cameras and USB webcams work as a video source as well.
-- **Automatic connection** - your phone discovers your computer on the local network, no IP address needed.
+- **Pairing with your computer** - pair the phone once by scanning a QR code or entering a PIN; after that it connects to your computer automatically, even when other computers with Vision are on the same network (dorms, offices). No IP address needed.
+- **USB cable** - connect the phone with a cable instead of Wi-Fi: Vision sets the connection up by itself (USB debugging has to be turned on once).
+- **Encrypted video** - the picture travels between the phone and the computer encrypted.
+- **Phone status** - battery level and temperature of the phone are shown on the computer.
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
 - **Teleportation** - disappear and reappear with one of 13 effects inspired by anime, comics and films (press **T**).
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
+- **Light and dark theme** - on the computer and on the phone, following the system or chosen manually.
 - **11 languages** - Polish, English, French, German, Spanish, Portuguese, Italian, Czech, Turkish, Japanese and Simplified Chinese, switchable without restarting.
 
 ### Teleport effects
@@ -49,7 +54,9 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Computer (Linux, experimental) | Linux x64 (X11, or Wayland through XWayland), .NET SDK 10.0.403 or newer (see `global.json`) |
 | Computer (macOS, experimental) | Apple silicon Mac, macOS 14 or later, [OBS Studio](https://obsproject.com) 30 or later (for the virtual camera) |
 | Phone | Android 6.0 or later, with a camera |
-| Network | Phone and computer on the same local network (Wi-Fi or Ethernet + Wi-Fi) |
+| Network | Phone and computer on the same local network (Wi-Fi or Ethernet + Wi-Fi), or a USB cable |
+| USB connection | USB debugging turned on in the phone's developer options; on Windows some phones need the manufacturer's USB driver; on Linux the Android udev rules (for example the `android-sdk-platform-tools-common` package) |
+| Versions | Phone and computer on the same version (3.1 with 3.1) |
 | Custom backgrounds (Windows) | A graphics card supporting DirectX 12 is recommended |
 | Custom backgrounds (Linux) | CPU by default; optional CUDA build or NVIDIA CUDA runtime for GPU inference |
 | Custom backgrounds (macOS) | GPU through CoreML, with automatic fallback to the CPU |
@@ -73,6 +80,8 @@ Versions 2.1.0 and older cannot update themselves - install the latest version m
 
 ### Computer (macOS, experimental)
 
+> **Community-maintained:** macOS support was contributed by [laurilarjo](https://github.com/laurilarjo) and is maintained by the community. The maintainer has no Mac to test on, so there are no official macOS builds and macOS issues are handled on a best-effort basis.
+
 There is no download yet - build the app yourself (see [macOS build and run](#macos-build-and-run)). There is no iPhone app either: use a computer camera (an iPhone works as one through Continuity Camera) or send test video with `tools/Vision.TestSender`.
 
 ### Computer (Linux, experimental)
@@ -86,18 +95,22 @@ There is no download yet - build the app yourself (see [macOS build and run](#ma
    ```
 3. Start Vision by double-clicking the file or with `./Vision-<version>-x86_64.AppImage`.
 
-The AppImage includes .NET and all libraries, so nothing else needs to be installed. "Start with the system" works with the AppImage too - keep the file in one place (for example `~/Applications`). Automatic updates are available only on Windows - on Linux, download new versions from the Releases page. You can also build from source (see [Linux build and run](#linux-build-and-run)). More about the virtual camera in [Linux virtual camera](#linux-virtual-camera).
+The AppImage includes .NET and all libraries, so nothing else needs to be installed. "Start with the system" works with the AppImage too - keep the file in one place (for example `~/Applications`). Vision updates itself only on Windows. On Linux, starting with 3.1.0 the AppImage carries update information, so [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) or [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) can update it and download only the changed parts; you can also download new versions from the Releases page. You can also build from source (see [Linux build and run](#linux-build-and-run)). More about the virtual camera in [Linux virtual camera](#linux-virtual-camera).
 
 ### Phone
 
 1. Download `Vision-<version>.apk` from the [Releases](https://github.com/adamosmanski/Vision/releases) page directly to your phone.
 2. Open the file and allow installation from this source when prompted by Android.
 
+Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round), so update both.
+
 ## Usage
 
 1. Launch **Vision** on your computer.
 2. Choose the video source in the top bar: **Phone (Wi-Fi)** or one of your computer's cameras.
 3. For the phone: launch **Vision** on the phone and tap **Connect to computer**. Allow camera access when prompted.
+   - **The first time**, pair the phone: on the computer open the **Phone** panel (phone icon on the left) and click **Pair a new phone**. On the phone, scan the QR code, or choose the computer from the list and enter the PIN. From then on the phone connects to that computer by itself.
+   - **Over USB**: turn on USB debugging once (the phone app explains how in *Settings → USB cable*), connect the cable and allow debugging on the phone. Vision connects by itself.
 4. In Teams, Zoom, Discord or another application, select **DirectShow Softcam** (Windows), **Vision** (Linux) or **OBS Virtual Camera** (macOS) as your camera.
 
 On the computer:
@@ -105,18 +118,22 @@ On the computer:
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS.
 - **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
+- **Phone** - pairing (QR code and PIN), paired phones, the USB connection and the phone's battery and temperature.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
+- The **sun / moon** button on the left bar switches between the light and dark theme. Until you use it, Vision follows the system theme.
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready, missing or has an error (Windows also shows when it is in use).
 
-On the phone, resolution, quality and language are in **Settings** (gear icon). Swipe the panel down to close it.
+On the phone, **Settings** (gear icon) hold the connection (automatic connection, choosing another computer, paired computers), the USB guide, resolution, frames per second, quality, theme and language. Swipe the panel down to close it. Tap the camera preview to focus, and **☾** to turn the screen dark while streaming.
 
 The preview window displays exactly what other people see. When the source disconnects, the virtual camera shows a black image instead of a frozen frame.
+
+Vision remembers its settings, the window size and position and the last open panel. Only one copy runs at a time: starting Vision again brings back the window that is already open, also from the tray.
 
 ## Linux port (experimental)
 
 > **Experimental:** Linux support is new in Vision 3.0 and may have rough edges. Please report issues.
 
-The Linux desktop host is a first-class Avalonia UI application sharing the portable pipeline with the Windows WPF host. The Android app and the wire protocol are unchanged, so the stock APK and `tools/Vision.TestSender` work against the Linux host with no phone-side changes.
+The Linux desktop host is a first-class Avalonia UI application sharing the portable pipeline with the Windows WPF host. It uses the same protocol as Windows, so the Android app and `tools/Vision.TestSender` work against it unchanged.
 
 What differs from Windows:
 
@@ -131,7 +148,7 @@ What differs from Windows:
 
 ## macOS port (experimental)
 
-> **Experimental:** macOS support is new and Apple silicon only.
+> **Experimental and community-maintained:** macOS support is new, Apple silicon only, and not tested by the maintainer.
 
 The Mac app is the same Avalonia application as on Linux (`src/Vision.Desktop.Avalonia`); `HostPlatform` picks the macOS or Linux backends at startup.
 
@@ -159,7 +176,7 @@ installer/macos/build-app.sh   # creates artifacts/mac/Vision.app and a zip, ad-
 
 The app is not notarized. If you share the zip, the recipient has to allow it in *System Settings → Privacy & Security*, or you can sign with `CODESIGN_IDENTITY`.
 
-Without a phone, send test video to the Mac with `dotnet run --project tools/Vision.TestSender` and choose **Phone (Wi-Fi)**; use the port shown in the app (usually 5002).
+Without a phone, open the **Phone** panel, click **Pair a new phone** and send test video with `dotnet run --project tools/Vision.TestSender -- <mac-ip> test.jpg 5002 <PIN>` (use the port shown in the app); with `127.0.0.1` no PIN is needed.
 
 ## Linux build and run
 
@@ -182,7 +199,7 @@ dotnet build src/Vision.Desktop.Avalonia/Vision.Desktop.Avalonia.csproj -p:UseOn
 
 If CUDA is unavailable at runtime, Vision logs the active provider as `CPU` in the status line and keeps working.
 
-Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, sends a JPEG using the same `FrameWriter` protocol as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes a 1280x720 PNG:
+Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, connects like a phone over USB through loopback, sends a JPEG through the same encrypted session as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes a 1280x720 PNG:
 
 ```bash
 # any test image works; --background is optional (defaults to the built-in black background)
@@ -282,6 +299,15 @@ sudo firewall-cmd --list-ports
 - In Windows, the network must be set to **Private** (*Settings → Network & Internet → Network properties*), because the firewall rules apply only to private networks.
 - Make sure Vision is running on your computer and **Phone (Wi-Fi)** is selected as the source — the status bar should display "Waiting for phone".
 
+**Phone over USB is not detected**
+- Turn on USB debugging on the phone and allow debugging for this computer when the phone asks.
+- The Phone panel shows the USB state. If it says the phone is not connected although the cable is in, install the USB driver from the phone's manufacturer (for example Samsung USB Driver, or Google USB Driver for Pixel).
+- Use a data cable – some cables only charge.
+
+**Phone says the computer refused the connection**
+- "Not paired": pair the phone again in the **Phone** panel (*Pair a new phone*).
+- "Wrong PIN or code": the PIN changes after 5 wrong attempts and expires after 5 minutes – use the one shown now.
+
 **Computer camera shows "used by another app"**
 - A camera can be used by only one application at a time. Turn it off in Teams/Zoom and choose **DirectShow Softcam** there instead.
 - If there is no image at all, allow desktop apps to use the camera in *Settings → Privacy & security → Camera*.
@@ -313,9 +339,9 @@ sudo firewall-cmd --list-ports
 - Both devices must be on the same local subnet; guest Wi-Fi and client isolation block discovery broadcast.
 - Confirm Vision is running and shows **Phone (Wi-Fi)**. Test frames without a phone:
   ```bash
-  dotnet run --project tools/Vision.TestSender -- <host-ip> /path/to/test.jpg
+  dotnet run --project tools/Vision.TestSender -- 127.0.0.1 /path/to/test.jpg
   ```
-  The status bar should change to "Connected to ..." and the preview should update. The protocol and header are unchanged from Windows.
+  From another machine pass the port and the PIN shown after **Pair a new phone**: `-- <host-ip> test.jpg 5000 <PIN>`. The status bar should change to "Connected to ..." and the preview should update. The protocol is the same as on Windows.
 
 **Local camera does not appear or says "couldn't open the camera"**
 - The app runs `find /sys/class/video4linux/video*/name` style enumeration and excludes the "Vision" virtual device, Softcam nodes and metadata nodes (`index != 0`). Check with `v4l2-ctl --list-devices`.
@@ -369,6 +395,12 @@ dotnet publish src/Vision.Desktop.Windows -c Release -r win-x64 --self-contained
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" /DAppVersion=<version> installer\vision.iss
 ```
 
+Before the first release build, download `adb` for the USB connection (it is not stored in the repository):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\windows\get-adb.ps1
+```
+
 The installer is saved as `artifacts/Vision-Setup-<version>.exe`. The desktop version is set in `Directory.Build.props`; the Android version in `src/Vision.Mobile/Vision.Mobile.csproj`.
 
 For automatic updates to find a new version, the GitHub release must contain a file named exactly `Vision-Setup-<version>.exe` and must not be marked as a pre-release.
@@ -379,13 +411,13 @@ Linux AppImage (on Linux or in WSL, with the .NET 10 SDK and `curl`):
 bash scripts/linux/build-appimage.sh <version>
 ```
 
-The AppImage is saved as `artifacts/Vision-<version>-x86_64.AppImage`. The script downloads `appimagetool` on first use.
+The AppImage is saved as `artifacts/Vision-<version>-x86_64.AppImage`, next to `Vision-<version>-x86_64.AppImage.zsync` – upload both to the release so that AppImage updaters work. The script downloads `appimagetool` and `adb` on first use and needs `python3` and `libatomic1`.
 
 ### Repository structure
 
 ```
 src/
-  Vision.Protocol/        shared protocol for phone and computer (frames, discovery, ports)
+  Vision.Protocol/        shared protocol for phone and computer (pairing, encrypted session, discovery, ports)
   Vision.Desktop.Core/    portable pipeline for desktop hosts (networking, video, effects, backgrounds, matting, localization, settings, Linux V4L2/V4L2loopback helpers)
   Vision.Desktop.Windows/ Windows application (WPF, MVVM): WinRT cameras, DirectShow softcam, DirectML matting
   Vision.Desktop.Avalonia/ Linux and macOS application (Avalonia, MVVM): V4L2 / AVFoundation cameras, v4l2loopback / OBS virtual camera, autostart
@@ -394,19 +426,20 @@ tests/                    unit tests (protocol and desktop core/headless pipelin
 tools/                    developer tools (e.g. Vision.TestSender: sends test video without a phone)
 third_party/              third-party libraries bundled with the Windows application
 installer/                Windows installer script and the macOS app bundle script
-scripts/linux/            Linux setup helpers (v4l2loopback, firewall)
+scripts/linux/            Linux setup helpers (v4l2loopback, firewall) and the AppImage build
+scripts/windows/          Windows helpers (download of adb for the USB connection)
 ```
 
 ### How it works
 
 ```
-Phone (CameraX) → JPEG → TCP :5000 → FrameReceiver → FramePipeline → Softcam / v4l2loopback → Teams / Zoom / Discord
+Phone (CameraX) → JPEG → encrypted TCP :5000 (Wi-Fi or USB via adb) → FrameReceiver → FramePipeline → Softcam / v4l2loopback → Teams / Zoom / Discord
                                                          │
                                                          ├ FrameComposer: rotation, mirroring, 1280×720 framing
                                                          └ BackgroundCompositor: person mask (RVM), background, teleportation
 ```
 
-The phone discovers the computer by broadcasting a UDP request on port 5001. The computer responds with its port number and name.
+The phone discovers computers by broadcasting a UDP request on port 5001; each computer answers with its ID, name, port and whether pairing is open. Every connection starts with a handshake: both sides exchange ECDH keys and prove that they know a shared secret with HMAC (the stored pairing key, the secret from the QR code, the PIN, or – only on the computer's loopback – the USB key). The session is then encrypted with AES-GCM. After pairing with a QR code, PIN or USB, the computer sends the phone a random 256-bit pairing key that both remember.
 
 ## Support
 

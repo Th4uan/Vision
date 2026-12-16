@@ -14,11 +14,8 @@ public interface IDesktopPlatform
 
     string TeleportHotkeyText { get; }
 
-    /// <summary>TCP ports to try for phone video, in order. The phone learns the chosen one from discovery.</summary>
     IReadOnlyList<int> FramePorts { get; }
 
-    /// <summary>Whether the virtual camera can become available while the app is running (for example after
-    /// the user finishes installing its driver), so that creating it is worth retrying.</summary>
     bool RetryVirtualCamera { get; }
 
     void Post(Action action);
@@ -32,6 +29,12 @@ public interface IDesktopPlatform
     string DescribeVirtualCameraError(Exception error);
 
     object CreateColorBrush(byte red, byte green, byte blue);
+
+    void ApplyTheme(AppTheme mode);
+
+    bool IsDarkTheme { get; }
+
+    event Action? ThemeChanged;
 
     void SetStartupEnabled(bool enabled);
 }

@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Vision.Protocol;
+﻿namespace Vision.Protocol;
 
 public static class Discovery
 {
-    public const string Request = "VISION?";
-    public const string ResponsePrefix = "VISION!";
+    public const string Request = "VISION2?";
+    public const string ResponsePrefix = "VISION2!";
 }

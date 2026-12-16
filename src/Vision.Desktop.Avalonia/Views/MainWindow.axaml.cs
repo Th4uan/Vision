@@ -16,6 +16,7 @@ using Vision.Desktop.Avalonia.Platform;
 using Vision.Desktop.Core.Services;
 using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.ViewModels;
+using Vision.Desktop.Core.Settings;
 
 namespace Vision.Desktop.Avalonia.Views;
 
@@ -24,6 +25,8 @@ public partial class MainWindow : Window
     private readonly MainViewModel _viewModel;
     private readonly IGlobalHotkey _hotkey = HostPlatform.CreateHotkey();
     private TrayIcon? _tray;
+    private PixelPoint _normalPosition;
+    private Size _normalSize;
 
     public MainWindow()
     {
@@ -33,6 +36,7 @@ public partial class MainWindow : Window
             new AvaloniaFilePickerService(this),
             () => PreviewImage.InvalidateVisual()));
         DataContext = _viewModel;
+        RestorePlacement();
 
         if (_viewModel.StartMinimized)
             WindowState = WindowState.Minimized;
@@ -45,6 +49,8 @@ public partial class MainWindow : Window
 
         PropertyChanged += (_, e) =>
         {
+            if (WindowState == WindowState.Normal && (e.Property == ClientSizeProperty || e.Property == BoundsProperty))
+                _normalSize = ClientSize;
             if (e.Property == WindowStateProperty)
             {
                 UpdateMaximizedState();
@@ -52,6 +58,12 @@ public partial class MainWindow : Window
                     Hide();
             }
         };
+        PositionChanged += (_, _) =>
+        {
+            if (WindowState == WindowState.Normal)
+                _normalPosition = Position;
+        };
+        Closing += (_, _) => SavePlacement();
         Opened += (_, _) =>
         {
             UpdateHotkey();
@@ -70,6 +82,45 @@ public partial class MainWindow : Window
         };
         KeyDown += OnKeyDown;
         UpdateMaximizedState();
+    }
+
+    private void RestorePlacement()
+    {
+        _normalSize = new Size(Width, Height);
+        if (_viewModel.SavedWindow is not { } saved || saved.Width < MinWidth || saved.Height < MinHeight) return;
+
+        var position = new PixelPoint((int)saved.Left, (int)saved.Top);
+        try
+        {
+            if (Screens.All.Count > 0 && !Screens.All.Any(s => s.WorkingArea.Contains(position + new PixelPoint(40, 40))))
+                return;
+        }
+        catch (Exception)
+        {
+        }
+
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        Position = position;
+        _normalPosition = position;
+        Width = saved.Width;
+        Height = saved.Height;
+        _normalSize = new Size(saved.Width, saved.Height);
+        if (saved.Maximized && !_viewModel.StartMinimized)
+            WindowState = WindowState.Maximized;
+    }
+
+    private void SavePlacement()
+    {
+        if (WindowState == WindowState.Normal)
+        {
+            _normalPosition = Position;
+            _normalSize = ClientSize;
+        }
+        if (_normalSize.Width <= 0) return;
+
+        _viewModel.SaveWindow(new WindowPlacement(
+            _normalPosition.X, _normalPosition.Y, _normalSize.Width, _normalSize.Height,
+            WindowState == WindowState.Maximized));
     }
 
     private void CreateTrayIcon()
@@ -102,7 +153,7 @@ public partial class MainWindow : Window
         _tray.Menu = new NativeMenu { Items = { show, teleport, new NativeMenuItemSeparator(), exit } };
     }
 
-    private void ShowFromTray()
+    public void ShowFromTray()
     {
         Show();
         if (WindowState == WindowState.Minimized)

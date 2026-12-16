@@ -43,4 +43,14 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
         new SolidColorBrush(Color.FromRgb(red, green, blue));
 
     public void SetStartupEnabled(bool enabled) => StartupService.SetEnabled(enabled);
+
+    public void ApplyTheme(AppTheme mode) => ThemeSwitcher.Apply(mode);
+
+    public bool IsDarkTheme => ThemeSwitcher.IsDark;
+
+    public event Action? ThemeChanged
+    {
+        add => ThemeSwitcher.Changed += value;
+        remove => ThemeSwitcher.Changed -= value;
+    }
 }

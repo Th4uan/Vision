@@ -2,7 +2,6 @@ using Vision.Desktop.Core.Localization;
 
 namespace Vision.Desktop.Core.Tests;
 
-// Loc keeps the language in static state, so tests that change it must not run in parallel.
 [Collection("Localization")]
 public class PlatformTextTests
 {
@@ -40,7 +39,6 @@ public class PlatformTextTests
         }
     }
 
-    // A plain key shows its ".Mac" / ".Linux" version on that platform and the plain text elsewhere.
     [Fact]
     public void PlainKey_ResolvesToThePlatformVersion()
     {

@@ -207,8 +207,6 @@ public sealed class HandGestureDetector : IDisposable
     private static double NormalizeRadians(double angle) =>
         angle - 2.0 * Math.PI * Math.Floor((angle + Math.PI) / (2.0 * Math.PI));
 
-    // On macOS these small models stay on the CPU: they have a dynamic batch size, which CoreML handles
-    // poorly, and there is no CUDA to try there.
     private static (InferenceSession Session, string Provider) CreateSession(string path, bool useGpu) =>
         MattingProviderSelection.Create(
             useGpu && !OperatingSystem.IsMacOS(),

@@ -177,4 +177,39 @@
   <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>No Teams, Zoom ou Discord, escolha a câmara “OBS Virtual Camera”.</value></data>
   <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Sem imagem? Permita o Vision em Definições do Sistema → Privacidade e segurança → Câmara.</value></data>
   <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Portas: 5002 (TCP, vídeo), 5001 (UDP, deteção).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Celular</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Conectado a {0} por USB</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>Conexão do celular recusada: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>este celular não está pareado – pareie-o novamente</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>o pareamento não está ativado</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>PIN ou código incorreto</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>uma conexão USB deve vir deste computador</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>atualize o app Vision no celular</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>dados de conexão inválidos</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Pareado em {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>O código expira em {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Bateria {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Bateria {0}% (carregando)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>o celular está esquentando</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>bateria fraca</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Status do celular</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Pareamento</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Pareie seu celular para que só ele possa se conectar a este computador. Depois disso, o celular pareado se conecta automaticamente.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Parear novo celular</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>No app Vision do celular, escaneie o código QR ou escolha este computador e digite o PIN.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Celulares pareados</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>Nenhum celular pareado.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Remover pareamento</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>Cabo USB</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Conectar o celular por cabo USB</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>A ferramenta adb não foi encontrada – a conexão USB está indisponível</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Conecte o celular com um cabo USB (com a depuração USB ativada)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Permita a depuração USB na tela do celular</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} está conectado por USB – toque em Conectar no app Vision</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>A conexão USB está desativada</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>No celular, ative uma vez a depuração USB nas opções do desenvolvedor – o app Vision mostra como nas configurações. Se o computador não reconhecer o celular, instale o driver USB do fabricante.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>a conexão USB está desativada no painel Celular</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Alternar tema claro/escuro</value></data>
 </root>
