@@ -82,7 +82,7 @@ Versions 2.1.0 and older cannot update themselves - install the latest version m
 
 > **Community-maintained:** macOS support was contributed by [laurilarjo](https://github.com/laurilarjo) and is maintained by the community. The maintainer has no Mac to test on, so there are no official macOS builds and macOS issues are handled on a best-effort basis.
 
-There is no download yet - build the app yourself (see [macOS build and run](#macos-build-and-run)). There is no iPhone app either: use a computer camera (an iPhone works as one through Continuity Camera) or send test video with `tools/Vision.TestSender`.
+There is no download yet - build the app yourself (see [macOS build and run](#macos-build-and-run)). The Android phone connects to the Mac over Wi-Fi like on the other systems (pair it in the **Phone** panel). For the USB connection install `adb` once with `brew install android-platform-tools` - unlike on Windows and Linux, it is not bundled. There is no iPhone app, but an iPhone works as a Mac camera through Continuity Camera.
 
 ### Computer (Linux, experimental)
 
@@ -175,6 +175,8 @@ installer/macos/build-app.sh   # creates artifacts/mac/Vision.app and a zip, ad-
 ```
 
 The app is not notarized. If you share the zip, the recipient has to allow it in *System Settings → Privacy & Security*, or you can sign with `CODESIGN_IDENTITY`.
+
+For the USB connection to a phone, install `adb` with `brew install android-platform-tools` (Vision also finds it in `ANDROID_HOME` or `~/Library/Android/sdk`).
 
 Without a phone, open the **Phone** panel, click **Pair a new phone** and send test video with `dotnet run --project tools/Vision.TestSender -- <mac-ip> test.jpg 5002 <PIN>` (use the port shown in the app); with `127.0.0.1` no PIN is needed.
 
@@ -412,6 +414,40 @@ bash scripts/linux/build-appimage.sh <version>
 ```
 
 The AppImage is saved as `artifacts/Vision-<version>-x86_64.AppImage`, next to `Vision-<version>-x86_64.AppImage.zsync` – upload both to the release so that AppImage updaters work. The script downloads `appimagetool` and `adb` on first use and needs `python3` and `libatomic1`.
+
+#### Building the AppImage in WSL (Windows)
+
+Once, in PowerShell as administrator: `wsl --install -d Ubuntu-24.04 --location E:\WSL\Ubuntu` (any drive with free space). Then in the Ubuntu terminal:
+
+```bash
+sudo apt update && sudo apt install -y curl rsync file libicu-dev libatomic1 python3
+curl -sSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh && bash dotnet-install.sh --channel 10.0
+echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.bashrc && echo 'export PATH=$HOME/.dotnet:$PATH' >> ~/.bashrc && source ~/.bashrc
+```
+
+For every release (replace the repository path and the version):
+
+```bash
+rsync -a --delete --exclude bin --exclude obj --exclude .vs --exclude artifacts /mnt/e/Projekty/Vision/ ~/vision/
+cd ~/vision && bash scripts/linux/build-appimage.sh <version>
+cp artifacts/Vision-<version>-x86_64.AppImage* /mnt/e/Projekty/Vision/artifacts/
+```
+
+Remove the WSL Ubuntu with `wsl --unregister Ubuntu-24.04`, not by deleting its folder.
+
+Android APK (Windows, PowerShell; the keystore and its password stay outside the repository):
+
+```powershell
+$env:VISION_KEYSTORE = "C:\path\to\vision.keystore"
+$env:VISION_KEY_PASS = [Net.NetworkCredential]::new('', (Read-Host 'Keystore password' -AsSecureString)).Password
+$android = "C:\Program Files (x86)\Microsoft Visual Studio\Shared\Android"
+dotnet publish src\Vision.Mobile\Vision.Mobile.csproj -c Release -f net10.0-android -o artifacts\android `
+  -p:AndroidSdkDirectory="$android\android-sdk" -p:JavaSdkDirectory="$android\openjdk\<jdk-folder>"
+Copy-Item artifacts\android\com.adamosmanski.vision-Signed.apk artifacts\Vision-<version>.apk
+Remove-Item Env:VISION_KEY_PASS
+```
+
+The Android SDK and JDK paths are shown in Visual Studio under *Tools → Options → Xamarin → Android Settings*. Every release must be signed with the same keystore, otherwise phones refuse the update.
 
 ### Repository structure
 
