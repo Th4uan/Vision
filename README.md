@@ -67,7 +67,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 ### Computer (Windows)
 
 1. Download `Vision-Setup-<version>.exe` from the [Releases](https://github.com/adamosmanski/Vision/releases) page.
-2. Run the installer. Windows may display a SmartScreen warning because the installer is not signed with a code-signing certificate — select **More info → Run anyway**.
+2. Run the installer. Windows may display a SmartScreen warning because the installer is not signed with a code-signing certificate - select **More info → Run anyway**.
 3. The installer registers the virtual camera and adds firewall rules for **private** networks (TCP port 5000 and UDP port 5001).
 
 #### Updates
@@ -299,7 +299,7 @@ sudo firewall-cmd --list-ports
 **Phone cannot find the computer**
 - Both devices must be on the same network. Guest networks on routers often block communication between connected devices.
 - In Windows, the network must be set to **Private** (*Settings → Network & Internet → Network properties*), because the firewall rules apply only to private networks.
-- Make sure Vision is running on your computer and **Phone (Wi-Fi)** is selected as the source — the status bar should display "Waiting for phone".
+- Make sure Vision is running on your computer and **Phone (Wi-Fi)** is selected as the source - the status bar should display "Waiting for phone".
 
 **Phone over USB is not detected**
 - Turn on USB debugging on the phone and allow debugging for this computer when the phone asks.
@@ -315,7 +315,7 @@ sudo firewall-cmd --list-ports
 - If there is no image at all, allow desktop apps to use the camera in *Settings → Privacy & security → Camera*.
 
 **Application cannot detect the "DirectShow Softcam" camera**
-- Close the application (for example, also exit Discord from the system tray) and launch it again — the camera list is loaded at startup.
+- Close the application (for example, also exit Discord from the system tray) and launch it again - the camera list is loaded at startup.
 - 32-bit applications cannot detect the 64-bit virtual camera.
 
 ### macOS
@@ -487,4 +487,4 @@ Vision is free and open source. If it's useful to you, you can buy me a coffee:
 
 Vision is distributed under the [GNU GPL v3.0](LICENSE) license.
 
-The project uses libraries and models created by other authors — see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for details.
+The project uses libraries and models created by other authors - see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for details.
