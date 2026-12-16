@@ -426,3 +426,4 @@ FodyWeavers.xsd
 #*.lscache
 *.keystore
 artifacts/
+third_party/adb/

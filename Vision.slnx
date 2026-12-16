@@ -2,7 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Vision.Desktop.Windows/Vision.Desktop.Windows.csproj" />
     <Project Path="src/Vision.Desktop.Core/Vision.Desktop.Core.csproj" />
-    <Project Path="src/Vision.Desktop.Linux/Vision.Desktop.Linux.csproj" />
+    <Project Path="src/Vision.Desktop.Avalonia/Vision.Desktop.Avalonia.csproj" />
     <Project Path="src/Vision.Mobile/Vision.Mobile.csproj" />
     <Project Path="src/Vision.Protocol/Vision.Protocol.csproj" />
   </Folder>

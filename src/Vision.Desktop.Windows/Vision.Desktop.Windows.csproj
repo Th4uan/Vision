@@ -37,6 +37,13 @@
     </Resource>
   </ItemGroup>
   
+<ItemGroup Condition="Exists('..\..\third_party\adb\windows\adb.exe')">
+  <None Include="..\..\third_party\adb\windows\*" Link="adb\%(Filename)%(Extension)">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+  </None>
+</ItemGroup>
+
 <ItemGroup>
   <None Include="..\..\third_party\softcam\softcam.dll" Link="softcam.dll">
     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

@@ -10,6 +10,9 @@ using Android.Runtime;
 
 using AndroidX.Camera.Core;
 
+using ZXing;
+using ZXing.Common;
+
 using Vision.Mobile.Camera;
 
 namespace Vision.Mobile.Platforms.Camera;
@@ -25,14 +28,25 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
     }
 
     private readonly Action<byte[], int> _onFrame;
+    private readonly Action<string>? _onCode;
+    private readonly BarcodeReaderGeneric? _reader;
+    private byte[] _luminance = Array.Empty<byte>();
+    private long _lastScan;
     private readonly ConcurrentQueue<Slot> _freeSlots = new();
     private readonly object _orderLock = new();
     private long _seq;
     private long _lastDelivered;
 
-    public FrameAnalyzer(Action<byte[], int> onFrame)
+    public FrameAnalyzer(Action<byte[], int> onFrame, Action<string>? onCode = null)
     {
         _onFrame = onFrame;
+        _onCode = onCode;
+        if (onCode is not null)
+            _reader = new BarcodeReaderGeneric
+            {
+                AutoRotate = true,
+                Options = new DecodingOptions { PossibleFormats = [BarcodeFormat.QR_CODE], TryHarder = true },
+            };
         for (var i = 0; i < Workers; i++)
             _freeSlots.Enqueue(new Slot());
     }
@@ -43,6 +57,12 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
 
     public void Analyze(IImageProxy image)
     {
+        if (_onCode is not null)
+        {
+            Scan(image);
+            return;
+        }
+
         if (!_freeSlots.TryDequeue(out var slot))
         {
             image.Close();
@@ -101,6 +121,39 @@ public class FrameAnalyzer : Java.Lang.Object, ImageAnalysis.IAnalyzer
         finally
         {
             _freeSlots.Enqueue(slot);
+        }
+    }
+
+    private void Scan(IImageProxy image)
+    {
+        try
+        {
+            long now = Environment.TickCount64;
+            if (now - _lastScan < 150) return;
+            _lastScan = now;
+
+            int width = image.Width;
+            int height = image.Height;
+            var plane = image.GetPlanes()![0]!;
+            if (_luminance.Length != width * height) _luminance = new byte[width * height];
+
+            var address = JNIEnv.GetDirectBufferAddress(plane.Buffer!.Handle);
+            if (plane.RowStride == width)
+                Marshal.Copy(address, _luminance, 0, width * height);
+            else
+                for (int row = 0; row < height; row++)
+                    Marshal.Copy(address + row * plane.RowStride, _luminance, row * width, width);
+
+            var source = new PlanarYUVLuminanceSource(_luminance, width, height, 0, 0, width, height, false);
+            if (_reader!.Decode(source)?.Text is { Length: > 0 } text)
+                _onCode!(text);
+        }
+        catch (Exception)
+        {
+        }
+        finally
+        {
+            image.Close();
         }
     }
 

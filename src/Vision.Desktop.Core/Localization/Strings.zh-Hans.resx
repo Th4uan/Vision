@@ -133,10 +133,10 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>不检查更新</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>立即检查</value></data>
-  <data name="VirtualCam.LinuxMissing" xml:space="preserve"><value>缺少虚拟摄像头 — 请加载 v4l2loopback 并设置 card_label="Vision"（参见 README）</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虚拟摄像头 — 请加载 v4l2loopback 并设置 card_label="Vision"（参见 README）</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>随系统启动</value></data>
-  <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision”虚拟摄像头（v4l2loopback）。</value></data>
-  <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>没有画面？请确认当前用户在 video 组中，并且没有其他应用正在使用该摄像头。</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision”虚拟摄像头（v4l2loopback）。</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>没有画面？请确认当前用户在 video 组中，并且没有其他应用正在使用该摄像头。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>使用手势触发（保持约 0.5 秒）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>剪刀手 (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>张开手掌 (🖐️)</value></data>
@@ -170,4 +170,46 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision 新版本</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – 在任意应用中传送</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision 已更新到 {0} 版本。</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>虚拟摄像头未设置 (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>无法启动 OBS 虚拟摄像头。OBS 是否正在使用它？</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>无法访问摄像头 – 请检查“系统设置”→“隐私与安全性”→“摄像头”</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>一次性设置：安装并打开 OBS Studio，启动虚拟摄像头，在“系统设置”中允许该扩展，然后退出 OBS。然后重新打开 Vision。</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中选择“OBS Virtual Camera”摄像头。</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>没有画面？请在“系统设置”→“隐私与安全性”→“摄像头”中允许 Vision。</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>端口：5002（TCP，视频）、5001（UDP，发现）。</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>手机</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>已通过 USB 连接到 {0}</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>已拒绝手机连接：{0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>此手机未配对，请重新配对</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>未开启配对</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>PIN 或代码错误</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>USB 连接必须来自这台电脑</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>请更新手机上的 Vision 应用</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>连接数据无效</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>配对于 {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>代码将在 {0} 后过期</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>电量 {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>电量 {0}%（充电中）</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>手机正在发热</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>电量不足</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>手机状态</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>配对</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>配对手机后，只有该手机能连接这台电脑。配对后的手机会自动连接。</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>配对新手机</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>在手机上的 Vision 应用中扫描二维码，或选择这台电脑并输入 PIN。</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>已配对的手机</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>没有已配对的手机。</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>取消配对</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB 数据线</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>通过 USB 数据线连接手机</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>缺少 adb 工具，无法使用 USB 连接</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>请用 USB 数据线连接手机（需开启 USB 调试）</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>请在手机屏幕上允许 USB 调试</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} 已通过 USB 连接，请在 Vision 应用中点按连接</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>USB 连接已关闭</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>请在手机的开发者选项中开启一次 USB 调试，Vision 应用的设置中有操作说明。如果电脑无法识别手机，请安装手机厂商的 USB 驱动程序。</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>USB 连接已在“手机”面板中关闭</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>切换浅色/深色主题</value></data>
 </root>

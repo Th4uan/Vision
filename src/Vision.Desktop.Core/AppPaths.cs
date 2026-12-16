@@ -4,9 +4,15 @@ namespace Vision.Desktop.Core;
 
 public static class AppPaths
 {
-    private static string Assets => Path.Combine(AppContext.BaseDirectory, "Assets");
+    private static string Assets { get; } = new[]
+    {
+        Path.Combine(AppContext.BaseDirectory, "..", "Resources", "Assets"),
+        Path.Combine(AppContext.BaseDirectory, "Assets"),
+    }.FirstOrDefault(Directory.Exists) ?? Path.Combine(AppContext.BaseDirectory, "Assets");
 
     public static string MattingModel => Path.Combine(Assets, "Models", "rvm_mobilenetv3_fp32.onnx");
+
+    public static string CoreMlMattingModel => Path.Combine(Assets, "Models", "rvm_mobilenetv3_fp32_coreml.onnx");
 
     public static string PalmModel => Path.Combine(Assets, "Models", "palm_detection_full_inf_post_192x192.onnx");
 

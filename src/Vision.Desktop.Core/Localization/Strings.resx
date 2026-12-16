@@ -133,10 +133,10 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Don't check for updates</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Updates</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Check now</value></data>
-  <data name="VirtualCam.LinuxMissing" xml:space="preserve"><value>Virtual camera missing — load v4l2loopback with card_label="Vision" (see README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Virtual camera missing — load v4l2loopback with card_label="Vision" (see README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Start with system</value></data>
-  <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>In Teams, Zoom, Discord or OBS, choose the “Vision” virtual camera (v4l2loopback).</value></data>
-  <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>No picture? Make sure your user is in the video group and another app is not using the camera.</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>In Teams, Zoom, Discord or OBS, choose the “Vision” virtual camera (v4l2loopback).</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>No picture? Make sure your user is in the video group and another app is not using the camera.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Trigger with hand gesture (hold ~0.5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Peace sign (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Open palm (🖐️)</value></data>
@@ -170,4 +170,46 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>New version of Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleport from any app</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision has been updated to version {0}.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>Virtual camera not set up (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>couldn't start the OBS virtual camera. Is OBS using it?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>no access to the camera – check System Settings → Privacy &amp; Security → Camera</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>One-time setup: install OBS Studio, open it, click “Start Virtual Camera”, allow the extension in System Settings, then quit OBS. Reopen Vision afterwards.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>In Teams, Zoom or Discord, choose the “OBS Virtual Camera” camera.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>No picture? Allow Vision in System Settings → Privacy &amp; Security → Camera.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Ports: 5002 (TCP, video), 5001 (UDP, discovery).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Connected to {0} over USB</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>Phone connection refused: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>this phone is not paired – pair it again</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>pairing is not turned on</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>wrong PIN or code</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>a USB connection must come from this computer</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>update the Vision app on the phone</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>invalid connection data</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Paired on {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>The code expires in {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Battery {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Battery {0}% (charging)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>the phone is getting hot</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>low battery</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Phone status</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Pairing</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Pair your phone so that only it can connect to this computer. A paired phone then connects automatically.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Pair a new phone</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>In the Vision app on your phone, scan the QR code, or choose this computer and enter the PIN.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Paired phones</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>No paired phones.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Remove pairing</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB cable</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Connect the phone over a USB cable</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>The adb tool is missing – USB connection is unavailable</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Connect the phone with a USB cable (with USB debugging turned on)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Allow USB debugging on the phone screen</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} is connected over USB – tap Connect in the Vision app</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>USB connection is turned off</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>On the phone, turn on USB debugging once in the developer options – the Vision app shows how in its settings. If the computer does not see the phone, install the USB driver from the phone’s manufacturer.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>USB connection is turned off in the Phone panel</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Switch light/dark theme</value></data>
 </root>

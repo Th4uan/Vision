@@ -209,7 +209,7 @@ public sealed class HandGestureDetector : IDisposable
 
     private static (InferenceSession Session, string Provider) CreateSession(string path, bool useGpu) =>
         MattingProviderSelection.Create(
-            useGpu,
+            useGpu && !OperatingSystem.IsMacOS(),
             "GPU",
             () =>
             {

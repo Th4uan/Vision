@@ -1,0 +1,372 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="using:Vision.Desktop.Avalonia">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                <SolidColorBrush x:Key="WindowBrush" Color="#111111" />
+                <SolidColorBrush x:Key="SurfaceBrush" Color="#1C1C1C" />
+                <SolidColorBrush x:Key="RaisedBrush" Color="#262626" />
+                <SolidColorBrush x:Key="RaisedHoverBrush" Color="#2C2C2C" />
+                <SolidColorBrush x:Key="HairlineBrush" Color="#2A2A2A" />
+                <SolidColorBrush x:Key="ControlBrush" Color="#333333" />
+                <SolidColorBrush x:Key="ControlHoverBrush" Color="#2E2E2E" />
+                <SolidColorBrush x:Key="ControlPressedBrush" Color="#3D3D3D" />
+                <SolidColorBrush x:Key="ControlBorderBrush" Color="#3A3A3A" />
+                <SolidColorBrush x:Key="ControlBorderHoverBrush" Color="#5A5A5A" />
+                <SolidColorBrush x:Key="PopupBrush" Color="#1F1F1F" />
+                <SolidColorBrush x:Key="TextBrush" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="SecondaryTextBrush" Color="#DDDDDD" />
+                <SolidColorBrush x:Key="BodyTextBrush" Color="#CCCCCC" />
+                <SolidColorBrush x:Key="MutedTextBrush" Color="#AAAAAA" />
+                <SolidColorBrush x:Key="OverlayBrush" Color="#E61C1C1C" />
+                <SolidColorBrush x:Key="OverlayBorderBrush" Color="#333333" />
+                <SolidColorBrush x:Key="ErrorBackgroundBrush" Color="#3A1A1A" />
+                <SolidColorBrush x:Key="ErrorTextBrush" Color="#F59A9A" />
+                <SolidColorBrush x:Key="SuccessBackgroundBrush" Color="#13301F" />
+                <SolidColorBrush x:Key="SuccessTextBrush" Color="#7EE0A5" />
+                <SolidColorBrush x:Key="SuccessBorderBrush" Color="#2E7D4F" />
+                <SolidColorBrush x:Key="UpdateBannerBrush" Color="#1E1838" />
+                <SolidColorBrush x:Key="ProgressTrackBrush" Color="#3A3360" />
+                <SolidColorBrush x:Key="WarningTextBrush" Color="#F5A623" />
+                <SolidColorBrush x:Key="ReadyTextBrush" Color="#2ECC71" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#512BD4" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#512BD4" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="SliderTrackValueFill" Color="#512BD4" />
+                <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="SliderThumbBackground" Color="#512BD4" />
+                <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked" Color="#262626" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPointerOver" Color="#262626" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPressed" Color="#2E2E2E" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="#5A5A5A" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="#512BD4" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="#512BD4" />
+                <SolidColorBrush x:Key="SliderTrackFill" Color="#3A3A3A" />
+                <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#5A5A5A" />
+                <SolidColorBrush x:Key="SliderTrackFillPressed" Color="#5A5A5A" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                <SolidColorBrush x:Key="WindowBrush" Color="#F2F2F5" />
+                <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="RaisedBrush" Color="#F0F0F3" />
+                <SolidColorBrush x:Key="RaisedHoverBrush" Color="#E8E8EC" />
+                <SolidColorBrush x:Key="HairlineBrush" Color="#E1E1E6" />
+                <SolidColorBrush x:Key="ControlBrush" Color="#E4E4E9" />
+                <SolidColorBrush x:Key="ControlHoverBrush" Color="#EAEAEE" />
+                <SolidColorBrush x:Key="ControlPressedBrush" Color="#DADADF" />
+                <SolidColorBrush x:Key="ControlBorderBrush" Color="#CFCFD6" />
+                <SolidColorBrush x:Key="ControlBorderHoverBrush" Color="#A8A8B3" />
+                <SolidColorBrush x:Key="PopupBrush" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="TextBrush" Color="#1B1B1F" />
+                <SolidColorBrush x:Key="SecondaryTextBrush" Color="#33333B" />
+                <SolidColorBrush x:Key="BodyTextBrush" Color="#45454E" />
+                <SolidColorBrush x:Key="MutedTextBrush" Color="#6B6B76" />
+                <SolidColorBrush x:Key="OverlayBrush" Color="#F2FFFFFF" />
+                <SolidColorBrush x:Key="OverlayBorderBrush" Color="#DADADF" />
+                <SolidColorBrush x:Key="ErrorBackgroundBrush" Color="#FDECEC" />
+                <SolidColorBrush x:Key="ErrorTextBrush" Color="#B42318" />
+                <SolidColorBrush x:Key="SuccessBackgroundBrush" Color="#E6F6EC" />
+                <SolidColorBrush x:Key="SuccessTextBrush" Color="#1E7B45" />
+                <SolidColorBrush x:Key="SuccessBorderBrush" Color="#8FD3A8" />
+                <SolidColorBrush x:Key="UpdateBannerBrush" Color="#EEE9FF" />
+                <SolidColorBrush x:Key="ProgressTrackBrush" Color="#D6CCFA" />
+                <SolidColorBrush x:Key="WarningTextBrush" Color="#B26A00" />
+                <SolidColorBrush x:Key="ReadyTextBrush" Color="#1E9E55" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="#512BD4" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeChecked" Color="#512BD4" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeCheckedPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#FFFFFF" />
+                <SolidColorBrush x:Key="SliderTrackValueFill" Color="#512BD4" />
+                <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="SliderThumbBackground" Color="#512BD4" />
+                <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#6A46E0" />
+                <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#3F1FAE" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked" Color="#F0F0F3" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPointerOver" Color="#F0F0F3" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPressed" Color="#E4E4E9" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="#A8A8B3" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="#512BD4" />
+                <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="#512BD4" />
+                <SolidColorBrush x:Key="SliderTrackFill" Color="#CFCFD6" />
+                <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#A8A8B3" />
+                <SolidColorBrush x:Key="SliderTrackFillPressed" Color="#A8A8B3" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <conv:ImageBytesConverter x:Key="ImageBytes" />
+            <conv:StyleIconConverter x:Key="StyleIcon" />
+            <conv:BoolToBrushConverter x:Key="ConnectedDotBrush" TrueColor="#2ECC71" FalseColor="#E74C3C" />
+
+            <SolidColorBrush x:Key="AccentBrush" Color="#512BD4" />
+            <SolidColorBrush x:Key="AccentHoverBrush" Color="#6A46E0" />
+            <SolidColorBrush x:Key="AccentPressedBrush" Color="#3F1FAE" />
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <Style Selector="Button.accent">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Root" Background="{TemplateBinding Background}" CornerRadius="10"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.accent:pointerover">
+        <Setter Property="Background" Value="{StaticResource AccentHoverBrush}" />
+    </Style>
+    <Style Selector="Button.accent:pressed">
+        <Setter Property="Background" Value="{StaticResource AccentPressedBrush}" />
+    </Style>
+    <Style Selector="Button.accent:disabled">
+        <Setter Property="Opacity" Value="0.5" />
+    </Style>
+
+    <Style Selector="Button.icon">
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Root" Background="Transparent" CornerRadius="8">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.icon:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button.icon:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource ControlBrush}" />
+    </Style>
+    <Style Selector="Button.icon:pressed /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource ControlPressedBrush}" />
+    </Style>
+
+    <Style Selector="Button.rail">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Margin" Value="0,0,0,6" />
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Root" Background="Transparent" CornerRadius="10">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.rail:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button.rail:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource ControlHoverBrush}" />
+    </Style>
+    <Style Selector="Button.rail.active">
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.rail.active /template/ Border#Root">
+        <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+    </Style>
+
+    <Style Selector="Button.caption">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="46" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Root" Background="Transparent">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.caption:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button.caption:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource ControlHoverBrush}" />
+    </Style>
+    <Style Selector="Button.caption:pressed /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource ControlPressedBrush}" />
+    </Style>
+    <Style Selector="Button.caption.close:pointerover">
+        <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.caption.close:pointerover /template/ Border#Root">
+        <Setter Property="Background" Value="#C42B1C" />
+    </Style>
+    <Style Selector="Button.caption.close:pressed /template/ Border#Root">
+        <Setter Property="Background" Value="#A32315" />
+    </Style>
+
+    <Style Selector="Button.secondary">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Root" Background="{DynamicResource RaisedBrush}" BorderBrush="{DynamicResource ControlBorderBrush}"
+                        BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ Border#Root">
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderHoverBrush}" />
+        <Setter Property="Background" Value="{DynamicResource RaisedHoverBrush}" />
+    </Style>
+    <Style Selector="Button.secondary:pressed /template/ Border#Root">
+        <Setter Property="Background" Value="{DynamicResource ControlBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.panelTitle">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="4,0,0,10" />
+    </Style>
+    <Style Selector="TextBlock.sectionTitle">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="4,14,0,6" />
+    </Style>
+    <Style Selector="TextBlock.panelText">
+        <Setter Property="Foreground" Value="{DynamicResource BodyTextBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="4,0,4,4" />
+    </Style>
+
+    <Style Selector="TextBlock.statusInfo">
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.ready">
+        <Setter Property="Foreground" Value="{DynamicResource ReadyTextBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock.warning">
+        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
+    </Style>
+
+    <Style Selector="CheckBox.panel">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="4,2,4,6" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="ComboBox.dark">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="12,7,8,7" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="CheckBox.panel /template/ Border#NormalRectangle">
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+    </Style>
+
+    <Style Selector="Border.vcam">
+        <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}" />
+    </Style>
+    <Style Selector="Border.vcam.active">
+        <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}" />
+    </Style>
+    <Style Selector="Border.vcam TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}" />
+    </Style>
+    <Style Selector="Border.vcam PathIcon">
+        <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}" />
+    </Style>
+    <Style Selector="Border.vcam.active TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+    </Style>
+    <Style Selector="Border.vcam.active PathIcon">
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+    </Style>
+
+    <Style Selector="ListBox.tiles">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="ListBox.tiles ListBoxItem">
+        <Setter Property="Margin" Value="4" />
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Frame" Background="{DynamicResource RaisedBrush}" BorderBrush="Transparent"
+                        BorderThickness="2" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ListBox.tiles ListBoxItem:pointerover /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlBorderHoverBrush}" />
+    </Style>
+    <Style Selector="ListBox.tiles ListBoxItem:selected /template/ Border#Frame">
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    </Style>
+
+</Styles>

@@ -1,5 +1,45 @@
 # Changelog
 
+## 3.1.0
+
+Desktop and phone now share the version number. **Update both apps** – Vision 3.1 on the phone works only with Vision 3.1 on the computer, because the connection is new and encrypted.
+
+### Phone and computer
+
+- **Pairing** - the computer shows a QR code and a 6-digit PIN (Phone panel → *Pair a new phone*). Scan the code or enter the PIN in the phone app once; after that the phone connects to that computer automatically. Other phones on the same network (for example in a dorm) can no longer send video to your computer.
+- **Choose your computer** - when several computers run Vision on the same network, the phone lists them by name.
+- **Encrypted video** - the picture travels encrypted (key exchange with ECDH, AES-GCM); a PIN is never sent over the network.
+- **USB cable** - connect the phone with a cable: the computer sets everything up through the bundled `adb`, the phone connects by itself. It needs USB debugging turned on once; the phone app shows how. Works also on networks that block devices from talking to each other.
+- **Automatic reconnection** - after a short Wi-Fi drop or when the cable is unplugged, the phone reconnects by itself (also switching from USB to Wi-Fi).
+- **Phone status on the computer** - battery level and temperature in the status bar while the phone is the source, with a warning when the phone gets hot or the battery is low.
+
+### Windows, Linux and macOS
+
+- **Light and dark theme** - follows the system until you switch it with the sun / moon button on the left bar.
+- **Phone panel** - pairing, paired phones (with *Remove pairing*) and the USB connection in one place.
+- **Remembers the window** - size, position, maximized state and the last open panel are restored on the next start.
+- **One copy at a time** - starting Vision again brings back the running window (also from the tray) instead of opening a second copy that could not use the virtual camera.
+- Restyled checkboxes, sliders and scroll bars.
+
+### Phone (Android)
+
+- **Tap to focus**.
+- **60 frames per second** on phones whose camera supports it.
+- **Dark screen** while streaming (☾ button) - saves battery and keeps the phone cooler.
+- **Light and dark theme**.
+- Settings: automatic connection, paired computers, USB debugging guide.
+
+### Linux
+
+- The AppImage carries update information for AppImageUpdate / Gear Lever (`.zsync`), includes `libatomic`, AppStream metadata and correct file permissions. Vision is listed in the [AppImage catalog](https://appimage.github.io/Vision/).
+
+### macOS (experimental)
+
+- **Vision for Mac** - the Avalonia app now also runs on Apple silicon Macs: computer cameras (including an iPhone through Continuity Camera), custom backgrounds on the GPU through CoreML, hand gestures and the teleport effects. Build it with `installer/macos/build-app.sh`.
+- **Virtual camera** through the OBS Virtual Camera.
+- **Global teleport shortcut** Ctrl+Option+Shift+T.
+- The phone connection falls back to TCP port 5002 because AirPlay Receiver uses 5000 on macOS.
+
 ## 3.0.0
 
 ### Linux (experimental)

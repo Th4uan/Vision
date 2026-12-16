@@ -133,10 +133,10 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Nehledat aktualizace</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Aktualizace</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Zkontrolovat nyní</value></data>
-  <data name="VirtualCam.LinuxMissing" xml:space="preserve"><value>Chybí virtuální kamera — načtěte v4l2loopback s card_label="Vision" (viz README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Chybí virtuální kamera — načtěte v4l2loopback s card_label="Vision" (viz README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Spouštět se systémem</value></data>
-  <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>V Teams, Zoomu, Discordu nebo OBS vyberte virtuální kameru „Vision“ (v4l2loopback).</value></data>
-  <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Žádný obraz? Zkontrolujte, že je uživatel ve skupině video a kameru nepoužívá jiná aplikace.</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>V Teams, Zoomu, Discordu nebo OBS vyberte virtuální kameru „Vision“ (v4l2loopback).</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Žádný obraz? Zkontrolujte, že je uživatel ve skupině video a kameru nepoužívá jiná aplikace.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Spustit gestem ruky (podržte ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Gesto míru (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otevřená dlaň (🖐️)</value></data>
@@ -170,4 +170,46 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nová verze Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleport z libovolné aplikace</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision byl aktualizován na verzi {0}.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>Virtuální kamera není nastavena (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>virtuální kameru OBS se nepodařilo spustit. Nepoužívá ji OBS?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>bez přístupu ke kameře – zkontrolujte Nastavení systému → Soukromí a zabezpečení → Kamera</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>Jednorázové nastavení: nainstalujte OBS Studio, otevřete ho, spusťte virtuální kameru, povolte rozšíření v Nastavení systému a OBS ukončete. Potom znovu otevřete Vision.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>V Teams, Zoomu nebo Discordu vyberte kameru „OBS Virtual Camera“.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Není obraz? Povolte Vision v Nastavení systému → Soukromí a zabezpečení → Kamera.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Porty: 5002 (TCP, video), 5001 (UDP, vyhledávání).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Připojeno k {0} přes USB</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>Připojení telefonu odmítnuto: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>tento telefon není spárovaný – spárujte ho znovu</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>párování není zapnuté</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>nesprávný PIN nebo kód</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>připojení přes USB musí pocházet z tohoto počítače</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>aktualizujte aplikaci Vision v telefonu</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>neplatná data připojení</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Spárováno {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>Kód vyprší za {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Baterie {0} %</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Baterie {0} % (nabíjí se)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>telefon se zahřívá</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>slabá baterie</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Stav telefonu</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Párování</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Spárujte telefon, aby se k tomuto počítači mohl připojit jen on. Spárovaný telefon se pak připojuje automaticky.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Spárovat nový telefon</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>V aplikaci Vision v telefonu naskenujte QR kód, nebo vyberte tento počítač a zadejte PIN.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Spárované telefony</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>Žádné spárované telefony.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Odebrat spárování</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>Kabel USB</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Připojovat telefon kabelem USB</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>Chybí nástroj adb – připojení přes USB není dostupné</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Připojte telefon kabelem USB (se zapnutým laděním USB)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Povolte ladění USB na obrazovce telefonu</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} je připojen přes USB – klepněte v aplikaci Vision na Připojit</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>Připojení přes USB je vypnuté</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>V telefonu jednou zapněte ladění USB v možnostech pro vývojáře – aplikace Vision v nastavení ukáže jak. Pokud počítač telefon nevidí, nainstalujte ovladač USB od výrobce telefonu.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>připojení přes USB je vypnuté v panelu Telefon</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Přepnout světlý/tmavý motiv</value></data>
 </root>

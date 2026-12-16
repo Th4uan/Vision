@@ -1,66 +1,186 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System.Collections.ObjectModel;
+using System.Net.Sockets;
+
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using Vision.Mobile.Camera;
 using Vision.Mobile.Localization;
 using Vision.Mobile.Networking;
 using Vision.Mobile.Services;
+using Vision.Protocol;
+using Vision.Protocol.Session;
 
 namespace Vision.Mobile.ViewModels;
+
+public interface IPageServices
+{
+    Task<string?> PromptPinAsync(string computerName);
+
+    Task<string?> ScanQrAsync();
+}
+
+public sealed record ComputerItem(DiscoveredHost Host, string Detail)
+{
+    public string Name => Host.Name;
+
+    public string Address => Host.Address;
+}
+
+public sealed record PairedComputerItem(string Id, string Name);
+
+public sealed record FrameRateOption(int Fps)
+{
+    public string Label => Fps.ToString();
+}
 
 public sealed partial class MainViewModel : ObservableObject
 {
     public const string LanguageKey = "language";
     private const string ResolutionKey = "resolution";
     private const string QualityKey = "jpeg_quality";
+    private const string FrameRateKey = "frame_rate";
+    private const string AutoConnectKey = "auto_connect";
+
+    private static readonly TimeSpan DiscoveryTime = TimeSpan.FromSeconds(1.5);
+    private static readonly TimeSpan UsbTimeout = TimeSpan.FromMilliseconds(700);
+    private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(8);
+    private static readonly TimeSpan DirectTimeout = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan StatusInterval = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan ReconnectDelay = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan ReconnectWindow = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan UsbProbeInterval = TimeSpan.FromSeconds(3);
+
+    private sealed record Target(bool Usb, string PcId);
 
     private readonly ICameraHost _camera;
-    private readonly FrameSender _sender = new();
+    private readonly IPageServices _page;
     private readonly string?[] _languageCodes = [null, .. Loc.Languages.Select(l => l.Code)];
     private Func<string> _status = () => Loc.T("Status_NotConnected");
+    private PhoneConnection? _connection;
+    private CancellationTokenSource? _operation;
+    private Timer? _statusTimer;
+    private readonly Timer _usbProbe;
+    private bool _probing;
+    private bool _usbProbePaused;
+    private Target? _target;
     private int _frames;
     private bool _ready;
 
-    public MainViewModel(ICameraHost camera)
+    public MainViewModel(ICameraHost camera, IPageServices page)
     {
         _camera = camera;
+        _page = page;
         Status = _status();
         Stats = string.Empty;
 
         var height = Preferences.Default.Get(ResolutionKey, 720);
         SelectedResolution = Resolutions.FirstOrDefault(r => r.Height == height) ?? Resolutions[1];
         JpegQuality = Preferences.Default.Get(QualityKey, CameraSettings.JpegQuality);
+        var fps = Preferences.Default.Get(FrameRateKey, 30);
+        SelectedFrameRate = FrameRates.FirstOrDefault(f => f.Fps == fps) ?? FrameRates[0];
+        AutoConnect = Preferences.Default.Get(AutoConnectKey, true);
+        SelectedTheme = Themes[Math.Clamp(Preferences.Default.Get(ThemeService.PreferenceKey, 0), 0, Themes.Count - 1)];
 
         var language = Preferences.Default.Get(LanguageKey, string.Empty);
         SelectedLanguage = Languages[Math.Max(0, Array.IndexOf(_languageCodes, string.IsNullOrEmpty(language) ? null : language))];
-
-        _sender.Disconnected += message => MainThread.BeginInvokeOnMainThread(() =>
-        {
-            if (!IsConnected) return;
-            Haptics.Play(HapticKind.Heavy);
-            IsConnected = false;
-            Stats = string.Empty;
-            _camera.StopCamera();
-            SetStatus(() => Loc.T("Status_ConnectionLost", message));
-        });
 
         Loc.LanguageChanged += () =>
         {
             Status = _status();
             OnPropertyChanged(nameof(ConnectionText));
             OnPropertyChanged(nameof(ConnectButtonText));
+            RefreshUsb();
         };
 
+        RefreshPaired();
+        RefreshUsb();
+        _usbProbe = new Timer(_ => MainThread.BeginInvokeOnMainThread(() => _ = ProbeUsbAsync()), null, UsbProbeInterval, UsbProbeInterval);
         _ready = true;
     }
 
+    [ObservableProperty]
+    public partial string UsbDebugText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string UsbSettingsButtonText { get; set; } = string.Empty;
+
+    [RelayCommand]
+    private void OpenUsbSettings()
+    {
+        Haptics.Play();
+        DeveloperSettings.Open();
+    }
+
+    public void RefreshUsb()
+    {
+        UsbDebugText = Loc.T(DeveloperSettings.IsUsbDebuggingOn ? "Usb_DebugOn" : "Usb_DebugOff");
+        UsbSettingsButtonText = Loc.T(DeveloperSettings.IsDeveloperModeOn ? "Button_OpenDeveloperOptions" : "Button_OpenAboutPhone");
+    }
+
+    private async Task ProbeUsbAsync()
+    {
+        if (_probing || _usbProbePaused || IsConnected || IsBusy || IsPickerOpen || !AutoConnect || !AppState.IsForeground) return;
+
+        _probing = true;
+        try
+        {
+            using var probe = new CancellationTokenSource();
+            await TryUsbAsync(probe.Token);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        finally
+        {
+            _probing = false;
+        }
+    }
+
+    partial void OnIsSettingsOpenChanged(bool value)
+    {
+        if (value) RefreshUsb();
+    }
+
     public IReadOnlyList<ResolutionOption> Resolutions { get; } = [new(640, 480), new(1280, 720), new(1920, 1080)];
+
+    public IReadOnlyList<FrameRateOption> FrameRates { get; } = [new(30), new(60)];
+
+    public IReadOnlyList<LocalizedText> Themes { get; } =
+    [
+        new(() => Loc.T("Theme_System")),
+        new(() => Loc.T("Theme_Light")),
+        new(() => Loc.T("Theme_Dark")),
+    ];
+
+    [ObservableProperty]
+    public partial LocalizedText? SelectedTheme { get; set; }
+
+    partial void OnSelectedThemeChanged(LocalizedText? value)
+    {
+        if (value is null) return;
+
+        var index = Themes.ToList().IndexOf(value);
+        if (index < 0) return;
+
+        if (_ready) Haptics.Play();
+        Preferences.Default.Set(ThemeService.PreferenceKey, index);
+        ThemeService.Apply(index);
+    }
 
     public IReadOnlyList<LocalizedText> Languages { get; } =
     [
         new(() => Loc.T("Language_Auto")),
         .. Loc.Languages.Select(l => new LocalizedText(() => l.NativeName)),
     ];
+
+    public ObservableCollection<ComputerItem> Computers { get; } = [];
+
+    public ObservableCollection<PairedComputerItem> PairedList { get; } = [];
+
+    public bool HasNoPaired => PairedList.Count == 0;
+
+    public bool HasNoComputers => Computers.Count == 0;
 
     public string AppVersion { get; } = "Vision " + AppInfo.Current.VersionString;
 
@@ -73,13 +193,35 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ConnectionText))]
     [NotifyPropertyChangedFor(nameof(ConnectButtonText))]
+    [NotifyPropertyChangedFor(nameof(CanDimScreen))]
     public partial bool IsConnected { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ConnectButtonText))]
+    public partial bool IsBusy { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ConnectionText))]
+    [NotifyPropertyChangedFor(nameof(CanDimScreen))]
+    public partial bool IsReconnecting { get; set; }
 
     [ObservableProperty]
     public partial bool IsSettingsOpen { get; set; }
 
     [ObservableProperty]
+    public partial bool IsPickerOpen { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsBlackScreen { get; set; }
+
+    [ObservableProperty]
+    public partial bool AutoConnect { get; set; }
+
+    [ObservableProperty]
     public partial ResolutionOption SelectedResolution { get; set; }
+
+    [ObservableProperty]
+    public partial FrameRateOption SelectedFrameRate { get; set; }
 
     [ObservableProperty]
     public partial double JpegQuality { get; set; }
@@ -87,48 +229,162 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     public partial LocalizedText? SelectedLanguage { get; set; }
 
-    public string ConnectionText => IsConnected ? Loc.T("Pill_Connected") : Loc.T("Status_NotConnected");
+    public bool CanDimScreen => IsConnected || IsReconnecting;
 
-    public string ConnectButtonText => IsConnected ? Loc.T("Button_Disconnect") : Loc.T("Button_Connect");
+    public string ConnectionText =>
+        IsConnected ? Loc.T("Pill_Connected")
+        : IsReconnecting ? Loc.T("Pill_Reconnecting")
+        : Loc.T("Status_NotConnected");
+
+    public string ConnectButtonText =>
+        IsConnected ? Loc.T("Button_Disconnect")
+        : IsBusy ? Loc.T("Button_Cancel")
+        : Loc.T("Button_Connect");
 
     [RelayCommand]
     private async Task ToggleConnectionAsync()
     {
         Haptics.Play();
 
-        if (IsConnected)
+        if (IsConnected || IsBusy)
         {
             Disconnect();
+            _usbProbePaused = true;
             return;
         }
 
+        _usbProbePaused = false;
+        await ConnectAsync(choose: false);
+    }
+
+    [RelayCommand]
+    private async Task ChooseComputerAsync()
+    {
+        Haptics.Play();
+        IsSettingsOpen = false;
+        if (IsConnected || IsBusy) Disconnect();
+        await ConnectAsync(choose: true);
+    }
+
+    [RelayCommand]
+    private async Task SearchAgainAsync()
+    {
+        Haptics.Play();
+        await ConnectAsync(choose: true);
+    }
+
+    [RelayCommand]
+    private void ClosePicker()
+    {
+        if (!IsPickerOpen) return;
+
+        Haptics.Play();
+        IsPickerOpen = false;
+        SetStatus(() => Loc.T("Status_NotConnected"));
+    }
+
+    [RelayCommand]
+    private async Task SelectComputerAsync(ComputerItem? item)
+    {
+        if (item is null) return;
+
+        Haptics.Play();
+        IsPickerOpen = false;
+
+        var operation = BeginOperation();
         try
         {
-            SetStatus(() => Loc.T("Status_Searching"));
-            var host = await DiscoveryClient.FindAsync();
-            if (host is null)
+            if (PairedComputers.Find(item.Host.Id) is { } paired
+                && await ConnectWithAsync(item.Host, PairedCredentials(paired), ConnectTimeout, quiet: false, operation.Token))
+                return;
+
+            if (operation.IsCancellationRequested) return;
+
+            var pin = await _page.PromptPinAsync(item.Name);
+            if (string.IsNullOrWhiteSpace(pin))
             {
-                Haptics.Play(HapticKind.Heavy);
-                SetStatus(() => Loc.T("Status_NotFound"));
+                SetStatus(() => Loc.T("Status_NotConnected"));
                 return;
             }
 
-            SetStatus(() => Loc.T("Status_Connecting", host.Name));
-            await _sender.ConnectAsync(host.Address, host.Port);
-            _frames = 0;
-            IsConnected = true;
-            Haptics.Play(HapticKind.Heavy);
-            SetStatus(() => Loc.T("Status_Connected", host.Name));
-
-            if (!await _camera.StartCameraAsync())
-                SetStatus(() => Loc.T("Status_NoCamera"));
+            var credentials = new ClientCredentials(
+                HandshakeMode.Pin, PhoneIdentity.Id, PhoneIdentity.Name,
+                pcId => PairingSecrets.FromPin(pcId, pin), item.Host.Id);
+            await ConnectWithAsync(item.Host, credentials, ConnectTimeout, quiet: false, operation.Token);
         }
-        catch (Exception ex)
+        catch (OperationCanceledException)
         {
-            IsConnected = false;
-            Haptics.Play(HapticKind.Heavy);
-            SetStatus(() => Loc.T("Status_ConnectFailed", ex.Message));
         }
+        finally
+        {
+            EndOperation(operation);
+        }
+    }
+
+    [RelayCommand]
+    private async Task ScanQrAsync()
+    {
+        Haptics.Play();
+        IsPickerOpen = false;
+        IsSettingsOpen = false;
+
+        var text = await _page.ScanQrAsync();
+        if (text is null) return;
+
+        if (PairingInvite.TryParse(text) is not { } invite)
+        {
+            SetStatus(() => Loc.T("Scan_Invalid"));
+            return;
+        }
+
+        if (IsConnected || IsBusy) Disconnect();
+
+        var operation = BeginOperation();
+        try
+        {
+            var credentials = new ClientCredentials(
+                HandshakeMode.Qr, PhoneIdentity.Id, PhoneIdentity.Name,
+                pcId => pcId == invite.PcId ? invite.Secret : null, invite.PcId);
+
+            foreach (var address in invite.Hosts)
+            {
+                var host = new DiscoveredHost(address, invite.Port, invite.PcId, invite.PcName, true);
+                if (await ConnectWithAsync(host, credentials, DirectTimeout, quiet: false, operation.Token))
+                    return;
+            }
+
+            if (await TryUsbAsync(operation.Token)) return;
+
+            if (invite.Hosts.Count == 0)
+                SetStatus(() => Loc.T("Status_NotFound"));
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        finally
+        {
+            EndOperation(operation);
+        }
+    }
+
+    [RelayCommand]
+    private void ForgetComputer(PairedComputerItem? item)
+    {
+        if (item is null) return;
+
+        Haptics.Play(HapticKind.Heavy);
+        PairedComputers.Remove(item.Id);
+        RefreshPaired();
+    }
+
+    [RelayCommand]
+    private void ToggleBlackScreen()
+    {
+        if (!IsBlackScreen && !CanDimScreen) return;
+
+        Haptics.Play();
+        IsBlackScreen = !IsBlackScreen;
+        ScreenDimmer.Set(IsBlackScreen);
     }
 
     [RelayCommand]
@@ -167,10 +423,26 @@ public sealed partial class MainViewModel : ObservableObject
         _camera.ApplyCameraSettings();
     }
 
+    partial void OnSelectedFrameRateChanged(FrameRateOption value)
+    {
+        if (value is null) return;
+
+        if (_ready) Haptics.Play();
+        CameraSettings.FrameRate = value.Fps;
+        Preferences.Default.Set(FrameRateKey, value.Fps);
+        _camera.ApplyCameraSettings();
+    }
+
     partial void OnJpegQualityChanged(double value)
     {
         CameraSettings.JpegQuality = (int)value;
         Preferences.Default.Set(QualityKey, (int)value);
+    }
+
+    partial void OnAutoConnectChanged(bool value)
+    {
+        if (_ready) Haptics.Play();
+        Preferences.Default.Set(AutoConnectKey, value);
     }
 
     partial void OnSelectedLanguageChanged(LocalizedText? value)
@@ -188,23 +460,303 @@ public sealed partial class MainViewModel : ObservableObject
 
     public void OnFrame(byte[] jpeg, int rotation)
     {
-        _sender.Send(jpeg, rotation);
+        if (_connection is not { } connection) return;
 
-        if (++_frames % 30 == 0 && _sender.IsConnected)
+        connection.Send(jpeg, rotation);
+
+        if (++_frames % 30 == 0)
         {
-            var text = Loc.T("Stats_Format", _frames, CameraStats.JpegMs, _sender.Dropped, jpeg.Length / 1024);
+            var text = Loc.T("Stats_Format", _frames, CameraStats.JpegMs, connection.Dropped, jpeg.Length / 1024);
             MainThread.BeginInvokeOnMainThread(() => Stats = text);
+        }
+    }
+
+    private async Task ConnectAsync(bool choose)
+    {
+        var operation = BeginOperation();
+        try
+        {
+            SetStatus(() => Loc.T("Status_Searching"));
+
+            if (!choose && await TryUsbAsync(operation.Token)) return;
+
+            var hosts = await DiscoveryClient.FindAllAsync(DiscoveryTime, operation.Token);
+
+            if (!choose && AutoConnect)
+            {
+                foreach (var paired in PairedComputers.Load().OrderByDescending(c => c.LastUsed))
+                {
+                    var found = hosts.FirstOrDefault(h => h.Id == paired.Id);
+                    var host = found ?? (paired.LastHost is { } last
+                        ? new DiscoveredHost(last, paired.LastPort, paired.Id, paired.Name, false)
+                        : null);
+                    if (host is null) continue;
+
+                    var timeout = found is null ? DirectTimeout : ConnectTimeout;
+                    if (await ConnectWithAsync(host, PairedCredentials(paired), timeout, quiet: found is null, operation.Token))
+                        return;
+                }
+            }
+
+            ShowPicker(hosts);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        finally
+        {
+            EndOperation(operation);
+        }
+    }
+
+    private void ShowPicker(IReadOnlyList<DiscoveredHost> hosts)
+    {
+        var paired = PairedComputers.Load().Select(c => c.Id).ToHashSet();
+        Computers.Clear();
+        foreach (var host in hosts)
+        {
+            var detail = paired.Contains(host.Id) ? Loc.T("Picker_Paired")
+                : host.PairingOpen ? Loc.T("Picker_Ready")
+                : Loc.T("Picker_NeedsPairing");
+            Computers.Add(new ComputerItem(host, $"{detail} · {host.Address}"));
+        }
+        OnPropertyChanged(nameof(HasNoComputers));
+
+        SetStatus(() => Loc.T(hosts.Count == 0 ? "Status_NotFound" : "Status_ChooseComputer"));
+        IsPickerOpen = true;
+    }
+
+    private async Task<bool> TryUsbAsync(CancellationToken ct)
+    {
+        var credentials = new ClientCredentials(HandshakeMode.Usb, PhoneIdentity.Id, PhoneIdentity.Name, _ => PairingSecrets.ForUsb());
+        try
+        {
+            var connection = await PhoneConnection.ConnectAsync("127.0.0.1", Ports.Frames, credentials, UsbTimeout, ct);
+            await OnConnectedAsync(connection, null, 0);
+            return true;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex) when (ex is SocketException or IOException or OperationCanceledException or HandshakeException)
+        {
+            return false;
+        }
+    }
+
+    private async Task<bool> ConnectWithAsync(
+        DiscoveredHost host, ClientCredentials credentials, TimeSpan timeout, bool quiet, CancellationToken ct)
+    {
+        if (!quiet)
+            SetStatus(() => Loc.T("Status_Connecting", host.Name));
+
+        try
+        {
+            var connection = await PhoneConnection.ConnectAsync(host.Address, host.Port, credentials, timeout, ct);
+            await OnConnectedAsync(connection, host.Address, host.Port);
+            return true;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (HandshakeException ex)
+        {
+            if (ex.Reason == HandshakeException.UnknownPhone)
+            {
+                PairedComputers.Remove(host.Id);
+                RefreshPaired();
+            }
+            if (!quiet)
+            {
+                Haptics.Play(HapticKind.Heavy);
+                var reason = DescribeRejection(ex.Reason);
+                SetStatus(() => Loc.T("Status_Rejected", reason));
+            }
+            return false;
+        }
+        catch (Exception ex) when (ex is SocketException or IOException or OperationCanceledException)
+        {
+            if (!quiet)
+            {
+                Haptics.Play(HapticKind.Heavy);
+                var message = ex is OperationCanceledException ? Loc.T("Status_Timeout") : ex.Message;
+                SetStatus(() => Loc.T("Status_ConnectFailed", message));
+            }
+            return false;
+        }
+    }
+
+    private static ClientCredentials PairedCredentials(PairedComputer computer) =>
+        new(HandshakeMode.Paired, PhoneIdentity.Id, PhoneIdentity.Name,
+            pcId => pcId == computer.Id ? computer.KeyBytes() : null, computer.Id);
+
+    private async Task OnConnectedAsync(PhoneConnection connection, string? host, int port)
+    {
+        var existing = PairedComputers.Find(connection.PcId);
+        var key = connection.PairingKey is { } fresh ? Convert.ToBase64String(fresh) : existing?.Key;
+        if (key is not null)
+        {
+            PairedComputers.Save(new PairedComputer
+            {
+                Id = connection.PcId,
+                Name = connection.PcName,
+                Key = key,
+                LastHost = host ?? existing?.LastHost,
+                LastPort = host is null ? existing?.LastPort ?? 0 : port,
+                LastUsed = DateTime.UtcNow,
+            });
+            RefreshPaired();
+        }
+
+        _connection = connection;
+        _target = new Target(connection.IsUsb, connection.PcId);
+        connection.Disconnected += OnConnectionLost;
+
+        _frames = 0;
+        IsPickerOpen = false;
+        IsReconnecting = false;
+        IsConnected = true;
+        Haptics.Play(HapticKind.Heavy);
+
+        var name = connection.PcName;
+        var usb = connection.IsUsb;
+        SetStatus(() => Loc.T(usb ? "Status_ConnectedUsb" : "Status_Connected", name));
+
+        _statusTimer?.Dispose();
+        _statusTimer = new Timer(_ => _connection?.SendStatus(DeviceStatus.Read()), null, TimeSpan.Zero, StatusInterval);
+
+        if (!await _camera.StartCameraAsync())
+            SetStatus(() => Loc.T("Status_NoCamera"));
+    }
+
+    private void OnConnectionLost(string message) => MainThread.BeginInvokeOnMainThread(() =>
+    {
+        if (_connection is null) return;
+
+        CloseConnection();
+        IsConnected = false;
+        Stats = string.Empty;
+        Haptics.Play(HapticKind.Heavy);
+        _ = ReconnectAsync(message);
+    });
+
+    private async Task ReconnectAsync(string message)
+    {
+        if (_target is not { } target)
+        {
+            StopAll(() => Loc.T("Status_ConnectionLost", message));
+            return;
+        }
+
+        var operation = BeginOperation();
+        IsReconnecting = true;
+        SetStatus(() => Loc.T("Status_Reconnecting"));
+        var deadline = DateTime.UtcNow + ReconnectWindow;
+
+        try
+        {
+            while (DateTime.UtcNow < deadline)
+            {
+                if (await TryUsbAsync(operation.Token)) return;
+
+                if (PairedComputers.Find(target.PcId) is { } paired)
+                {
+                    var hosts = await DiscoveryClient.FindAllAsync(TimeSpan.FromSeconds(1), operation.Token);
+                    var host = hosts.FirstOrDefault(h => h.Id == paired.Id)
+                        ?? (paired.LastHost is { } last ? new DiscoveredHost(last, paired.LastPort, paired.Id, paired.Name, false) : null);
+                    if (host is not null && await ConnectWithAsync(host, PairedCredentials(paired), DirectTimeout, quiet: true, operation.Token))
+                        return;
+                }
+
+                await Task.Delay(ReconnectDelay, operation.Token);
+            }
+
+            StopAll(() => Loc.T("Status_ConnectionLost", message));
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        finally
+        {
+            IsReconnecting = false;
+            EndOperation(operation);
         }
     }
 
     private void Disconnect()
     {
-        IsConnected = false;
-        _sender.Dispose();
-        _camera.StopCamera();
-        Stats = string.Empty;
-        SetStatus(() => Loc.T("Status_Disconnected"));
+        _operation?.Cancel();
+        _target = null;
+        IsReconnecting = false;
+        IsPickerOpen = false;
+        StopAll(() => Loc.T("Status_Disconnected"));
     }
+
+    private void StopAll(Func<string> status)
+    {
+        CloseConnection();
+        IsConnected = false;
+        _camera.StopCamera();
+        if (IsBlackScreen)
+        {
+            IsBlackScreen = false;
+            ScreenDimmer.Set(false);
+        }
+        Stats = string.Empty;
+        SetStatus(status);
+    }
+
+    private void CloseConnection()
+    {
+        _statusTimer?.Dispose();
+        _statusTimer = null;
+
+        if (_connection is not { } connection) return;
+
+        _connection = null;
+        connection.Disconnected -= OnConnectionLost;
+        connection.Dispose();
+    }
+
+    private CancellationTokenSource BeginOperation()
+    {
+        _operation?.Cancel();
+        var operation = new CancellationTokenSource();
+        _operation = operation;
+        IsBusy = true;
+        return operation;
+    }
+
+    private void EndOperation(CancellationTokenSource operation)
+    {
+        if (_operation == operation)
+        {
+            _operation = null;
+            IsBusy = false;
+        }
+        operation.Dispose();
+    }
+
+    private void RefreshPaired()
+    {
+        PairedList.Clear();
+        foreach (var computer in PairedComputers.Load().OrderByDescending(c => c.LastUsed))
+            PairedList.Add(new PairedComputerItem(computer.Id, computer.Name));
+        OnPropertyChanged(nameof(HasNoPaired));
+    }
+
+    private static string DescribeRejection(string reason) => reason switch
+    {
+        HandshakeException.UnknownPhone => Loc.T("Reject_UnknownPhone"),
+        HandshakeException.PairingClosed => Loc.T("Reject_PairingClosed"),
+        HandshakeException.WrongSecret => Loc.T("Reject_WrongSecret"),
+        HandshakeException.Version => Loc.T("Reject_Version"),
+        HandshakeException.WrongComputer => Loc.T("Reject_WrongComputer"),
+        HandshakeException.UsbDisabled => Loc.T("Reject_UsbDisabled"),
+        _ => Loc.T("Reject_Other"),
+    };
 
     private void SetStatus(Func<string> text)
     {

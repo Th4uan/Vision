@@ -10,7 +10,7 @@
         Title="Vision" Width="1100" Height="660"
         MinWidth="860" MinHeight="460"
         Icon="/Assets/appicon.ico"
-        Background="#111111">
+        Background="{DynamicResource WindowBrush}">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="46" ResizeBorderThickness="6" GlassFrameThickness="0"
                       CornerRadius="0" UseAeroCaptionButtons="False" />
@@ -18,7 +18,7 @@
     <Window.InputBindings>
         <KeyBinding Key="T" Command="{Binding TeleportCommand}" />
     </Window.InputBindings>
-    <Border x:Name="RootBorder" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1">
+    <Border x:Name="RootBorder" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -28,7 +28,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineBrush}"
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource HairlineBrush}"
                 BorderThickness="0,0,0,1" Padding="14,0,0,0" Height="46">
             <DockPanel LastChildFill="False">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
@@ -43,8 +43,8 @@
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="/Assets/appicon.ico" Width="20" Height="20" Margin="0,0,8,0" />
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="Vision" Foreground="White" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Bottom" />
-                        <TextBlock Text="{Binding VersionNumber}" Foreground="{StaticResource MutedTextBrush}" FontSize="12"
+                        <TextBlock Text="Vision" Foreground="{DynamicResource TextBrush}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Bottom" />
+                        <TextBlock Text="{Binding VersionNumber}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
                                    VerticalAlignment="Bottom" Margin="6,0,0,1" />
                     </StackPanel>
                 </StackPanel>
@@ -52,13 +52,13 @@
                 <Border DockPanel.Dock="Right" CornerRadius="10" Padding="10,6" VerticalAlignment="Center" MaxWidth="240">
                     <Border.Style>
                         <Style TargetType="Border">
-                            <Setter Property="Background" Value="#3A1A1A" />
+                            <Setter Property="Background" Value="{DynamicResource ErrorBackgroundBrush}" />
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsVirtualCameraActive}" Value="True">
-                                    <Setter Property="Background" Value="#262626" />
+                                    <Setter Property="Background" Value="{DynamicResource RaisedBrush}" />
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding IsVirtualCameraInUse}" Value="True">
-                                    <Setter Property="Background" Value="#13301F" />
+                                    <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -68,13 +68,13 @@
                                    VerticalAlignment="Center" Margin="0,0,7,0">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="#F59A9A" />
+                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsVirtualCameraActive}" Value="True">
-                                            <Setter Property="Foreground" Value="#CCCCCC" />
+                                            <Setter Property="Foreground" Value="{DynamicResource BodyTextBrush}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding IsVirtualCameraInUse}" Value="True">
-                                            <Setter Property="Foreground" Value="#7EE0A5" />
+                                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -84,13 +84,13 @@
                                    TextTrimming="CharacterEllipsis" ToolTip="{Binding VirtualCameraStatus}">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="#F59A9A" />
+                                    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsVirtualCameraActive}" Value="True">
-                                            <Setter Property="Foreground" Value="#CCCCCC" />
+                                            <Setter Property="Foreground" Value="{DynamicResource BodyTextBrush}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding IsVirtualCameraInUse}" Value="True">
-                                            <Setter Property="Foreground" Value="#7EE0A5" />
+                                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -101,7 +101,7 @@
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
                     <TextBlock Text="&#xE722;" FontFamily="{StaticResource IconFont}" FontSize="15"
-                               Foreground="{StaticResource MutedTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                               Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                     <ComboBox Width="220" Margin="0" Style="{StaticResource DarkComboBox}"
                               WindowChrome.IsHitTestVisibleInChrome="True"
                               ItemsSource="{Binding Sources.Items}"
@@ -121,10 +121,22 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineBrush}"
+            <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource HairlineBrush}"
                     BorderThickness="0,0,1,0" Padding="8,10">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom">
+                        <Button ToolTip="{loc:T Ui.ToggleTheme}" Command="{Binding ToggleThemeCommand}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource RailButton}">
+                                    <Setter Property="Content" Value="&#xE708;" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                            <Setter Property="Content" Value="&#xE706;" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                         <Button Content="&#xE897;" Style="{StaticResource RailButton}"
                                 ToolTip="{loc:T Ui.Help}" Tag="{Binding IsHelpPanel}"
                                 Command="{Binding TogglePanelCommand}" CommandParameter="Help" />
@@ -133,6 +145,9 @@
                                 Command="{Binding TogglePanelCommand}" CommandParameter="Settings" />
                     </StackPanel>
                     <StackPanel>
+                        <Button Content="&#xE8EA;" Style="{StaticResource RailButton}"
+                                ToolTip="{loc:T Ui.Phone}" Tag="{Binding IsPhonePanel}"
+                                Command="{Binding TogglePanelCommand}" CommandParameter="Phone" />
                         <Button Content="&#xE91B;" Style="{StaticResource RailButton}"
                                 ToolTip="{loc:T Ui.Background}" Tag="{Binding IsBackgroundsPanel}"
                                 Command="{Binding TogglePanelCommand}" CommandParameter="Backgrounds" />
@@ -150,7 +165,7 @@
                 <Image Source="{Binding Preview}" Stretch="Uniform" />
 
                 <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16"
-                        Background="#E61C1C1C" BorderBrush="#333333" BorderThickness="1" CornerRadius="14" Padding="6">
+                        Background="{DynamicResource OverlayBrush}" BorderBrush="{DynamicResource OverlayBorderBrush}" BorderThickness="1" CornerRadius="14" Padding="6">
                     <StackPanel Orientation="Horizontal">
                         <Button Content="&#xE7AD;" Style="{StaticResource IconButton}" RenderTransformOrigin="0.5,0.5"
                                 ToolTip="{loc:T Ui.RotateLeft}" Command="{Binding RotateLeftCommand}">
@@ -164,7 +179,7 @@
                                 ToolTip="{loc:T Ui.Mirror}" Command="{Binding MirrorCommand}" />
                         <Button Content="&#xE777;" Style="{StaticResource IconButton}" Margin="2,0,0,0"
                                 ToolTip="{loc:T Ui.ResetImage}" Command="{Binding ResetImageCommand}" />
-                        <Border Width="1" Background="#3A3A3A" Margin="8,6" />
+                        <Border Width="1" Background="{DynamicResource ControlBorderBrush}" Margin="8,6" />
                         <Button Style="{StaticResource AccentButton}" Margin="0"
                                 Command="{Binding TeleportCommand}"
                                 ToolTipService.ShowOnDisabled="True" ToolTip="{Binding TeleportHint}">
@@ -179,7 +194,7 @@
             </Grid>
 
             <Border Grid.Column="2" Width="290"
-                    Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1,0,0,0"
+                    Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1,0,0,0"
                     Visibility="{Binding IsPanelOpen, Converter={StaticResource BoolToVisibility}}">
                 <Grid Margin="10">
 
@@ -194,8 +209,8 @@
                                     Visibility="{Binding Backgrounds.IsBlurSelected, Converter={StaticResource BoolToVisibility}}">
                             <DockPanel Margin="4,0,4,0">
                                 <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.BlurStrength}" Width="40" TextAlignment="Right"
-                                           Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
-                                <TextBlock Text="{loc:T Backgrounds.BlurStrength}" Foreground="#DDDDDD" FontSize="12" />
+                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                <TextBlock Text="{loc:T Backgrounds.BlurStrength}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
                             </DockPanel>
                             <Slider Margin="4,2,4,0" Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                     Value="{Binding Backgrounds.BlurStrength, Delay=200}" />
@@ -214,12 +229,12 @@
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Width="104">
-                                        <Grid Height="58" Background="#333333">
+                                        <Grid Height="58" Background="{DynamicResource ControlBrush}">
                                             <Image Source="{Binding Thumbnail, Converter={StaticResource ImageBytes}}" Stretch="UniformToFill" />
-                                            <TextBlock Text="⊘" Foreground="#AAAAAA" FontSize="22"
+                                            <TextBlock Text="⊘" Foreground="{DynamicResource MutedTextBrush}" FontSize="22"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding IsNone, Converter={StaticResource BoolToVisibility}}" />
-                                            <TextBlock Text="≋" Foreground="#DDDDDD" FontSize="26"
+                                            <TextBlock Text="≋" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="26"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding IsBlur, Converter={StaticResource BoolToVisibility}}" />
                                             <Border Background="#99000000" CornerRadius="3" Padding="4,1" Margin="3"
@@ -228,7 +243,7 @@
                                                 <TextBlock Text="▶" Foreground="White" FontSize="9" />
                                             </Border>
                                         </Grid>
-                                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="11"
+                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="11"
                                                    Margin="2,4,2,0" TextTrimming="CharacterEllipsis"
                                                    ToolTip="{Binding Name}" />
                                     </StackPanel>
@@ -246,22 +261,22 @@
                                           IsChecked="{Binding AutoAdjust}" />
                                 <DockPanel Margin="4,6,4,0">
                                     <TextBlock DockPanel.Dock="Right" Text="{Binding Brightness}" Width="40" TextAlignment="Right"
-                                               Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
-                                    <TextBlock Text="{loc:T Image.Brightness}" Foreground="#DDDDDD" FontSize="12" />
+                                               Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                    <TextBlock Text="{loc:T Image.Brightness}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
                                 </DockPanel>
                                 <Slider Margin="4,2,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                         Value="{Binding Brightness, Delay=200}" />
                                 <DockPanel Margin="4,6,4,0">
                                     <TextBlock DockPanel.Dock="Right" Text="{Binding Contrast}" Width="40" TextAlignment="Right"
-                                               Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
-                                    <TextBlock Text="{loc:T Image.Contrast}" Foreground="#DDDDDD" FontSize="12" />
+                                               Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                    <TextBlock Text="{loc:T Image.Contrast}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
                                 </DockPanel>
                                 <Slider Margin="4,2,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                         Value="{Binding Contrast, Delay=200}" />
                                 <DockPanel Margin="4,6,4,0">
                                     <TextBlock DockPanel.Dock="Right" Text="{Binding WhiteBalance}" Width="40" TextAlignment="Right"
-                                               Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
-                                    <TextBlock Text="{loc:T Image.WhiteBalance}" Foreground="#DDDDDD" FontSize="12" />
+                                               Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                    <TextBlock Text="{loc:T Image.WhiteBalance}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
                                 </DockPanel>
                                 <Slider Margin="4,2,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                         Value="{Binding WhiteBalance, Delay=200}" />
@@ -271,27 +286,27 @@
                                 <TextBlock Text="{loc:T Image.Framing}" Style="{StaticResource SectionTitle}" />
                                 <CheckBox Content="{loc:T Image.AutoFrame}" Style="{StaticResource PanelCheckBox}"
                                           IsChecked="{Binding AutoFrame}" />
-                                <TextBlock Style="{StaticResource PanelText}" Foreground="{StaticResource MutedTextBrush}"
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{loc:T Image.AutoFrameHint}" />
                                 <StackPanel IsEnabled="{Binding IsManualFraming}">
                                     <DockPanel Margin="4,6,4,0">
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding Zoom, StringFormat={}{0}%}" Width="40" TextAlignment="Right"
-                                                   Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
-                                        <TextBlock Text="{loc:T Image.Zoom}" Foreground="#DDDDDD" FontSize="12" />
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Image.Zoom}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
                                     </DockPanel>
                                     <Slider Margin="4,2,4,0" Minimum="100" Maximum="300" IsSnapToTickEnabled="True" TickFrequency="1"
                                             Value="{Binding Zoom, Delay=200}" />
                                     <DockPanel Margin="4,6,4,0">
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding PanX}" Width="40" TextAlignment="Right"
-                                                   Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
-                                        <TextBlock Text="{loc:T Image.PanX}" Foreground="#DDDDDD" FontSize="12" />
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Image.PanX}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
                                     </DockPanel>
                                     <Slider Margin="4,2,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                             Value="{Binding PanX, Delay=200}" />
                                     <DockPanel Margin="4,6,4,0">
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding PanY}" Width="40" TextAlignment="Right"
-                                                   Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
-                                        <TextBlock Text="{loc:T Image.PanY}" Foreground="#DDDDDD" FontSize="12" />
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Image.PanY}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
                                     </DockPanel>
                                     <Slider Margin="4,2,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                             Value="{Binding PanY, Delay=200}" />
@@ -350,15 +365,15 @@
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
                                     <StackPanel Width="104">
-                                        <Grid Height="58" Background="#333333">
-                                            <TextBlock Text="{Binding Glyph}" Foreground="White" FontSize="24"
+                                        <Grid Height="58" Background="{DynamicResource ControlBrush}">
+                                            <TextBlock Text="{Binding Glyph}" Foreground="{DynamicResource TextBrush}" FontSize="24"
                                                        FontFamily="Segoe UI Emoji"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Grid>
                                         <StackPanel Margin="2,4,2,0" ToolTip="{Binding Tooltip}" Background="Transparent">
-                                            <TextBlock Text="{Binding Name}" Foreground="White" FontSize="11"
+                                            <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="11"
                                                        FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{Binding Inspiration}" Foreground="{StaticResource MutedTextBrush}"
+                                            <TextBlock Text="{Binding Inspiration}" Foreground="{DynamicResource MutedTextBrush}"
                                                        FontSize="10" TextTrimming="CharacterEllipsis" />
                                         </StackPanel>
                                     </StackPanel>
@@ -397,10 +412,112 @@
                         </StackPanel>
                     </ScrollViewer>
 
+                    <DockPanel Visibility="{Binding IsPhonePanel, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock DockPanel.Dock="Top" Text="{loc:T Ui.Phone}" Style="{StaticResource PanelTitle}" />
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel DataContext="{Binding Phone}">
+                                <StackPanel Visibility="{Binding HasInfo, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{loc:T Phone.StatusTitle}" Style="{StaticResource SectionTitle}" Margin="4,0,0,6" />
+                                    <TextBlock Text="{Binding Info}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource PanelText}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsWarning}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <TextBlock Text="{loc:T Phone.PairingTitle}" Style="{StaticResource SectionTitle}" />
+                                <StackPanel>
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsPairing}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <TextBlock Text="{loc:T Phone.PairingHint}" Style="{StaticResource PanelText}" />
+                                    <Button Content="{loc:T Phone.Pair}" Style="{StaticResource AccentButton}"
+                                            Margin="4,6,4,0" HorizontalAlignment="Left"
+                                            Command="{Binding StartPairingCommand}" />
+                                </StackPanel>
+                                <StackPanel Visibility="{Binding IsPairing, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{loc:T Phone.PairingSteps}" Style="{StaticResource PanelText}" />
+                                    <Border Background="White" CornerRadius="8" Padding="8" Margin="4,8,4,8"
+                                            HorizontalAlignment="Center">
+                                        <Image Source="{Binding QrCode, Converter={StaticResource ImageBytes}}"
+                                               Width="200" Height="200" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                    </Border>
+                                    <TextBlock Text="{Binding Pin}" Foreground="{DynamicResource TextBrush}" FontSize="30" FontWeight="SemiBold"
+                                               HorizontalAlignment="Center" FontFamily="Consolas, Segoe UI" />
+                                    <TextBlock Text="{Binding PairingTimeLeft}" Foreground="{DynamicResource MutedTextBrush}"
+                                               FontSize="12" HorizontalAlignment="Center" Margin="0,2,0,8" />
+                                    <Button Content="{loc:T Phone.Cancel}" Style="{StaticResource SecondaryButton}"
+                                            Margin="4,0,4,0" HorizontalAlignment="Center"
+                                            Command="{Binding CancelPairingCommand}" />
+                                </StackPanel>
+
+                                <TextBlock Text="{loc:T Phone.PairedTitle}" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Text="{loc:T Phone.NoPaired}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource PanelText}">
+                                            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasPairedPhones}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <ItemsControl ItemsSource="{Binding PairedPhones}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="4,2,0,6">
+                                                <Button DockPanel.Dock="Right" Content="&#xE74D;" Style="{StaticResource IconButton}"
+                                                        ToolTip="{loc:T Phone.Forget}" CommandParameter="{Binding}"
+                                                        Command="{Binding DataContext.ForgetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="13"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding PairedAt}" Foreground="{DynamicResource MutedTextBrush}"
+                                                               FontSize="11" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <TextBlock Text="{loc:T Phone.UsbTitle}" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="{loc:T Usb.Enable}" Style="{StaticResource PanelCheckBox}"
+                                          IsChecked="{Binding UsbEnabled}" />
+                                <TextBlock Text="{Binding UsbStatus}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource PanelText}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsUsbReady}" Value="True">
+                                                    <Setter Property="Foreground" Value="{DynamicResource ReadyTextBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{loc:T Usb.Hint}" Style="{StaticResource PanelText}"
+                                           Foreground="{DynamicResource MutedTextBrush}" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+
                     <DockPanel Visibility="{Binding IsSettingsPanel, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock DockPanel.Dock="Top" Text="{loc:T Ui.Settings}" Style="{StaticResource PanelTitle}" />
 
-                        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="0,1,0,0"
+                        <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,1,0,0"
                                 Padding="0,8,0,0" Margin="0,8,0,0">
                             <StackPanel>
                                 <Button Content="{loc:T Ui.Support}" ToolTip="{loc:T Ui.SupportHint}"
@@ -409,7 +526,7 @@
                                 <DockPanel>
                                     <Button DockPanel.Dock="Right" Content="&#xE8A7;" Style="{StaticResource IconButton}"
                                             ToolTip="{loc:T Ui.GitHub}" Command="{Binding OpenRepositoryCommand}" />
-                                    <TextBlock Text="{Binding AppVersion}" Foreground="{StaticResource MutedTextBrush}"
+                                    <TextBlock Text="{Binding AppVersion}" Foreground="{DynamicResource MutedTextBrush}"
                                                FontSize="12" VerticalAlignment="Center" Margin="4,0,0,0" />
                                 </DockPanel>
                             </StackPanel>
@@ -442,7 +559,7 @@
                                 <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"
                                           ItemsSource="{Binding MattingDevices}" DisplayMemberPath="Name"
                                           SelectedIndex="{Binding MattingDeviceIndex}" />
-                                <TextBlock Style="{StaticResource PanelText}" Foreground="{StaticResource MutedTextBrush}"
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{loc:T Settings.OutputInfo}" />
 
                                 <TextBlock Text="{loc:T Settings.Language}" Style="{StaticResource SectionTitle}" />
@@ -457,7 +574,7 @@
                                 <Button Content="{loc:T Settings.CheckNow}" Style="{StaticResource SecondaryButton}"
                                         Margin="4,0,4,6" HorizontalAlignment="Left"
                                         Command="{Binding Updates.CheckNowCommand}" />
-                                <TextBlock Style="{StaticResource PanelText}" Foreground="{StaticResource MutedTextBrush}"
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{Binding Updates.StatusText}" />
                             </StackPanel>
                         </ScrollViewer>
@@ -466,7 +583,7 @@
             </Border>
         </Grid>
 
-        <Border Grid.Row="2" Background="#1E1838" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,1,0,0"
+        <Border Grid.Row="2" Background="{DynamicResource UpdateBannerBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,1,0,0"
                 Padding="12,6" Visibility="{Binding Updates.IsBannerVisible, Converter={StaticResource BoolToVisibility}}">
             <DockPanel>
                 <Button DockPanel.Dock="Right" Content="&#xE711;" Style="{StaticResource IconButton}" Margin="4,0,0,0"
@@ -482,18 +599,18 @@
                             Visibility="{Binding Updates.IsPrimaryVisible, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
                 <TextBlock DockPanel.Dock="Left" Text="&#xE896;" FontFamily="{StaticResource IconFont}" FontSize="14"
-                           Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0" />
+                           Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
                 <ProgressBar DockPanel.Dock="Right" Width="140" Height="4" Margin="12,0,0,0" Minimum="0" Maximum="1"
                              Value="{Binding Updates.DownloadProgress, Mode=OneWay}" VerticalAlignment="Center"
-                             Foreground="{StaticResource AccentBrush}" Background="#3A3360" BorderThickness="0"
+                             Foreground="{StaticResource AccentBrush}" Background="{DynamicResource ProgressTrackBrush}" BorderThickness="0"
                              Visibility="{Binding Updates.IsDownloading, Converter={StaticResource BoolToVisibility}}" />
-                <TextBlock Text="{Binding Updates.BannerText}" Foreground="White" FontSize="12"
+                <TextBlock Text="{Binding Updates.BannerText}" Foreground="{DynamicResource TextBrush}" FontSize="12"
                            TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                            ToolTip="{Binding Updates.BannerText}" />
             </DockPanel>
         </Border>
 
-        <Border Grid.Row="3" Background="#13301F" BorderBrush="#2E7D4F" BorderThickness="0,1,0,0" Padding="12,6"
+        <Border Grid.Row="3" Background="{DynamicResource SuccessBackgroundBrush}" BorderBrush="{DynamicResource SuccessBorderBrush}" BorderThickness="0,1,0,0" Padding="12,6"
                 Visibility="{Binding IsUpdatedBannerVisible, Converter={StaticResource BoolToVisibility}}">
             <DockPanel>
                 <Button DockPanel.Dock="Right" Content="&#xE711;" Style="{StaticResource IconButton}" Margin="4,0,0,0"
@@ -501,13 +618,13 @@
                 <Button DockPanel.Dock="Right" Content="{loc:T Update.WhatsNew}" Style="{StaticResource SecondaryButton}"
                         Margin="8,0,0,0" Command="{Binding OpenReleaseNotesCommand}" />
                 <TextBlock DockPanel.Dock="Left" Text="&#xE930;" FontFamily="{StaticResource IconFont}" FontSize="14"
-                           Foreground="#7EE0A5" VerticalAlignment="Center" Margin="0,0,10,0" />
-                <TextBlock Text="{Binding UpdatedText}" Foreground="White" FontSize="12"
+                           Foreground="{DynamicResource SuccessTextBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBlock Text="{Binding UpdatedText}" Foreground="{DynamicResource TextBrush}" FontSize="12"
                            TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
             </DockPanel>
         </Border>
 
-        <Border Grid.Row="4" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource HairlineBrush}"
+        <Border Grid.Row="4" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource HairlineBrush}"
                 BorderThickness="0,1,0,0" Padding="12,5">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -527,11 +644,25 @@
                         </Style>
                     </Ellipse.Style>
                 </Ellipse>
-                <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="#CCCCCC" FontSize="12"
+                <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{DynamicResource BodyTextBrush}" FontSize="12"
                            TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                <TextBlock Grid.Column="2" Text="{Binding Stats}"
-                           Foreground="{StaticResource MutedTextBrush}" FontSize="11"
-                           Margin="12,0,0,0" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Phone.Info}" FontSize="11" Margin="12,0,0,0" VerticalAlignment="Center"
+                               Visibility="{Binding IsPhoneInfoVisible, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Phone.IsWarning}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding Stats}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"
+                               Margin="12,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>

@@ -59,6 +59,18 @@ public sealed class AppSettings
 
     public string? SkippedVersion { get; set; }
 
+    public string? DeviceId { get; set; }
+
+    public List<PairedPhone> PairedPhones { get; set; } = [];
+
+    public bool UsbEnabled { get; set; } = true;
+
+    public int Theme { get; set; }
+
+    public WindowPlacement? Window { get; set; }
+
+    public string? LastPanel { get; set; }
+
     public static AppSettings Load()
     {
         try

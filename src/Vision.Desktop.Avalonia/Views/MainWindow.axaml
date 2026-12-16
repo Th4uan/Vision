@@ -1,0 +1,602 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Vision.Desktop.Core.ViewModels"
+        xmlns:loc="using:Vision.Desktop.Avalonia.Localization"
+        x:Class="Vision.Desktop.Avalonia.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Vision" Width="1100" Height="660"
+        MinWidth="860" MinHeight="460"
+        Icon="avares://Vision/Assets/appicon.png"
+        Background="{DynamicResource WindowBrush}"
+        SystemDecorations="None"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter">
+
+    <Grid>
+        <Border x:Name="RootBorder" BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="46" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,0,0,1"
+                        Padding="14,0,0,0"
+                        PointerPressed="OnTitleBarPointerPressed">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
+                            <Image Source="avares://Vision/Assets/appicon.png" Width="20" Height="20" />
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Vision" Foreground="{DynamicResource TextBrush}" FontSize="15" FontWeight="SemiBold"
+                                           VerticalAlignment="Bottom" />
+                                <TextBlock Text="{Binding VersionNumber}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
+                                           VerticalAlignment="Bottom" Margin="6,0,0,1" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="4"
+                                    Margin="0,0,12,0">
+                            <PathIcon Data="{StaticResource IconSource}" Width="15" Height="15"
+                                      Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
+                                      Margin="0,0,6,0" />
+                            <ComboBox Classes="dark" Width="220"
+                                      ItemsSource="{Binding Sources.Items}"
+                                      SelectedItem="{Binding Sources.SelectedItem, Mode=TwoWay}"
+                                      ToolTip.Tip="{loc:T Ui.Source}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Button Classes="icon" Margin="4,0,0,0"
+                                    ToolTip.Tip="{loc:T Ui.RefreshCameras}"
+                                    Command="{Binding Sources.RefreshCommand}">
+                                <PathIcon Data="{StaticResource IconRefresh}" Width="16" Height="16"
+                                          Foreground="{Binding $parent[Button].Foreground}" />
+                            </Button>
+                        </StackPanel>
+
+                        <Border Grid.Column="3" Width="230" CornerRadius="10" Padding="10,6" VerticalAlignment="Center"
+                                Margin="0,0,10,0" ClipToBounds="True"
+                                Classes="vcam" Classes.active="{Binding IsVirtualCameraActive}"
+                                ToolTip.Tip="{Binding VirtualCameraStatus}">
+                            <Grid ColumnDefinitions="Auto,*">
+                                <PathIcon Grid.Column="0" Data="{StaticResource IconVirtualCam}" Width="14" Height="14"
+                                          VerticalAlignment="Center" Margin="0,0,7,0" />
+                                <TextBlock Grid.Column="1" Text="{Binding VirtualCameraStatus}" FontSize="12"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Grid.Column="4" Orientation="Horizontal">
+                            <Button Classes="caption" Click="OnMinimize" ToolTip.Tip="{loc:T Window.Minimize}">
+                                <PathIcon Data="{StaticResource IconMinimize}" Width="11" Height="11"
+                                          Foreground="{Binding $parent[Button].Foreground}" />
+                            </Button>
+                            <Button x:Name="MaximizeButton" Classes="caption" Click="OnMaximize"
+                                    ToolTip.Tip="{loc:T Window.Maximize}">
+                                <PathIcon x:Name="MaximizeIcon" Data="{StaticResource IconMaximize}" Width="11" Height="11"
+                                          Foreground="{Binding $parent[Button].Foreground}" />
+                            </Button>
+                            <Button Classes="caption close" Click="OnClose" ToolTip.Tip="{loc:T Window.Close}">
+                                <PathIcon Data="{StaticResource IconClose}" Width="11" Height="11"
+                                          Foreground="{Binding $parent[Button].Foreground}" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,0,1,0" Padding="8,10">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Bottom">
+                                <Button Classes="rail" ToolTip.Tip="{loc:T Ui.ToggleTheme}"
+                                        Command="{Binding ToggleThemeCommand}">
+                                    <Panel>
+                                        <PathIcon Data="{StaticResource IconSun}" Width="18" Height="18"
+                                                  IsVisible="{Binding IsDarkTheme}"
+                                                  Foreground="{Binding $parent[Button].Foreground}" />
+                                        <PathIcon Data="{StaticResource IconMoon}" Width="18" Height="18"
+                                                  IsVisible="{Binding !IsDarkTheme}"
+                                                  Foreground="{Binding $parent[Button].Foreground}" />
+                                    </Panel>
+                                </Button>
+                                <Button Classes="rail" ToolTip.Tip="{loc:T Ui.Help}"
+                                        Classes.active="{Binding IsHelpPanel}"
+                                        Command="{Binding TogglePanelCommand}" CommandParameter="Help">
+                                    <PathIcon Data="{StaticResource IconHelp}" Width="18" Height="18"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Button Classes="rail" Margin="0" ToolTip.Tip="{loc:T Ui.Settings}"
+                                        Classes.active="{Binding IsSettingsPanel}"
+                                        Command="{Binding TogglePanelCommand}" CommandParameter="Settings">
+                                    <PathIcon Data="{StaticResource IconSettings}" Width="18" Height="18"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                            </StackPanel>
+                            <StackPanel>
+                                <Button Classes="rail" ToolTip.Tip="{loc:T Ui.Phone}"
+                                        Classes.active="{Binding IsPhonePanel}"
+                                        Command="{Binding TogglePanelCommand}" CommandParameter="Phone">
+                                    <PathIcon Data="{StaticResource IconPhone}" Width="18" Height="18"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Button Classes="rail" ToolTip.Tip="{loc:T Ui.Background}"
+                                        Classes.active="{Binding IsBackgroundsPanel}"
+                                        Command="{Binding TogglePanelCommand}" CommandParameter="Backgrounds">
+                                    <PathIcon Data="{StaticResource IconBackground}" Width="18" Height="18"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Button Classes="rail" ToolTip.Tip="{loc:T Ui.Image}"
+                                        Classes.active="{Binding IsImagePanel}"
+                                        Command="{Binding TogglePanelCommand}" CommandParameter="Image">
+                                    <PathIcon Data="{StaticResource IconImage}" Width="18" Height="18"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Button Classes="rail" ToolTip.Tip="{loc:T Ui.Teleport}"
+                                        Classes.active="{Binding IsTeleportPanel}"
+                                        Command="{Binding TogglePanelCommand}" CommandParameter="Teleport">
+                                    <PathIcon Data="{StaticResource IconTeleport}" Width="18" Height="18"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <Grid Grid.Column="1" Background="Black">
+                        <Image x:Name="PreviewImage" Source="{Binding Preview}" Stretch="Uniform" />
+
+                        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16"
+                                Background="{DynamicResource OverlayBrush}" BorderBrush="{DynamicResource OverlayBorderBrush}" BorderThickness="1"
+                                CornerRadius="14" Padding="6">
+                            <StackPanel Orientation="Horizontal">
+                                <Button Classes="icon" ToolTip.Tip="{loc:T Ui.RotateLeft}"
+                                        Command="{Binding RotateLeftCommand}">
+                                    <PathIcon Data="{StaticResource IconRotateLeft}" Width="16" Height="16"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Button Classes="icon" Margin="2,0,0,0" ToolTip.Tip="{loc:T Ui.RotateRight}"
+                                        Command="{Binding RotateRightCommand}">
+                                    <PathIcon Data="{StaticResource IconRotateRight}" Width="16" Height="16"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Button Classes="icon" Margin="2,0,0,0" ToolTip.Tip="{loc:T Ui.Mirror}"
+                                        Command="{Binding MirrorCommand}">
+                                    <PathIcon Data="{StaticResource IconMirror}" Width="16" Height="16"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Button Classes="icon" Margin="2,0,0,0" ToolTip.Tip="{loc:T Ui.ResetImage}"
+                                        Command="{Binding ResetImageCommand}">
+                                    <PathIcon Data="{StaticResource IconReset}" Width="16" Height="16"
+                                              Foreground="{Binding $parent[Button].Foreground}" />
+                                </Button>
+                                <Border Width="1" Background="{DynamicResource ControlBorderBrush}" Margin="8,6" />
+                                <Button Classes="accent" Margin="0" Command="{Binding TeleportCommand}"
+                                        ToolTip.ShowOnDisabled="True" ToolTip.Tip="{Binding TeleportHint}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <PathIcon Data="{StaticResource IconTeleport}" Width="14" Height="14"
+                                                  VerticalAlignment="Center" Foreground="#FFFFFF" />
+                                        <TextBlock Text="{loc:T Ui.TeleportButton}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Border Grid.Column="2" Width="290" Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1,0,0,0"
+                            IsVisible="{Binding IsPanelOpen}">
+                        <Grid Margin="10">
+                            <Grid RowDefinitions="Auto,*,Auto,Auto" IsVisible="{Binding IsBackgroundsPanel}">
+                                <TextBlock Grid.Row="0" Text="{loc:T Ui.Background}" Classes="panelTitle" />
+                                <ListBox Grid.Row="1" Classes="tiles"
+                                         ItemsSource="{Binding Backgrounds.Items}"
+                                         SelectedItem="{Binding Backgrounds.SelectedItem, Mode=TwoWay}"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Width="104">
+                                                <Grid Height="58" Background="{DynamicResource ControlBrush}">
+                                                    <Image Source="{Binding Thumbnail, Converter={StaticResource ImageBytes}}"
+                                                           Stretch="UniformToFill" />
+                                                    <TextBlock Text="⊘" Foreground="{DynamicResource MutedTextBrush}" FontSize="22"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                               IsVisible="{Binding IsNone}" />
+                                                    <TextBlock Text="≋" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="26"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                               IsVisible="{Binding IsBlur}" />
+                                                    <Border Background="#99000000" CornerRadius="3" Padding="4,1"
+                                                            Margin="3" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                                            IsVisible="{Binding IsVideo}">
+                                                        <TextBlock Text="▶" Foreground="White" FontSize="9" />
+                                                    </Border>
+                                                </Grid>
+                                                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="11"
+                                                           Margin="2,4,2,0" TextTrimming="CharacterEllipsis"
+                                                           ToolTip.Tip="{Binding Name}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <StackPanel Grid.Row="2" Margin="0,8,0,0" IsVisible="{Binding Backgrounds.IsBlurSelected}">
+                                    <DockPanel Margin="4,6,4,0">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.BlurStrength}" Width="40" TextAlignment="Right"
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Backgrounds.BlurStrength}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    </DockPanel>
+                                    <Slider Margin="4,0,4,0" Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            Value="{Binding Backgrounds.BlurStrength, Mode=TwoWay}" />
+                                </StackPanel>
+                                <Button Grid.Row="3" Content="{loc:T Ui.AddBackground}" Classes="accent"
+                                        Margin="4,8,4,0" Command="{Binding Backgrounds.AddCommand}" />
+                            </Grid>
+
+                            <Grid RowDefinitions="Auto,*" IsVisible="{Binding IsImagePanel}">
+                                <TextBlock Grid.Row="0" Text="{loc:T Ui.Image}" Classes="panelTitle" />
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:T Image.Adjust}" Classes="sectionTitle" Margin="4,0,0,6" />
+                                        <CheckBox Classes="panel" Content="{loc:T Image.Auto}"
+                                                  IsChecked="{Binding AutoAdjust, Mode=TwoWay}" />
+                                        <DockPanel Margin="4,6,4,0">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Brightness}" Width="40" TextAlignment="Right"
+                                                       Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                            <TextBlock Text="{loc:T Image.Brightness}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                        </DockPanel>
+                                        <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                Value="{Binding Brightness, Mode=TwoWay}" />
+                                        <DockPanel Margin="4,6,4,0">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Contrast}" Width="40" TextAlignment="Right"
+                                                       Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                            <TextBlock Text="{loc:T Image.Contrast}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                        </DockPanel>
+                                        <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                Value="{Binding Contrast, Mode=TwoWay}" />
+                                        <DockPanel Margin="4,6,4,0">
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding WhiteBalance}" Width="40" TextAlignment="Right"
+                                                       Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                            <TextBlock Text="{loc:T Image.WhiteBalance}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                        </DockPanel>
+                                        <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                Value="{Binding WhiteBalance, Mode=TwoWay}" />
+                                        <Button Content="{loc:T Image.Reset}" Classes="secondary"
+                                                Margin="4,8,4,0" HorizontalAlignment="Left"
+                                                Command="{Binding ResetAdjustmentsCommand}" />
+
+                                        <TextBlock Text="{loc:T Image.Framing}" Classes="sectionTitle" />
+                                        <CheckBox Classes="panel" Content="{loc:T Image.AutoFrame}"
+                                                  IsChecked="{Binding AutoFrame, Mode=TwoWay}" />
+                                        <TextBlock Text="{loc:T Image.AutoFrameHint}" Classes="panelText"
+                                                   Foreground="{DynamicResource MutedTextBrush}" />
+                                        <StackPanel IsEnabled="{Binding IsManualFraming}">
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Zoom, StringFormat='{}{0}%'}" Width="40" TextAlignment="Right"
+                                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Image.Zoom}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="100" Maximum="300" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding Zoom, Mode=TwoWay}" />
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding PanX}" Width="40" TextAlignment="Right"
+                                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Image.PanX}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding PanX, Mode=TwoWay}" />
+                                            <DockPanel Margin="4,6,4,0">
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding PanY}" Width="40" TextAlignment="Right"
+                                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                                <TextBlock Text="{loc:T Image.PanY}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                            </DockPanel>
+                                            <Slider Margin="4,0,4,0" Minimum="-100" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                                    Value="{Binding PanY, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <Button Content="{loc:T Image.Reset}" Classes="secondary"
+                                                Margin="4,8,4,0" HorizontalAlignment="Left"
+                                                Command="{Binding ResetFramingCommand}" />
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+
+                            <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" IsVisible="{Binding IsTeleportPanel}">
+                                <TextBlock Grid.Row="0" Text="{loc:T Ui.Teleport}" Classes="panelTitle" />
+                                <TextBlock Grid.Row="1" Text="{loc:T Ui.TeleportInfo}" Classes="panelText"
+                                           Margin="4,0,4,8" />
+                                <StackPanel Grid.Row="2" Margin="0,0,0,8">
+                                    <CheckBox Classes="panel" Content="{loc:T Gesture.Enable}"
+                                              IsChecked="{Binding GestureTeleportEnabled, Mode=TwoWay}" />
+                                    <ComboBox Classes="dark" Margin="4,2,4,0"
+                                              ItemsSource="{Binding GestureOptions}"
+                                              SelectedIndex="{Binding GestureOptionIndex, Mode=TwoWay}"
+                                              IsVisible="{Binding GestureTeleportEnabled}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                                <ListBox Grid.Row="3" Classes="tiles"
+                                         ItemsSource="{Binding TeleportStyles.Items}"
+                                         SelectedItem="{Binding TeleportStyles.SelectedItem, Mode=TwoWay}"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Width="104">
+                                                <Grid Height="58" Background="{DynamicResource ControlBrush}">
+                                                    <PathIcon Data="{Binding Id, Converter={StaticResource StyleIcon}}"
+                                                              Width="26" Height="26" Foreground="{DynamicResource TextBrush}"
+                                                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Grid>
+                                                <StackPanel Margin="2,4,2,0" ToolTip.Tip="{Binding Tooltip}">
+                                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="11"
+                                                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Inspiration}"
+                                                               Foreground="{DynamicResource MutedTextBrush}"
+                                                               FontSize="10" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <StackPanel Grid.Row="4" IsVisible="{Binding TeleportStyles.HasColors}">
+                                    <TextBlock Text="{loc:T Ui.BeamColor}" Classes="sectionTitle" />
+                                    <ListBox Classes="tiles"
+                                             ItemsSource="{Binding TeleportStyles.Colors}"
+                                             SelectedItem="{Binding TeleportStyles.SelectedColor, Mode=TwoWay}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Ellipse Width="22" Height="22" Fill="{Binding Brush}"
+                                                         ToolTip.Tip="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                            </Grid>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsHelpPanel}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:T Ui.Help}" Classes="panelTitle" />
+                                    <TextBlock Text="{loc:T Help.VirtualCam}" Classes="sectionTitle" Margin="4,0,0,6" />
+                                    <TextBlock Text="{loc:T Help.VirtualCamPick}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.VirtualCamSetup}" Classes="panelText"
+                                               IsVisible="{OnPlatform False, macOS=True}" />
+                                    <TextBlock Text="{loc:T Help.VirtualCamOrder}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.LocalCamera}" Classes="sectionTitle" />
+                                    <TextBlock Text="{loc:T Help.LocalCameraOne}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.LocalCameraPrivacy}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.Phone}" Classes="sectionTitle" />
+                                    <TextBlock Text="{loc:T Help.PhoneWifi}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.PhonePorts}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.Shortcuts}" Classes="sectionTitle" />
+                                    <TextBlock Text="{loc:T Help.ShortcutTeleport}" Classes="panelText" />
+                                    <TextBlock Text="{Binding GlobalTeleportHelp}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.GestureTeleport}" Classes="panelText" />
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" IsVisible="{Binding IsPhonePanel}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:T Ui.Phone}" Classes="panelTitle" />
+                                    <StackPanel DataContext="{Binding Phone}">
+                                        <StackPanel IsVisible="{Binding HasInfo}">
+                                            <TextBlock Text="{loc:T Phone.StatusTitle}" Classes="sectionTitle" Margin="4,0,0,6" />
+                                            <TextBlock Text="{Binding Info}" Classes="panelText" Classes.warning="{Binding IsWarning}" />
+                                        </StackPanel>
+
+                                        <TextBlock Text="{loc:T Phone.PairingTitle}" Classes="sectionTitle" />
+                                        <StackPanel IsVisible="{Binding !IsPairing}">
+                                            <TextBlock Text="{loc:T Phone.PairingHint}" Classes="panelText" />
+                                            <Button Content="{loc:T Phone.Pair}" Classes="accent" Margin="4,6,4,0"
+                                                    HorizontalAlignment="Left" Command="{Binding StartPairingCommand}" />
+                                        </StackPanel>
+                                        <StackPanel IsVisible="{Binding IsPairing}">
+                                            <TextBlock Text="{loc:T Phone.PairingSteps}" Classes="panelText" />
+                                            <Border Background="White" CornerRadius="8" Padding="8" Margin="4,8,4,8"
+                                                    HorizontalAlignment="Center">
+                                                <Image Source="{Binding QrCode, Converter={StaticResource ImageBytes}}"
+                                                       Width="200" Height="200" RenderOptions.BitmapInterpolationMode="None" />
+                                            </Border>
+                                            <TextBlock Text="{Binding Pin}" Foreground="{DynamicResource TextBrush}" FontSize="30" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center" FontFamily="monospace" />
+                                            <TextBlock Text="{Binding PairingTimeLeft}" Foreground="{DynamicResource MutedTextBrush}"
+                                                       FontSize="12" HorizontalAlignment="Center" Margin="0,2,0,8" />
+                                            <Button Content="{loc:T Phone.Cancel}" Classes="secondary" HorizontalAlignment="Center"
+                                                    Command="{Binding CancelPairingCommand}" />
+                                        </StackPanel>
+
+                                        <TextBlock Text="{loc:T Phone.PairedTitle}" Classes="sectionTitle" />
+                                        <TextBlock Text="{loc:T Phone.NoPaired}" Classes="panelText"
+                                                   Foreground="{DynamicResource MutedTextBrush}" IsVisible="{Binding !HasPairedPhones}" />
+                                        <ItemsControl ItemsSource="{Binding PairedPhones}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <DockPanel Margin="4,2,0,6">
+                                                        <Button DockPanel.Dock="Right" Classes="icon" ToolTip.Tip="{loc:T Phone.Forget}"
+                                                                CommandParameter="{Binding}"
+                                                                Command="{Binding $parent[ItemsControl].DataContext.ForgetCommand}">
+                                                            <PathIcon Data="{StaticResource IconDelete}" Width="14" Height="14"
+                                                                      Foreground="{Binding $parent[Button].Foreground}" />
+                                                        </Button>
+                                                        <StackPanel VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="13"
+                                                                       TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Text="{Binding PairedAt}" Foreground="{DynamicResource MutedTextBrush}"
+                                                                       FontSize="11" />
+                                                        </StackPanel>
+                                                    </DockPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <TextBlock Text="{loc:T Phone.UsbTitle}" Classes="sectionTitle" />
+                                        <CheckBox Classes="panel" Content="{loc:T Usb.Enable}"
+                                                  IsChecked="{Binding UsbEnabled, Mode=TwoWay}" />
+                                        <TextBlock Text="{Binding UsbStatus}" Classes="panelText" Classes.ready="{Binding IsUsbReady}" />
+                                        <TextBlock Text="{loc:T Usb.Hint}" Classes="panelText"
+                                                   Foreground="{DynamicResource MutedTextBrush}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <Grid RowDefinitions="Auto,*,Auto" IsVisible="{Binding IsSettingsPanel}">
+                                <TextBlock Grid.Row="0" Text="{loc:T Ui.Settings}" Classes="panelTitle" />
+                                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:T Settings.MirrorTitle}" Classes="sectionTitle"
+                                                   Margin="4,0,0,6" />
+                                        <CheckBox Classes="panel" Content="{loc:T Settings.MirrorCameras}"
+                                                  IsChecked="{Binding MirrorCameras, Mode=TwoWay}" />
+                                        <CheckBox Classes="panel" Content="{loc:T Settings.MirrorPhone}"
+                                                  IsChecked="{Binding MirrorPhone, Mode=TwoWay}" />
+
+                                        <TextBlock Text="{loc:T Settings.Startup}" Classes="sectionTitle" />
+                                        <CheckBox Classes="panel" Content="{loc:T Settings.StartWithSystem}"
+                                                  IsChecked="{Binding StartWithSystem, Mode=TwoWay}" />
+                                        <CheckBox Classes="panel" Content="{loc:T Settings.StartMinimized}"
+                                                  IsChecked="{Binding StartMinimized, Mode=TwoWay}" />
+                                        <CheckBox Classes="panel" Content="{loc:T Settings.Remember}"
+                                                  IsChecked="{Binding RememberSession, Mode=TwoWay}" />
+
+                                        <TextBlock Text="{loc:T Settings.Tray}" Classes="sectionTitle" />
+                                        <CheckBox Classes="panel" Content="{loc:T Settings.MinimizeToTray}"
+                                                  IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
+                                        <CheckBox Classes="panel" Content="{Binding GlobalTeleportHotkeyLabel}"
+                                                  IsChecked="{Binding GlobalTeleportHotkey, Mode=TwoWay}" />
+
+                                        <TextBlock Text="{loc:T Settings.Output}" Classes="sectionTitle" />
+                                        <TextBlock Text="{loc:T Settings.Matting}" Classes="panelText" />
+                                        <ComboBox Classes="dark" Margin="4,2,4,8"
+                                                  ItemsSource="{Binding MattingDevices}"
+                                                  SelectedIndex="{Binding MattingDeviceIndex, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBlock Text="{loc:T Settings.OutputInfo}" Classes="panelText"
+                                                   Foreground="{DynamicResource MutedTextBrush}" />
+
+                                        <TextBlock Text="{loc:T Settings.Language}" Classes="sectionTitle" />
+                                        <ComboBox Classes="dark" Margin="4,2,4,8"
+                                                  ItemsSource="{Binding Languages}"
+                                                  SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </ScrollViewer>
+                                <Border Grid.Row="2" BorderBrush="{DynamicResource HairlineBrush}"
+                                        BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,8,0,0">
+                                    <StackPanel Spacing="8">
+                                        <Button Classes="secondary" Margin="4,0,4,0"
+                                                ToolTip.Tip="{loc:T Ui.SupportHint}"
+                                                Command="{Binding OpenSupportCommand}">
+                                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                                <PathIcon Data="{StaticResource IconCoffee}" Width="15" Height="15"
+                                                          Foreground="{Binding $parent[Button].Foreground}" />
+                                                <TextBlock Text="{loc:T Ui.Support}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Classes="icon"
+                                                    ToolTip.Tip="{loc:T Ui.GitHub}"
+                                                    Command="{Binding OpenRepositoryCommand}">
+                                                <PathIcon Data="{StaticResource IconGitHub}" Width="16" Height="16"
+                                                          Foreground="{Binding $parent[Button].Foreground}" />
+                                            </Button>
+                                            <TextBlock Text="{Binding AppVersion}"
+                                                       Foreground="{DynamicResource MutedTextBrush}"
+                                                       FontSize="12" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="2" Background="{DynamicResource SuccessBackgroundBrush}" BorderBrush="{DynamicResource SuccessBorderBrush}" BorderThickness="0,1,0,0"
+                        Padding="12,6" IsVisible="{Binding IsUpdatedBannerVisible}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Classes="icon" Margin="4,0,0,0"
+                                ToolTip.Tip="{loc:T Update.Dismiss}" Command="{Binding DismissUpdatedCommand}">
+                            <PathIcon Data="{StaticResource IconClose}" Width="12" Height="12"
+                                      Foreground="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button DockPanel.Dock="Right" Content="{loc:T Update.WhatsNew}" Classes="secondary"
+                                Margin="8,0,0,0" Command="{Binding OpenReleaseNotesCommand}" />
+                        <PathIcon DockPanel.Dock="Left" Data="{StaticResource IconCheck}" Width="14" Height="14"
+                                  Foreground="{DynamicResource SuccessTextBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <TextBlock Text="{Binding UpdatedText}" Foreground="{DynamicResource TextBrush}" FontSize="12"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Row="3" Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,1,0,0" Padding="12,5">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                        <Ellipse Grid.Column="0" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
+                                 Fill="{Binding IsSourceConnected, Converter={StaticResource ConnectedDotBrush}}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{DynamicResource BodyTextBrush}" FontSize="12"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding Phone.Info}" FontSize="11" Margin="12,0,0,0"
+                                   VerticalAlignment="Center" IsVisible="{Binding IsPhoneInfoVisible}"
+                                   Classes="statusInfo" Classes.warning="{Binding Phone.IsWarning}" />
+                        <TextBlock Grid.Column="3" Text="{Binding Stats}"
+                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="11"
+                                   Margin="12,0,0,0" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="4" Background="Transparent"
+                Tag="North" PointerPressed="OnResizeGripPressed" />
+        <Border HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="4" Background="Transparent"
+                Tag="South" PointerPressed="OnResizeGripPressed" />
+        <Border HorizontalAlignment="Left" VerticalAlignment="Stretch" Width="4" Background="Transparent"
+                Tag="West" PointerPressed="OnResizeGripPressed" />
+        <Border HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="4" Background="Transparent"
+                Tag="East" PointerPressed="OnResizeGripPressed" />
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Width="8" Height="8" Background="Transparent"
+                Tag="NorthWest" PointerPressed="OnResizeGripPressed" />
+        <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="8" Height="8" Background="Transparent"
+                Tag="NorthEast" PointerPressed="OnResizeGripPressed" />
+        <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="8" Height="8" Background="Transparent"
+                Tag="SouthWest" PointerPressed="OnResizeGripPressed" />
+        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="8" Height="8" Background="Transparent"
+                Tag="SouthEast" PointerPressed="OnResizeGripPressed" />
+    </Grid>
+</Window>
