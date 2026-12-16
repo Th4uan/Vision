@@ -11,6 +11,7 @@ using Vision.Desktop.Windows.Sources;
 using Vision.Desktop.Core.VirtualCam;
 using Vision.Desktop.Windows.VirtualCam;
 using Vision.Desktop.Core.Platform;
+using Vision.Protocol;
 
 namespace Vision.Desktop.Windows.Platform;
 
@@ -25,6 +26,10 @@ public sealed class WindowsPlatform : IDesktopPlatform
     public bool IsStartupEnabled => StartupService.IsEnabled;
 
     public string TeleportHotkeyText => GlobalHotkey.Text;
+
+    public IReadOnlyList<int> FramePorts { get; } = [Ports.Frames];
+
+    public bool RetryVirtualCamera => false;
 
     public void Post(Action action) => _dispatcher.BeginInvoke(action);
 

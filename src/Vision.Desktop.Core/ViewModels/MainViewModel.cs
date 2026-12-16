@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.IO;
+using System.Net.Sockets;
 using System.Reflection;
 using System.Security;
 
@@ -21,12 +22,13 @@ namespace Vision.Desktop.Core.ViewModels;
 public partial class MainViewModel : ObservableObject, IDisposable
 {
     private static readonly TimeSpan StatsInterval = TimeSpan.FromSeconds(1);
+    private const int VirtualCameraRetryTicks = 3;
     private static readonly string?[] LanguageCodes = [null, .. Loc.Languages.Select(l => l.Code)];
 
     private readonly IDesktopPlatform _platform;
     private readonly AppSettings _settings = AppSettings.Load();
-    private readonly FrameReceiver _receiver = new(Ports.Frames);
-    private readonly DiscoveryResponder _discovery = new(Ports.Frames);
+    private readonly FrameReceiver _receiver;
+    private DiscoveryResponder? _discovery;
     private readonly FramePipeline _pipeline = new();
     private readonly GestureTeleportService _gestures = new();
     private readonly SemaphoreSlim _switchLock = new(1, 1);
@@ -35,6 +37,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly byte[] _blankFrame = new byte[OutputFormat.BufferSize];
 
     private IVirtualCamera? _virtualCamera;
+    private int _virtualCameraRetryTicks;
     private ICameraSource? _camera;
     private volatile VideoSourceItem _source = VideoSourceItem.Phone;
     private volatile CameraPixelFormat _cameraFormat;
@@ -51,6 +54,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel(IDesktopPlatform platform)
     {
         _platform = platform;
+        _receiver = new FrameReceiver(platform.FramePorts);
         _statsTimer = new Timer(_ => _platform.Post(OnStatsTick));
 
         Status = Loc.T("App.Starting");
@@ -417,12 +421,28 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
         CheckUpdated();
         StartVirtualCamera();
-        _receiver.Start();
-        _discovery.Start();
+        StartPhoneServer();
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
         TeleportStyles.Load();
         _ = Sources.LoadAsync();
+    }
+
+    private void StartPhoneServer()
+    {
+        try
+        {
+            _receiver.Start();
+            // The phone reads the video port from the discovery reply, so the port it is given
+            // can differ from the default when that one was taken.
+            _discovery = new DiscoveryResponder(_receiver.Port);
+            _discovery.Start();
+        }
+        catch (SocketException ex)
+        {
+            _phoneStatus = Loc.T("Phone.Error", ex.Message);
+            Status = _phoneStatus;
+        }
     }
 
     [RelayCommand]
@@ -611,6 +631,14 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private void UpdateVirtualCameraUsage()
     {
+        if (_virtualCamera is null)
+        {
+            // Set up after Vision started? Look again every few ticks until it appears.
+            if (_platform.RetryVirtualCamera && ++_virtualCameraRetryTicks % VirtualCameraRetryTicks == 0)
+                StartVirtualCamera();
+            return;
+        }
+
         if (_virtualCamera is not { } camera) return;
 
         bool inUse = camera.IsInUse;
@@ -763,7 +791,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             Task.Run(() => camera.DisposeAsync().AsTask()).Wait(TimeSpan.FromSeconds(2));
         }
         _receiver.Dispose();
-        _discovery.Dispose();
+        _discovery?.Dispose();
         _virtualCamera?.Dispose();
         _gestures.Dispose();
         Backgrounds.Dispose();

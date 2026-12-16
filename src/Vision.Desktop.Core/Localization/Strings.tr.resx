@@ -133,10 +133,10 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Güncellemeleri denetleme</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Güncellemeler</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Şimdi denetle</value></data>
-  <data name="VirtualCam.LinuxMissing" xml:space="preserve"><value>Sanal kamera eksik — v4l2loopback modülünü card_label="Vision" ile yükleyin (README dosyasına bakın)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Sanal kamera eksik — v4l2loopback modülünü card_label="Vision" ile yükleyin (README dosyasına bakın)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Sistem ile başlat</value></data>
-  <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision” sanal kamerasını (v4l2loopback) seçin.</value></data>
-  <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Görüntü yok mu? Kullanıcınızın video grubunda olduğundan ve başka bir uygulamanın kamerayı kullanmadığından emin olun.</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord veya OBS içinde “Vision” sanal kamerasını (v4l2loopback) seçin.</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Görüntü yok mu? Kullanıcınızın video grubunda olduğundan ve başka bir uygulamanın kamerayı kullanmadığından emin olun.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>El hareketiyle tetikle (~0,5 sn tut)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Zafer işareti (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Açık avuç içi (🖐️)</value></data>
@@ -170,4 +170,11 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision'ın yeni sürümü</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – herhangi bir uygulamadan ışınlanma</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision {0} sürümüne güncellendi.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>Sanal kamera kurulmadı (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>OBS sanal kamerası başlatılamadı. OBS onu kullanıyor olabilir mi?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>kameraya erişim yok – Sistem Ayarları → Gizlilik ve Güvenlik → Kamera bölümünü kontrol edin</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>Tek seferlik kurulum: OBS Studio'yu yükleyip açın, sanal kamerayı başlatın, Sistem Ayarları'nda uzantıya izin verin ve OBS'den çıkın. Ardından Vision'ı yeniden açın.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Teams, Zoom veya Discord'da “OBS Virtual Camera” kamerasını seçin.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Görüntü yok mu? Sistem Ayarları → Gizlilik ve Güvenlik → Kamera bölümünde Vision'a izin verin.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Bağlantı noktaları: 5002 (TCP, video), 5001 (UDP, keşif).</value></data>
 </root>

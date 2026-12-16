@@ -2,6 +2,13 @@
 
 ## 3.0.0
 
+### macOS (experimental)
+
+- **Vision for Mac** - the Avalonia app now also runs on Apple silicon Macs: computer cameras (including an iPhone through Continuity Camera), custom backgrounds on the GPU through CoreML, hand gestures and the teleport effects. Build it with `installer/macos/build-app.sh`.
+- **Virtual camera** through the OBS Virtual Camera.
+- **Global teleport shortcut** Ctrl+Option+Shift+T.
+- The phone connection falls back to TCP port 5002 because AirPlay Receiver uses 5000 on macOS.
+
 ### Linux (experimental)
 
 - **Vision for Linux** - a native desktop app for Linux x64 (Avalonia UI) with the same features as on Windows: phone and computer cameras, custom backgrounds, all 13 teleport effects, hand gestures and 11 languages. Thanks to @M4ss1ck for the port!

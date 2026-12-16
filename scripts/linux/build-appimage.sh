@@ -12,7 +12,7 @@ TOOL_URL="https://github.com/AppImage/appimagetool/releases/download/continuous/
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/lib/vision"
 
-dotnet publish "$ROOT/src/Vision.Desktop.Linux" -c Release -r linux-x64 --self-contained true \
+dotnet publish "$ROOT/src/Vision.Desktop.Avalonia" -c Release -r linux-x64 --self-contained true \
     -p:Version="$VERSION" -o "$APPDIR/usr/lib/vision"
 
 cp -r "$ROOT/scripts/linux" "$APPDIR/usr/lib/vision/scripts"
@@ -21,8 +21,8 @@ chmod +x "$APPDIR/usr/lib/vision/Vision" "$APPDIR/usr/lib/vision/scripts/"*.sh
 
 install -Dm755 "$ROOT/packaging/linux/AppRun" "$APPDIR/AppRun"
 install -Dm644 "$ROOT/packaging/linux/vision.desktop" "$APPDIR/vision.desktop"
-install -Dm644 "$ROOT/src/Vision.Desktop.Linux/Assets/appicon.png" "$APPDIR/vision.png"
-install -Dm644 "$ROOT/src/Vision.Desktop.Linux/Assets/appicon.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/vision.png"
+install -Dm644 "$ROOT/src/Vision.Desktop.Avalonia/Assets/appicon.png" "$APPDIR/vision.png"
+install -Dm644 "$ROOT/src/Vision.Desktop.Avalonia/Assets/appicon.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/vision.png"
 
 if [[ ! -x "$TOOL" ]]; then
     curl -fL -o "$TOOL" "$TOOL_URL"

@@ -44,7 +44,15 @@ public static class Loc
         }
     }
 
-    public static string T(string key) => Resources.GetString(key, Culture) ?? key;
+    // Texts that differ per platform have a "<key>.Mac" or "<key>.Linux" version that is used there
+    // instead of the plain key. Windows uses the plain keys.
+    private static readonly string? PlatformSuffix =
+        OperatingSystem.IsMacOS() ? ".Mac" : OperatingSystem.IsLinux() ? ".Linux" : null;
+
+    public static string T(string key) =>
+        (PlatformSuffix is null ? null : Resources.GetString(key + PlatformSuffix, Culture))
+        ?? Resources.GetString(key, Culture)
+        ?? key;
 
     public static string T(string key, params object?[] args) => string.Format(Culture, T(key), args);
 

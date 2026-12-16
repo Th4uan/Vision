@@ -6,6 +6,7 @@ using Vision.Desktop.Core.Video;
 
 namespace Vision.Desktop.Core.Tests;
 
+[Collection("Localization")]
 public class HeadlessPipelineTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "vision-headless-" + Guid.NewGuid().ToString("N"));
@@ -54,8 +55,8 @@ public class HeadlessPipelineTests : IDisposable
     [Fact]
     public void Localization_EmbeddedNewLinuxStringsExist()
     {
-        string text = Loc.T("VirtualCam.LinuxMissing");
-        Assert.NotEqual("VirtualCam.LinuxMissing", text);
+        string text = Loc.T("VirtualCam.Missing.Linux");
+        Assert.NotEqual("VirtualCam.Missing.Linux", text);
         Assert.Contains("v4l2loopback", text, StringComparison.OrdinalIgnoreCase);
         Assert.NotEqual("Settings.StartWithSystem", Loc.T("Settings.StartWithSystem"));
     }
@@ -66,10 +67,10 @@ public class HeadlessPipelineTests : IDisposable
         string? original = Loc.Culture.Name;
         string[] keys =
         [
-            "VirtualCam.LinuxMissing",
+            "VirtualCam.Missing.Linux",
             "Settings.StartWithSystem",
-            "Help.LinuxVirtualCamPick",
-            "Help.LinuxLocalCameraPrivacy",
+            "Help.VirtualCamPick.Linux",
+            "Help.LocalCameraPrivacy.Linux",
         ];
 
         try

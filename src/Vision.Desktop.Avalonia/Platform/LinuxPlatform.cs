@@ -2,14 +2,15 @@
 using Avalonia.Threading;
 
 using Vision.Desktop.Core.Localization;
-using Vision.Desktop.Linux.Localization;
+using Vision.Desktop.Avalonia.Localization;
 using Vision.Desktop.Core.Services;
-using Vision.Desktop.Linux.Services;
+using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.VirtualCam;
 using Vision.Desktop.Core.Platform;
+using Vision.Protocol;
 
-namespace Vision.Desktop.Linux.Platform;
+namespace Vision.Desktop.Avalonia.Platform;
 
 public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewUpdated) : IDesktopPlatform
 {
@@ -21,6 +22,10 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
 
     public string TeleportHotkeyText => X11GlobalHotkey.Text;
 
+    public IReadOnlyList<int> FramePorts { get; } = [Ports.Frames];
+
+    public bool RetryVirtualCamera => false;
+
     public void Post(Action action) => Dispatcher.UIThread.Post(action);
 
     public Task<IReadOnlyList<CameraInfo>> FindCamerasAsync() => LinuxCameraEnumerator.FindAllAsync();
@@ -31,7 +36,7 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
 
     public string DescribeVirtualCameraError(Exception error) =>
         error is VirtualCameraException { Error: VirtualCameraError.MissingDevice }
-            ? Loc.T("VirtualCam.LinuxMissing")
+            ? Loc.T("VirtualCam.Missing")
             : Loc.T("VirtualCam.Error", error.Message);
 
     public object CreateColorBrush(byte red, byte green, byte blue) =>

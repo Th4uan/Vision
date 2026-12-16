@@ -10,26 +10,26 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 
 using Vision.Desktop.Core.Localization;
-using Vision.Desktop.Linux.Localization;
+using Vision.Desktop.Avalonia.Localization;
 using Vision.Desktop.Core.Platform;
-using Vision.Desktop.Linux.Platform;
+using Vision.Desktop.Avalonia.Platform;
 using Vision.Desktop.Core.Services;
-using Vision.Desktop.Linux.Services;
+using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.ViewModels;
 
-namespace Vision.Desktop.Linux.Views;
+namespace Vision.Desktop.Avalonia.Views;
 
 public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
-    private readonly X11GlobalHotkey _hotkey = new();
+    private readonly IGlobalHotkey _hotkey = HostPlatform.CreateHotkey();
     private TrayIcon? _tray;
 
     public MainWindow()
     {
         InitializeComponent();
 
-        _viewModel = new MainViewModel(new LinuxPlatform(
+        _viewModel = new MainViewModel(HostPlatform.Create(
             new AvaloniaFilePickerService(this),
             () => PreviewImage.InvalidateVisual()));
         DataContext = _viewModel;

@@ -1,6 +1,6 @@
 using Vision.Desktop.Core.Services;
 
-namespace Vision.Desktop.Linux.Services;
+namespace Vision.Desktop.Avalonia.Services;
 
 public static class StartupService
 {

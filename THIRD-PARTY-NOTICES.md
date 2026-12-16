@@ -14,20 +14,23 @@ Vision korzysta z poniższych bibliotek i modeli. Każdy z nich podlega własnej
 | OpenCV | obróbka obrazu i wideo (biblioteka natywna) | Apache-2.0 | https://github.com/opencv/opencv |
 | CommunityToolkit.Mvvm | MVVM | MIT | https://github.com/CommunityToolkit/dotnet |
 
-## Dołączane do aplikacji Linux
+## Dołączane do aplikacji Linux i macOS
 
 | Komponent | Zastosowanie | Licencja | Źródło |
 |---|---|---|---|
-| Avalonia UI | interfejs aplikacji (X11/Wayland przez XWayland) | MIT | https://github.com/AvaloniaUI/Avalonia |
+| Avalonia UI | interfejs aplikacji (X11/Wayland przez XWayland, macOS) | MIT | https://github.com/AvaloniaUI/Avalonia |
 | Inter (Avalonia.Fonts.Inter) | czcionka interfejsu | OFL-1.1 | https://github.com/rsms/inter |
 | Material Design Icons | wektorowe ikony (ścieżki SVG) | Apache-2.0 / Pictogrammers Free License | https://github.com/Templarian/MaterialDesign-SVG |
 | Robust Video Matting (model `rvm_mobilenetv3_fp32.onnx`) | wycinanie osoby z tła | GPL-3.0 | https://github.com/PeterL1n/RobustVideoMatting |
-| ONNX Runtime (CPU / opcjonalnie CUDA) | uruchamianie modeli AI | MIT | https://github.com/microsoft/onnxruntime |
+| Robust Video Matting (model `rvm_mobilenetv3_fp32_coreml.onnx`, wariant o stałych wymiarach dla CoreML) | wycinanie osoby z tła na macOS | GPL-3.0 | https://github.com/PeterL1n/RobustVideoMatting |
+| ONNX Runtime (CPU / opcjonalnie CUDA, CoreML na macOS) | uruchamianie modeli AI | MIT | https://github.com/microsoft/onnxruntime |
 | OpenCvSharp | obróbka obrazu i wideo | Apache-2.0 | https://github.com/shimat/opencvsharp |
-| OpenCV (runtime linux-x64) | obróbka obrazu i wideo (biblioteka natywna) | Apache-2.0 | https://github.com/opencv/opencv |
+| OpenCV (runtime linux-x64 i osx-arm64) | obróbka obrazu i wideo (biblioteka natywna) | Apache-2.0 | https://github.com/opencv/opencv |
 | CommunityToolkit.Mvvm | MVVM | MIT | https://github.com/CommunityToolkit/dotnet |
 
 `v4l2loopback` jest zewnętrznym modułem jądra Linux instalowanym przez użytkownika (GPL-2.0, https://github.com/umlaeute/v4l2loopback) i nie jest dołączony do repozytorium.
+
+OBS Virtual Camera (OBS Studio, GPL-2.0, https://obsproject.com) jest instalowana przez użytkownika na macOS i nie jest dołączona do aplikacji.
 
 ## Dołączane do aplikacji Android
 
@@ -41,4 +44,4 @@ Vision korzysta z poniższych bibliotek i modeli. Każdy z nich podlega własnej
 
 - Softcam zawiera bibliotekę DirectShow Base Classes z Microsoft Windows Samples (licencja MIT).
 - Model Robust Video Matting jest udostępniany na licencji GPL-3.0; z tego powodu cały projekt Vision jest udostępniany na tej samej licencji.
-- Ikony Material Design Icons są używane jako wbudowane ścieżki wektorowe w `src/Vision.Desktop.Linux/Themes/Icons.axaml`.
+- Ikony Material Design Icons są używane jako wbudowane ścieżki wektorowe w `src/Vision.Desktop.Avalonia/Themes/Icons.axaml`.

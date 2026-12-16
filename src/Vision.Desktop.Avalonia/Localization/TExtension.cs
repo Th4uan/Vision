@@ -2,7 +2,7 @@ using Avalonia.Data;
 using Avalonia.Markup.Xaml;
 using Vision.Desktop.Core.Localization;
 
-namespace Vision.Desktop.Linux.Localization;
+namespace Vision.Desktop.Avalonia.Localization;
 
 public sealed class TExtension : MarkupExtension
 {

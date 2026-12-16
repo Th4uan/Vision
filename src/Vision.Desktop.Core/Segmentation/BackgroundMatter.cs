@@ -15,12 +15,15 @@ public sealed class BackgroundMatter : IDisposable
     private readonly float[] _input = new float[3 * Width * Height];
     private readonly byte[] _alpha = new byte[Width * Height];
     private readonly DenseTensor<float> _ratio = new(new[] { DownsampleRatio }, new[] { 1 });
-    private DenseTensor<float> _r1 = EmptyState(), _r2 = EmptyState(), _r3 = EmptyState(), _r4 = EmptyState();
-
+    private readonly bool _takesRatio;
+    private DenseTensor<float> _r1, _r2, _r3, _r4;
 
     public BackgroundMatter(string modelPath, bool useGpu = true)
     {
         (_session, Provider) = CreateSession(modelPath, useGpu);
+        // The fixed-size model used with CoreML has the downsample ratio baked in.
+        _takesRatio = _session.InputMetadata.ContainsKey("downsample_ratio");
+        (_r1, _r2, _r3, _r4) = (EmptyState("r1i"), EmptyState("r2i"), EmptyState("r3i"), EmptyState("r4i"));
     }
 
     public string Provider { get; }
@@ -39,15 +42,16 @@ public sealed class BackgroundMatter : IDisposable
             _input[2 * plane + i] = bgr[p] / 255f;
         }
 
-        var inputs = new[]
+        var inputs = new List<NamedOnnxValue>
         {
             NamedOnnxValue.CreateFromTensor("src", new DenseTensor<float>(_input, new[] { 1, 3, Height, Width })),
             NamedOnnxValue.CreateFromTensor("r1i", _r1),
             NamedOnnxValue.CreateFromTensor("r2i", _r2),
             NamedOnnxValue.CreateFromTensor("r3i", _r3),
             NamedOnnxValue.CreateFromTensor("r4i", _r4),
-            NamedOnnxValue.CreateFromTensor("downsample_ratio", _ratio),
         };
+        if (_takesRatio)
+            inputs.Add(NamedOnnxValue.CreateFromTensor("downsample_ratio", _ratio));
 
         using var results = _session.Run(inputs);
         foreach (var result in results)
@@ -76,11 +80,18 @@ public sealed class BackgroundMatter : IDisposable
 
     private static DenseTensor<float> Clone(Tensor<float> t) => new(t.ToArray(), t.Dimensions.ToArray());
 
-    private static DenseTensor<float> EmptyState() => new(new float[1], new[] { 1, 1, 1, 1 });
+    // The original model expands a 1x1x1x1 state by itself. A model with fixed shapes (the CoreML one)
+    // declares the real size and needs zeros of exactly that size.
+    private DenseTensor<float> EmptyState(string input)
+    {
+        var dimensions = _session.InputMetadata[input].Dimensions;
+        return dimensions.All(d => d > 0)
+            ? new DenseTensor<float>(dimensions)
+            : new DenseTensor<float>(new float[1], new[] { 1, 1, 1, 1 });
+    }
 
     private static (InferenceSession Session, string Provider) CreateSession(string path, bool useGpu)
     {
-        var isWindows = OperatingSystem.IsWindows();
         var selected = MattingProviderSelection.Create(
             useGpu,
             "GPU",
@@ -91,11 +102,29 @@ public sealed class BackgroundMatter : IDisposable
                     EnableMemoryPattern = false,
                     ExecutionMode = ExecutionMode.ORT_SEQUENTIAL,
                 };
-                if (isWindows)
+
+                var model = path;
+                if (OperatingSystem.IsWindows())
+                {
                     options.AppendExecutionProvider_DML(0);
+                }
+                else if (OperatingSystem.IsMacOS())
+                {
+                    // CoreML cannot run a graph with dynamic shapes in one piece, which makes it slower
+                    // than the CPU, so it gets a copy with the sizes baked in.
+                    model = AppPaths.CoreMlMattingModel;
+                    options.AppendExecutionProvider("CoreML", new Dictionary<string, string>
+                    {
+                        ["ModelFormat"] = "MLProgram",
+                        ["MLComputeUnits"] = "CPUAndGPU",
+                    });
+                }
                 else
+                {
                     options.AppendExecutionProvider_CUDA(0);
-                return new InferenceSession(path, options);
+                }
+
+                return new InferenceSession(model, options);
             },
             () => new InferenceSession(path));
         return (selected.Session, selected.Provider);

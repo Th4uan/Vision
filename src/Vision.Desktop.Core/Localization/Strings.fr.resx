@@ -133,10 +133,10 @@
   <data name="Update.ModeOff" xml:space="preserve"><value>Ne pas rechercher de mises à jour</value></data>
   <data name="Settings.Updates" xml:space="preserve"><value>Mises à jour</value></data>
   <data name="Settings.CheckNow" xml:space="preserve"><value>Vérifier maintenant</value></data>
-  <data name="VirtualCam.LinuxMissing" xml:space="preserve"><value>Caméra virtuelle absente — chargez v4l2loopback avec card_label="Vision" (voir README)</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Caméra virtuelle absente — chargez v4l2loopback avec card_label="Vision" (voir README)</value></data>
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Démarrer avec le système</value></data>
-  <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Dans Teams, Zoom, Discord ou OBS, choisissez la caméra virtuelle « Vision » (v4l2loopback).</value></data>
-  <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Pas d’image ? Vérifiez que votre utilisateur est dans le groupe video et qu’une autre application n’utilise pas la caméra.</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Dans Teams, Zoom, Discord ou OBS, choisissez la caméra virtuelle « Vision » (v4l2loopback).</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Pas d’image ? Vérifiez que votre utilisateur est dans le groupe video et qu’une autre application n’utilise pas la caméra.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Déclencher par geste de la main (maintenir ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Signe de paix (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Paume ouverte (🖐️)</value></data>
@@ -170,4 +170,11 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nouvelle version de Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – téléportation depuis n'importe quelle application</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision a été mis à jour vers la version {0}.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>Caméra virtuelle non configurée (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>impossible de démarrer la caméra virtuelle OBS. OBS l'utilise-t-il ?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>pas d'accès à la caméra – vérifiez Réglages Système → Confidentialité et sécurité → Appareil photo</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>Configuration unique : installez OBS Studio, ouvrez-le, démarrez la caméra virtuelle, autorisez l'extension dans Réglages Système, puis quittez OBS. Rouvrez ensuite Vision.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Dans Teams, Zoom ou Discord, choisissez la caméra « OBS Virtual Camera ».</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Pas d'image ? Autorisez Vision dans Réglages Système → Confidentialité et sécurité → Appareil photo.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Ports : 5002 (TCP, vidéo), 5001 (UDP, détection).</value></data>
 </root>

@@ -1,8 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Vision.Desktop.Core.ViewModels"
-        xmlns:loc="using:Vision.Desktop.Linux.Localization"
-        x:Class="Vision.Desktop.Linux.Views.MainWindow"
+        xmlns:loc="using:Vision.Desktop.Avalonia.Localization"
+        x:Class="Vision.Desktop.Avalonia.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="Vision" Width="1100" Height="660"
         MinWidth="860" MinHeight="460"
@@ -371,11 +371,13 @@
                                 <StackPanel>
                                     <TextBlock Text="{loc:T Ui.Help}" Classes="panelTitle" />
                                     <TextBlock Text="{loc:T Help.VirtualCam}" Classes="sectionTitle" Margin="4,0,0,6" />
-                                    <TextBlock Text="{loc:T Help.LinuxVirtualCamPick}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.VirtualCamPick}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.VirtualCamSetup}" Classes="panelText"
+                                               IsVisible="{OnPlatform False, macOS=True}" />
                                     <TextBlock Text="{loc:T Help.VirtualCamOrder}" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.LocalCamera}" Classes="sectionTitle" />
                                     <TextBlock Text="{loc:T Help.LocalCameraOne}" Classes="panelText" />
-                                    <TextBlock Text="{loc:T Help.LinuxLocalCameraPrivacy}" Classes="panelText" />
+                                    <TextBlock Text="{loc:T Help.LocalCameraPrivacy}" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.Phone}" Classes="sectionTitle" />
                                     <TextBlock Text="{loc:T Help.PhoneWifi}" Classes="panelText" />
                                     <TextBlock Text="{loc:T Help.PhonePorts}" Classes="panelText" />

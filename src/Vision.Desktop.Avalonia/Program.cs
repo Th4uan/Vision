@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Media;
 
 using Vision.Desktop.Core;
-using Vision.Desktop.Linux;
+using Vision.Desktop.Avalonia;
 using Vision.Desktop.Core.Diagnostics;
 using Vision.Desktop.Core.Video;
 
@@ -73,6 +73,7 @@ static AppBuilder BuildAvaloniaApp() =>
         {
             FontFallbacks =
             [
+                new FontFallback { FontFamily = new FontFamily("Apple Color Emoji") },
                 new FontFallback { FontFamily = new FontFamily("Noto Color Emoji") },
                 new FontFallback { FontFamily = new FontFamily("Noto Sans Symbols2") },
                 new FontFallback { FontFamily = new FontFamily("DejaVu Sans") },

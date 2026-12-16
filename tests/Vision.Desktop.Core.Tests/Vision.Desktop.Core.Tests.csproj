@@ -7,10 +7,11 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
-    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.24.4" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="$(OnnxRuntimeVersion)" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.14.0.20261127" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
     <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="4.14.0.20261127" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+    <PackageReference Include="OpenCvSharp4.runtime.osx.arm64" Version="4.14.0.20261127" Condition="$([MSBuild]::IsOSPlatform('OSX'))" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
   </ItemGroup>
@@ -26,6 +27,9 @@
 
   <ItemGroup>
     <None Include="..\..\src\Vision.Desktop.Windows\Assets\Models\rvm_mobilenetv3_fp32.onnx" Link="Assets\Models\rvm_mobilenetv3_fp32.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\src\Vision.Desktop.Windows\Assets\Models\rvm_mobilenetv3_fp32_coreml.onnx" Link="Assets\Models\rvm_mobilenetv3_fp32_coreml.onnx">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="..\..\src\Vision.Desktop.Windows\Assets\Models\palm_detection_full_inf_post_192x192.onnx" Link="Assets\Models\palm_detection_full_inf_post_192x192.onnx">

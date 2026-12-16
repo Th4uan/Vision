@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vision.Desktop.Avalonia</RootNamespace>
+    <AssemblyName>Vision</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <UseOnnxCuda Condition="'$(UseOnnxCuda)' == ''">false</UseOnnxCuda>
+  </PropertyGroup>
+
+  <!-- The target OS: an explicit runtime identifier (dotnet publish -r osx-arm64) wins over the host OS. -->
+  <PropertyGroup>
+    <TargetIsMac>false</TargetIsMac>
+    <TargetIsMac Condition="'$(RuntimeIdentifier)' != '' And $(RuntimeIdentifier.StartsWith('osx'))">true</TargetIsMac>
+    <TargetIsMac Condition="'$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">true</TargetIsMac>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="$(OnnxRuntimeVersion)" Condition="'$(UseOnnxCuda)' != 'true'" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu" Version="$(OnnxRuntimeVersion)" Condition="'$(UseOnnxCuda)' == 'true'" />
+    <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="4.14.0.20261127" Condition="'$(TargetIsMac)' != 'true'" />
+    <PackageReference Include="OpenCvSharp4.runtime.osx.arm64" Version="4.14.0.20261127" Condition="'$(TargetIsMac)' == 'true'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vision.Desktop.Core\Vision.Desktop.Core.csproj" />
+    <ProjectReference Include="..\Vision.Protocol\Vision.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\appicon.png" />
+    <None Include="..\Vision.Desktop.Windows\Assets\Backgrounds\black.png" Link="Assets\Backgrounds\black.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Vision.Desktop.Windows\Assets\Models\rvm_mobilenetv3_fp32.onnx" Link="Assets\Models\rvm_mobilenetv3_fp32.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Vision.Desktop.Windows\Assets\Models\rvm_mobilenetv3_fp32_coreml.onnx" Link="Assets\Models\rvm_mobilenetv3_fp32_coreml.onnx" Condition="'$(TargetIsMac)' == 'true'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Vision.Desktop.Windows\Assets\Models\palm_detection_full_inf_post_192x192.onnx" Link="Assets\Models\palm_detection_full_inf_post_192x192.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Vision.Desktop.Windows\Assets\Models\hand_landmark_sparse_Nx3x224x224.onnx" Link="Assets\Models\hand_landmark_sparse_Nx3x224x224.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- macOS only: a small C API over AVFoundation (cameras), CoreMediaIO (OBS virtual camera) and
+       ServiceManagement (open at login). It needs the Xcode Command Line Tools, not full Xcode. -->
+  <PropertyGroup>
+    <NativeLibraryPath>$(MSBuildProjectDirectory)/$(BaseIntermediateOutputPath)libvisionmac.dylib</NativeLibraryPath>
+  </PropertyGroup>
+
+  <Target Name="BuildNativeLibrary" BeforeTargets="AssignTargetPaths"
+          Inputs="Mac\Native\visionmac.m" Outputs="$(NativeLibraryPath)"
+          Condition="'$(TargetIsMac)' == 'true' And $([MSBuild]::IsOSPlatform('OSX'))">
+    <MakeDir Directories="$(BaseIntermediateOutputPath)" />
+    <Exec Command="clang -dynamiclib -arch arm64 -mmacosx-version-min=13.0 -O2 -fobjc-arc -fvisibility=hidden -framework AVFoundation -framework Accelerate -framework Carbon -framework CoreMedia -framework CoreVideo -framework CoreMediaIO -framework Foundation -framework ServiceManagement -install_name @rpath/libvisionmac.dylib &quot;$(MSBuildProjectDirectory)/Mac/Native/visionmac.m&quot; -o &quot;$(NativeLibraryPath)&quot;" />
+  </Target>
+
+  <ItemGroup Condition="'$(TargetIsMac)' == 'true' And $([MSBuild]::IsOSPlatform('OSX'))">
+    <None Include="$(NativeLibraryPath)" Link="libvisionmac.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
