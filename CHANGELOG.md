@@ -11,6 +11,7 @@
 - **New Ranger Teleport colors** - purple, cyan, orange, black, gold, silver and rainbow (the beam cycles through all colors while it flies), 13 colors in total.
 - **Kawarimi no Jutsu: realistic log** - the log now stands upright and rises from the ground in the smoke. It has rough bark with deep fissures, knots, lichen and moss at the base, a sawn top with growth rings, heartwood and drying cracks, and a soft shadow on the ground.
 - **BAMF!, redone** - you darken and shrink for a split second, then burst into a cloud of thick, billowing smoke with a short glow inside. The smoke swirls, drifts up and breaks apart into wisps instead of just fading. New smoke colors: purple (classic), red, black, blue, green and white.
+- **Sling Ring, redone** - when you leave, a portal slowly opens behind you and shows another place: mountains, desert, sea, a city at night or space (pick one in the Special effects panel). You fade away into it and the portal closes. When you come back, you appear inside the portal as it grows, standing in that other place, and then the portal dissolves around you.
 - **Kamui: no second silhouette** - your mirrored copy no longer shows up in one of the swirl's spiral arms; you disappear only into the vortex.
 - **Fill the silhouette** - fills holes in the person mask, so dark clothes or a poorly lit body no longer turn see-through (on by default, adjustable in the Background panel).
 

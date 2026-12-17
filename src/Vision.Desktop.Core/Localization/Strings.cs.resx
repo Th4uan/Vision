@@ -236,4 +236,10 @@
   <data name="Color.Orange" xml:space="preserve"><value>Oranžová</value></data>
   <data name="Color.Black" xml:space="preserve"><value>Černá</value></data>
   <data name="Ui.SmokeColor" xml:space="preserve"><value>Barva kouře</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Pohled do portálu</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Hory</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Poušť</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>Moře</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Noční město</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Vesmír</value></data>
 </root>

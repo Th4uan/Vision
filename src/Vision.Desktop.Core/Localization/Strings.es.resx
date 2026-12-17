@@ -236,4 +236,10 @@
   <data name="Color.Orange" xml:space="preserve"><value>Naranja</value></data>
   <data name="Color.Black" xml:space="preserve"><value>Negro</value></data>
   <data name="Ui.SmokeColor" xml:space="preserve"><value>Color del humo</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Vista del portal</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Montañas</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Desierto</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>Mar</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Ciudad de noche</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Espacio</value></data>
 </root>

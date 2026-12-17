@@ -236,4 +236,10 @@
   <data name="Color.Orange" xml:space="preserve"><value>Turuncu</value></data>
   <data name="Color.Black" xml:space="preserve"><value>Siyah</value></data>
   <data name="Ui.SmokeColor" xml:space="preserve"><value>Duman rengi</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Portal manzarası</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Dağlar</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Çöl</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>Deniz</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Gece şehri</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Uzay</value></data>
 </root>

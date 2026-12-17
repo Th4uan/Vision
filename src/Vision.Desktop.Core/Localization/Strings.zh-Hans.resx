@@ -236,4 +236,10 @@
   <data name="Color.Orange" xml:space="preserve"><value>橙色</value></data>
   <data name="Color.Black" xml:space="preserve"><value>黑色</value></data>
   <data name="Ui.SmokeColor" xml:space="preserve"><value>烟雾颜色</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>传送门景色</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>山脉</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>沙漠</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>大海</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>夜城</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>太空</value></data>
 </root>

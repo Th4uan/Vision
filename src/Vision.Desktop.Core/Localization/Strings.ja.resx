@@ -236,4 +236,10 @@
   <data name="Color.Orange" xml:space="preserve"><value>オレンジ</value></data>
   <data name="Color.Black" xml:space="preserve"><value>ブラック</value></data>
   <data name="Ui.SmokeColor" xml:space="preserve"><value>煙の色</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>ポータルの景色</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>山</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>砂漠</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>海</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>夜の街</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>宇宙</value></data>
 </root>
