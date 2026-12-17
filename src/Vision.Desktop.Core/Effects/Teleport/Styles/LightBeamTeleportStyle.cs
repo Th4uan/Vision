@@ -32,7 +32,7 @@ public sealed record BeamColor(string Id, string NameKey, Scalar Bgr, bool IsRai
     }
 }
 
-public sealed class LightBeamTeleportStyle : ITeleportStyle
+public sealed class LightBeamTeleportStyle : IColoredTeleportStyle
 {
     private const double Duration = 1.0;
     private const float TintEnd = 0.3f;
@@ -52,7 +52,7 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
     private const int H = OutputFormat.Height;
     private const int GlowScale = 4;
 
-    public static IReadOnlyList<BeamColor> Colors { get; } =
+    public static IReadOnlyList<BeamColor> Palette { get; } =
     [
         new("red", "Color.Red", new Scalar(40, 40, 235)),
         new("blue", "Color.Blue", new Scalar(235, 120, 30)),
@@ -80,7 +80,7 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
     private readonly Mat _glowSmall = new(H / GlowScale, W / GlowScale, MatType.CV_8UC3, Scalar.All(0));
     private readonly Mat _glow = new();
     private readonly Mat _core = new(H, W, MatType.CV_8UC3, Scalar.All(0));
-    private volatile BeamColor _color = Colors[0];
+    private volatile BeamColor _color = Palette[0];
     private volatile bool _needsMeasure = true;
     private float _centerX = W / 2f;
     private float _top = H * 0.2f;
@@ -91,6 +91,9 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
     public string Name => Loc.T("Style.Beam");
     public string Glyph => "✨";
     public double DurationSeconds => Duration;
+
+    public string ColorTitleKey => "Ui.BeamColor";
+    public IReadOnlyList<BeamColor> Colors => Palette;
 
     public BeamColor Color
     {

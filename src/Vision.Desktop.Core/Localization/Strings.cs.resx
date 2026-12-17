@@ -235,4 +235,5 @@
   <data name="Color.Cyan" xml:space="preserve"><value>Tyrkysová</value></data>
   <data name="Color.Orange" xml:space="preserve"><value>Oranžová</value></data>
   <data name="Color.Black" xml:space="preserve"><value>Černá</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>Barva kouře</value></data>
 </root>

@@ -38,7 +38,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Ranger Teleport (13 kolorów promienia, w tym tęczowy) | Power Rangers |
 | Kawarimi no Jutsu | Naruto |
 | Kamui | Naruto |
-| BAMF! | X-Men |
+| BAMF! (6 kolorów dymu) | X-Men |
 | Hiraishin no Jutsu | Naruto |
 | Sling Ring | Doctor Strange |
 | Shunshin no Jutsu | Naruto |
@@ -118,7 +118,7 @@ Po stronie komputera:
 
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds` na Windows, `~/.config/Vision/Backgrounds` na Linuksie albo `~/Library/Application Support/Vision/Backgrounds` na macOS. **Kolor jednolity** zastępuje tło zielonym, niebieskim lub purpurowym dla OBS, **Wygładzanie krawędzi** zmiękcza krawędzie sylwetki, a **Wypełnienie sylwetki** sprawia, że ciemne ubranie nie robi się półprzezroczyste.
-- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
+- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport albo kolor dymu dla BAMF!). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
 - **Telefon** - parowanie (kod QR i PIN), sparowane telefony, połączenie USB oraz bateria i temperatura telefonu.
 - **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje (Windows).
 - Przycisk **słońce / księżyc** na lewym pasku przełącza motyw jasny i ciemny. Dopóki go nie użyjesz, Vision korzysta z motywu systemu.

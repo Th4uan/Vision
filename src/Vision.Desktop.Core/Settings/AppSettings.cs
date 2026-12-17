@@ -11,6 +11,8 @@ public sealed class AppSettings
 
     public string? TeleportColor { get; set; }
 
+    public Dictionary<string, string> TeleportColors { get; set; } = new();
+
     public bool GestureTeleportEnabled { get; set; }
 
     public int TeleportGesture { get; set; }

@@ -38,7 +38,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Ranger Teleport (13 beam colors, including rainbow) | Power Rangers |
 | Kawarimi no Jutsu | Naruto |
 | Kamui | Naruto |
-| BAMF! | X-Men |
+| BAMF! (6 smoke colors) | X-Men |
 | Hiraishin no Jutsu | Naruto |
 | Sling Ring | Doctor Strange |
 | Shunshin no Jutsu | Naruto |
@@ -118,7 +118,7 @@ On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS. **Solid color** replaces the background with green, blue or magenta for OBS, **Edge smoothing** softens the edges of the person and **Fill the silhouette** stops dark clothes from turning see-through.
-- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
+- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport or the smoke color for BAMF!). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
 - **Phone** - pairing (QR code and PIN), paired phones, the USB connection and the phone's battery and temperature.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
 - The **sun / moon** button on the left bar switches between the light and dark theme. Until you use it, Vision follows the system theme.

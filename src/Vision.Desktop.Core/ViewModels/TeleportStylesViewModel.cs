@@ -44,15 +44,22 @@ public sealed partial class TeleportStylesViewModel(
     AppSettings settings,
     Func<byte, byte, byte, object> createBrush) : ObservableObject
 {
-    private readonly LightBeamTeleportStyle? _beam = teleport.Styles.OfType<LightBeamTeleportStyle>().FirstOrDefault();
+    private readonly Dictionary<string, IReadOnlyList<TeleportColorItem>> _colors = teleport.Styles
+        .OfType<IColoredTeleportStyle>()
+        .ToDictionary(
+            s => s.Id,
+            s => (IReadOnlyList<TeleportColorItem>)s.Colors
+                .Select(c => new TeleportColorItem(c, createBrush((byte)c.Bgr.Val2, (byte)c.Bgr.Val1, (byte)c.Bgr.Val0)))
+                .ToList());
+
+    private IColoredTeleportStyle? _colored;
 
     public IReadOnlyList<TeleportStyleItem> Items { get; } =
         teleport.Styles.Select(s => new TeleportStyleItem(s)).ToList();
 
-    public IReadOnlyList<TeleportColorItem> Colors { get; } =
-        LightBeamTeleportStyle.Colors
-            .Select(c => new TeleportColorItem(c, createBrush((byte)c.Bgr.Val2, (byte)c.Bgr.Val1, (byte)c.Bgr.Val0)))
-            .ToList();
+    public IReadOnlyList<TeleportColorItem> Colors => _colored is null ? [] : _colors[_colored.Id];
+
+    public string ColorTitle => Loc.T(_colored?.ColorTitleKey ?? "Ui.BeamColor");
 
     public TeleportStyleItem? SelectedItem
     {
@@ -61,10 +68,15 @@ public sealed partial class TeleportStylesViewModel(
         {
             if (!SetProperty(ref field, value) || value is null) return;
 
-            teleport.Style = teleport.Styles.First(s => s.Id == value.Id);
+            var style = teleport.Styles.First(s => s.Id == value.Id);
+            teleport.Style = style;
+            _colored = style as IColoredTeleportStyle;
             settings.TeleportStyle = value.Id;
             settings.Save();
+            OnPropertyChanged(nameof(Colors));
+            OnPropertyChanged(nameof(ColorTitle));
             OnPropertyChanged(nameof(HasColors));
+            SelectedColor = _colored is null ? null : Colors.FirstOrDefault(c => c.Color.Id == _colored.Color.Id) ?? Colors[0];
         }
     }
 
@@ -73,20 +85,29 @@ public sealed partial class TeleportStylesViewModel(
         get;
         set
         {
-            if (!SetProperty(ref field, value) || value is null) return;
+            if (!SetProperty(ref field, value) || value is null || _colored is null) return;
 
-            if (_beam is not null)
-                _beam.Color = value.Color;
-            settings.TeleportColor = value.Color.Id;
+            _colored.Color = value.Color;
+            settings.TeleportColors[_colored.Id] = value.Color.Id;
+            if (_colored is LightBeamTeleportStyle)
+                settings.TeleportColor = value.Color.Id;
             settings.Save();
         }
     }
 
-    public bool HasColors => _beam is not null && SelectedItem?.Id == _beam.Id;
+    public bool HasColors => _colored is not null;
 
     public void Load()
     {
+        settings.TeleportColors ??= new();
+        foreach (var style in teleport.Styles.OfType<IColoredTeleportStyle>())
+        {
+            var id = settings.TeleportColors.GetValueOrDefault(style.Id)
+                ?? (style is LightBeamTeleportStyle ? settings.TeleportColor : null);
+            style.Color = style.Colors.FirstOrDefault(c => c.Id == id) ?? style.Colors[0];
+        }
+
+        Loc.LanguageChanged += () => OnPropertyChanged(nameof(ColorTitle));
         SelectedItem = Items.FirstOrDefault(i => i.Id == settings.TeleportStyle) ?? Items[0];
-        SelectedColor = Colors.FirstOrDefault(c => c.Color.Id == settings.TeleportColor) ?? Colors[0];
     }
 }

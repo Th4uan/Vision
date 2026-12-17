@@ -399,7 +399,7 @@
                                     </ListBox.ItemTemplate>
                                 </ListBox>
                                 <StackPanel Grid.Row="4" IsVisible="{Binding TeleportStyles.HasColors}">
-                                    <TextBlock Text="{loc:T Ui.BeamColor}" Classes="sectionTitle" />
+                                    <TextBlock Text="{Binding TeleportStyles.ColorTitle}" Classes="sectionTitle" />
                                     <ListBox Classes="tiles"
                                              ItemsSource="{Binding TeleportStyles.Colors}"
                                              SelectedItem="{Binding TeleportStyles.SelectedColor, Mode=TwoWay}"

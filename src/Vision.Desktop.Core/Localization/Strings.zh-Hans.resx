@@ -235,4 +235,5 @@
   <data name="Color.Cyan" xml:space="preserve"><value>青色</value></data>
   <data name="Color.Orange" xml:space="preserve"><value>橙色</value></data>
   <data name="Color.Black" xml:space="preserve"><value>黑色</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>烟雾颜色</value></data>
 </root>

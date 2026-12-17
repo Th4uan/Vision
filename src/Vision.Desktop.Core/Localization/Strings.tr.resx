@@ -235,4 +235,5 @@
   <data name="Color.Cyan" xml:space="preserve"><value>Camgöbeği</value></data>
   <data name="Color.Orange" xml:space="preserve"><value>Turuncu</value></data>
   <data name="Color.Black" xml:space="preserve"><value>Siyah</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>Duman rengi</value></data>
 </root>

@@ -377,7 +377,7 @@
 
                         <StackPanel DockPanel.Dock="Bottom"
                                     Visibility="{Binding TeleportStyles.HasColors, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock Text="{loc:T Ui.BeamColor}" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{Binding TeleportStyles.ColorTitle}" Style="{StaticResource SectionTitle}" />
                             <ListBox ItemsSource="{Binding TeleportStyles.Colors}"
                                      SelectedItem="{Binding TeleportStyles.SelectedColor}"
                                      Background="Transparent" BorderThickness="0"
