@@ -6,6 +6,7 @@
 
 - **Solid color background** - a new background tile that leaves only you in the picture on a green, blue or magenta background. In OBS, add a Chroma Key filter to the camera and you appear over your game or scene.
 - **Edge smoothing** - a slider in the Background panel that softens the edges of the person mask and reduces flicker.
+- **Jack Out, redone** - green code takes you over patch by patch, generally from head to toe but unevenly, so one side of you can already be code while the other is still real. The code is built from your own picture (your face and clothes show in the brightness of the characters). Once you are fully covered, it falls apart into dense digital rain. When you come back, the rain forms your code figure and you "render" back the same uneven way, from the top down.
 - **Fill the silhouette** - fills holes in the person mask, so dark clothes or a poorly lit body no longer turn see-through (on by default, adjustable in the Background panel).
 
 ### Windows
