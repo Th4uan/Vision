@@ -12,11 +12,15 @@ public static class AppPaths
 
     public static string HandLandmarkModel => Path.Combine(Assets, "Models", "hand_landmark_sparse_Nx3x224x224.onnx");
 
+    public static string FaceModel => Path.Combine(Assets, "Models", "face_detection_yunet_2023mar.onnx");
+
     public static string BuiltInBackgrounds => Path.Combine(Assets, "Backgrounds");
 
     public static string UserData => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Vision");
 
     public static string UserBackgrounds => Path.Combine(UserData, "Backgrounds");
+
+    public static string Rooms => Path.Combine(UserData, "Rooms");
 
     public static string SettingsFile => Path.Combine(UserData, "settings.json");
 }

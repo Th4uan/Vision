@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Spouštění...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleport ve zvoleném stylu (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Pro teleport zvolte vlastní pozadí</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>Pro teleport bez pozadí zachyťte prázdnou místnost</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Obraz se od zachycení prázdné místnosti změnil – zachyťte ji znovu</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Automatické spuštění nelze změnit: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Grafická karta (doporučeno)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
@@ -62,6 +63,8 @@
   <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
   <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
   <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Color.Red" xml:space="preserve"><value>Červená</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>Modrá</value></data>
   <data name="Color.Green" xml:space="preserve"><value>Zelená</value></data>
@@ -80,7 +83,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Obnovit obraz</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleport (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Přidat pozadí...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastním pozadím. Zkratka: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastním pozadím nebo se zachycenou prázdnou místností. Zkratka: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirováno: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Barva paprsku</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHubu</value></data>
@@ -137,6 +140,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Spouštět se systémem</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>V Teams, Zoomu, Discordu nebo OBS vyberte virtuální kameru „Vision“ (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Žádný obraz? Zkontrolujte, že je uživatel ve skupině video a kameru nepoužívá jiná aplikace.</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>Chybí virtuální kamera — nainstalujte OBS Studio, jednou v něm spusťte virtuální kameru a pak Vision restartujte (viz README)</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>V Zoomu, Teams, Discordu nebo FaceTime zvolte kameru „OBS Virtual Camera“. Samotné OBS nemusí být otevřené.</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>Žádný obraz? Povolte aplikaci Vision v Nastavení systému → Soukromí a zabezpečení → Kamera.</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>Telefon se připojuje přes TCP port {0} (vyhledávání používá UDP 5001). Port 5000 v macOS používá Přijímač AirPlay, proto Vision zvolí další volný port.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Spustit gestem ruky (podržte ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Gesto míru (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otevřená dlaň (🖐️)</value></data>
@@ -170,4 +177,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nová verze Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleport z libovolné aplikace</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision byl aktualizován na verzi {0}.</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Zachytit prázdnou místnost</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Odejděte ze záběru… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Prázdná místnost zachycena – teleport teď funguje i bez pozadí</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Prázdnou místnost nelze zachytit – zdroj videa neposílá obraz</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Prázdnou místnost nelze uložit: {0}</value></data>
 </root>

@@ -7,7 +7,7 @@
 
 **English** | [Polski](README.pl.md)
 
-Turn your Android phone - or any webcam - into a smarter camera for your Windows or Linux PC (Linux support is experimental), with custom backgrounds and 13 teleport effects.
+Turn your Android phone - or any webcam - into a smarter camera for your Windows or Linux PC (Linux support is experimental), with custom backgrounds and 15 teleport effects.
 
 Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam" on Windows, a `v4l2loopback` camera named "Vision" on Linux) in Teams, Zoom, Discord, OBS, or any browser.
 
@@ -18,7 +18,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Automatic connection** - your phone discovers your computer on the local network, no IP address needed.
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
-- **Teleportation** - disappear and reappear with one of 13 effects inspired by anime, comics and films (press **T**).
+- **Teleportation** - disappear and reappear with one of 15 effects inspired by anime, comics and films (press **T**).
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
 - **11 languages** - Polish, English, French, German, Spanish, Portuguese, Italian, Czech, Turkish, Japanese and Simplified Chinese, switchable without restarting.
@@ -40,6 +40,8 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Mjölnir | Thor |
 | Speed Force | The Flash |
 | Jack Out | The Matrix |
+| Rinnegan | Naruto |
+| Izanagi | Naruto |
 
 ## Requirements
 
@@ -98,7 +100,7 @@ On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux.
-- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
+- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it. With a custom background you vanish into it; with **No background** or **Blur**, click **Capture empty room** there first and step out of the frame during the 3-second countdown: Vision keeps that picture of the room per video source (in the `Rooms` folder next to the settings) and shows it, blurred for **Blur**, where you were. The background removal model only runs during the effect with **No background**. Capture the room again after rotating, mirroring or reframing the picture. You can also turn on **Trigger with hand gesture** there and choose the gesture.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready, missing or has an error (Windows also shows when it is in use).
 
@@ -114,11 +116,11 @@ The Linux desktop host is a first-class Avalonia UI application sharing the port
 
 What differs from Windows:
 
-- **UI shell**: Avalonia 11 (`src/Vision.Desktop.Linux`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
-- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 13 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
+- **UI shell**: Avalonia 11 (shared UI in `src/Vision.Desktop.Avalonia`, Linux head in `src/Vision.Desktop.Linux`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
+- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 15 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
 - **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720, 30 fps) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
 - **Local cameras**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` with enumeration from `/sys/class/video4linux`, excluding the virtual "Vision" device and Softcam nodes as well as metadata nodes (`index != 0`). OpenCV returns BGR24, which the pipeline consumes through `FramePipeline.SubmitBgr`.
-- **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line reports the active provider (`CUDA` or `CPU`, `DirectML` on Windows).
+- **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line shows which one is active (`GPU` or `CPU`).
 - **Start with system**: writes `~/.config/autostart/vision.desktop` (XDG autostart) with `Exec` pointing at the running app, instead of the Windows `HKCU\...\Run` registry key.
 - **Settings and backgrounds**: `~/.config/Vision/settings.json` and `~/.config/Vision/Backgrounds` (via `SpecialFolder.ApplicationData`).
 - **Firewall**: open TCP 5000 (frames) and UDP 5001 (discovery) through ufw or firewalld; Windows installer does this automatically.
@@ -142,15 +144,20 @@ Optional CUDA matting build (uses `Microsoft.ML.OnnxRuntime.Gpu` instead of the 
 dotnet build src/Vision.Desktop.Linux/Vision.Desktop.Linux.csproj -p:UseOnnxCuda=true
 ```
 
-If CUDA is unavailable at runtime, Vision logs the active provider as `CPU` in the status line and keeps working.
+If CUDA is unavailable at runtime, Vision shows `CPU` in the status line and keeps working.
 
-Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, sends a JPEG using the same `FrameWriter` protocol as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes a 1280x720 PNG:
+Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, sends a JPEG using the same `FrameWriter` protocol as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes 1280x720 PNGs: the given path halfway through the teleport, plus `-idle` and `-hidden` siblings from before it and while you are gone. `--background none --room <image>` checks **No background**: idle frames pass through untouched (the output reports whether matting ran while idle) and the teleport shows the given empty room image:
 
 ```bash
 # any test image works; --background is optional (defaults to the built-in black background)
 dotnet run --project src/Vision.Desktop.Linux -- \
   --headless-verify /tmp/test.jpg /tmp/vision-out.png \
   --background /tmp/background.png --teleport blink
+
+# No background, teleporting over a picture of the empty room
+dotnet run --project src/Vision.Desktop.Linux -- \
+  --headless-verify /tmp/test.jpg /tmp/vision-none.png \
+  --background none --room /tmp/room.png
 ```
 
 Add `--gpu` to exercise the GPU/CPU fallback path. A synthetic JPEG and background can be created with ffmpeg:
@@ -233,6 +240,50 @@ sudo firewall-cmd --permanent --add-port=5000/tcp
 sudo firewall-cmd --permanent --add-port=5001/udp
 sudo firewall-cmd --reload
 sudo firewall-cmd --list-ports
+```
+
+## macOS port (experimental)
+
+> **Experimental:** Apple silicon (arm64), macOS 13 or newer. The app is ad-hoc signed, not notarized.
+
+The macOS head (`src/Vision.Desktop.MacOS`) runs the same Avalonia UI as Linux, with AVFoundation cameras, a Carbon ⌃⌥⇧T global shortcut and a per-user LaunchAgent for **Start with system** (`src/Vision.Desktop.MacOS.Platform`).
+
+- **Virtual camera**: Vision pushes its output into the sink stream of a CoreMediaIO camera extension. Its own extension ("Vision", `native/macos`) can only be activated from an app signed with a paid Apple Developer account, so in practice Vision uses **OBS Virtual Camera**: install [OBS Studio](https://obsproject.com), click **Start Virtual Camera** once so macOS activates its extension, then quit OBS. Vision looks for the camera only at startup, so restart Vision after installing OBS and starting its virtual camera. In Zoom, Teams, Discord or FaceTime choose "OBS Virtual Camera".
+- **Phone port**: the AirPlay Receiver holds TCP 5000, so Vision listens on the next free port (usually TCP 5001; TCP and UDP ports are separate, so it does not clash with discovery) and announces it through discovery on UDP 5001; the status bar shows the port. On macOS 15 the first discovery from the phone asks for **Local Network** access.
+- **Permissions**: the computer camera needs System Settings → Privacy & Security → **Camera**. macOS ties these grants (Camera and Local Network) to the app's code signature, and an ad-hoc signature changes with every build, so each rebuilt Vision.app asks again.
+- **Settings and backgrounds**: `~/Library/Application Support/Vision`.
+
+Build, test and run from source (.NET 10 SDK and the Command Line Tools, no Xcode needed):
+
+```bash
+dotnet build Vision.MacOS.slnx
+dotnet test Vision.MacOS.slnx
+dotnet run --project src/Vision.Desktop.MacOS
+```
+
+Build the app bundle (optionally a disk image) into `artifacts/macos/`:
+
+```bash
+bash scripts/macos/build-app.sh          # artifacts/macos/Vision.app
+bash scripts/macos/build-app.sh --dmg    # also artifacts/macos/Vision-<version>-arm64.dmg
+```
+
+To share the app as a zip, create it with `ditto`, which keeps the code signature that lives in extended attributes of the non-Mach-O files in `Contents/MacOS`. A plain `zip` drops those attributes and the unpacked app reports "Vision is damaged":
+
+```bash
+ditto -c -k --keepParent artifacts/macos/Vision.app Vision-arm64.zip
+```
+
+A copy of Vision.app that was downloaded (or copied from the DMG on another Mac) is quarantined, and Gatekeeper refuses ad-hoc signed apps ("Vision is damaged" or "cannot be verified"). Remove the quarantine flag after copying it to Applications:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Vision.app
+```
+
+Test without a phone: `Vision.TestSender` takes the port as an optional third argument.
+
+```bash
+dotnet run --project tools/Vision.TestSender -- 127.0.0.1 /path/to/image.jpg <port shown in the status bar>
 ```
 
 ## Troubleshooting
@@ -341,13 +392,19 @@ src/
   Vision.Protocol/        shared protocol for phone and computer (frames, discovery, ports)
   Vision.Desktop.Core/    portable pipeline for desktop hosts (networking, video, effects, backgrounds, matting, localization, settings, Linux V4L2/V4L2loopback helpers)
   Vision.Desktop.Windows/ Windows application (WPF, MVVM): WinRT cameras, DirectShow softcam, DirectML matting
-  Vision.Desktop.Linux/   Linux application (Avalonia, MVVM): V4L2 cameras, v4l2loopback softcam, XDG autostart
+  Vision.Desktop.Avalonia/ shared Avalonia UI for the Linux and macOS hosts (main window, themes, tray, preview)
+  Vision.Desktop.Linux/   Linux application head: V4L2 cameras, v4l2loopback softcam, X11 hotkey, XDG autostart
+  Vision.Desktop.MacOS/   macOS application head (composition root, Vision.app via scripts/macos/build-app.sh)
+  Vision.Desktop.MacOS.Platform/ macOS services: AVFoundation cameras, CoreMediaIO virtual camera sink, Carbon hotkey, LaunchAgent
   Vision.Mobile/          Android application (.NET MAUI, CameraX): camera capture and video streaming
 tests/                    unit tests (protocol and desktop core/headless pipeline)
 tools/                    developer tools (e.g. Vision.TestSender: sends test video without a phone)
 third_party/              third-party libraries bundled with the Windows application
 installer/                Windows installer script
 scripts/linux/            Linux setup helpers (v4l2loopback, firewall)
+scripts/macos/            macOS app bundle and disk image build
+packaging/                Linux AppImage and macOS bundle metadata (Info.plist, entitlements)
+native/macos/             Vision CoreMediaIO camera extension (needs a paid Apple Developer account to activate)
 ```
 
 ### How it works

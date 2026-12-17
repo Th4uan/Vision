@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>正在启动...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>使用所选样式传送 (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>请选择自定义背景以使用传送</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>拍摄空房间后，即可在无背景时传送</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>拍摄空房间后画面已改变，请重新拍摄</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>无法更改开机自启: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>显卡 (推荐)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>处理器 (CPU)</value></data>
@@ -62,6 +63,8 @@
   <data name="Style.Lightning" xml:space="preserve"><value>雷神之锤</value></data>
   <data name="Style.Speed" xml:space="preserve"><value>神速力</value></data>
   <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>轮回眼</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>伊邪那岐</value></data>
   <data name="Color.Red" xml:space="preserve"><value>红色</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>蓝色</value></data>
   <data name="Color.Green" xml:space="preserve"><value>绿色</value></data>
@@ -80,7 +83,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>重置画面</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>传送 (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>添加背景...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需配合自定义背景使用。快捷键: T。</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需配合自定义背景或已拍摄的空房间使用。快捷键: T。</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>灵感来源: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光束颜色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub 项目</value></data>
@@ -137,6 +140,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>随系统启动</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中选择“Vision”虚拟摄像头（v4l2loopback）。</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>没有画面？请确认当前用户在 video 组中，并且没有其他应用正在使用该摄像头。</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>缺少虚拟摄像头 — 请安装 OBS Studio 并启动一次其虚拟摄像头，然后重新启动 Vision（参见 README）</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>在 Zoom、Teams、Discord 或 FaceTime 中选择“OBS Virtual Camera”摄像头。无需保持 OBS 打开。</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>没有画面？请在“系统设置 → 隐私与安全性 → 摄像头”中允许 Vision 访问。</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>手机通过 TCP 端口 {0} 连接（发现使用 UDP 5001）。在 macOS 上，端口 5000 被“隔空播放接收器”占用，因此 Vision 会选择下一个空闲端口。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>使用手势触发（保持约 0.5 秒）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>剪刀手 (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>张开手掌 (🖐️)</value></data>
@@ -170,4 +177,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision 新版本</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – 在任意应用中传送</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision 已更新到 {0} 版本。</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>拍摄空房间</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>请离开画面… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>已拍摄空房间，现在无需背景也能传送</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>无法拍摄空房间：视频源没有画面</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>无法保存空房间: {0}</value></data>
 </root>

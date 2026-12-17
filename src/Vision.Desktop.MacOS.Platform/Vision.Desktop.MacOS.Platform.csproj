@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    macOS infrastructure for the Vision desktop app: AVFoundation camera enumeration,
+    CoreMediaIO virtual camera sink, Carbon global hotkey and LaunchAgent autostart.
+    Free of UI-framework dependencies so it can be unit tested on its own.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Vision.Desktop.MacOS.Platform</RootNamespace>
+    <AssemblyName>Vision.Desktop.MacOS.Platform</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vision.Desktop.Core\Vision.Desktop.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vision.Desktop.MacOS.Platform.Tests" />
+  </ItemGroup>
+
+</Project>

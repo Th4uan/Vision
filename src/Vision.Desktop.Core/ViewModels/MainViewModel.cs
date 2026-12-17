@@ -10,6 +10,7 @@ using Vision.Desktop.Core.Gestures;
 using Vision.Desktop.Core.Localization;
 using Vision.Desktop.Core.Networking;
 using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Core.Rooms;
 using Vision.Desktop.Core.Settings;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.Video;
@@ -25,8 +26,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private readonly IDesktopPlatform _platform;
     private readonly AppSettings _settings = AppSettings.Load();
-    private readonly FrameReceiver _receiver = new(Ports.Frames);
-    private readonly DiscoveryResponder _discovery = new(Ports.Frames);
+    private readonly FrameReceiver _receiver;
+    private readonly DiscoveryResponder _discovery = new();
     private readonly FramePipeline _pipeline = new();
     private readonly GestureTeleportService _gestures = new();
     private readonly SemaphoreSlim _switchLock = new(1, 1);
@@ -51,6 +52,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel(IDesktopPlatform platform)
     {
         _platform = platform;
+        _receiver = new FrameReceiver(Ports.Frames, platform.FallBackToFreeFramesPort);
         _statsTimer = new Timer(_ => _platform.Post(OnStatsTick));
 
         Status = Loc.T("App.Starting");
@@ -65,9 +67,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Backgrounds.StatusChanged += s => _platform.Post(() => Status = s);
         Backgrounds.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(BackgroundsViewModel.IsActive))
-                OnBackgroundActiveChanged();
+            if (e.PropertyName == nameof(BackgroundsViewModel.TeleportAvailability))
+                OnTeleportAvailabilityChanged();
         };
+
+        Room = new RoomViewModel(_pipeline, new RoomSnapshotStore());
+        Room.StatusChanged += s => _platform.Post(() => Status = s);
+        _pipeline.RoomStateChanged += () => _platform.Post(() => _ = Backgrounds.ApplyRoomAsync());
 
         TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings, platform.CreateColorBrush);
 
@@ -118,6 +124,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public TeleportStylesViewModel TeleportStyles { get; }
 
+    public RoomViewModel Room { get; }
+
     public object Preview => _platform.Preview.Image;
 
     [ObservableProperty]
@@ -165,9 +173,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public bool IsSourceConnected => _source.IsPhone ? _phoneConnected : _cameraRunning;
 
-    public string TeleportHint => CanTeleport()
-        ? Loc.T("Teleport.HintReady")
-        : Loc.T("Teleport.HintNeedsBackground");
+    public string TeleportHint => Loc.T(Backgrounds.TeleportAvailability switch
+    {
+        TeleportAvailability.Ready => "Teleport.HintReady",
+        TeleportAvailability.LoadingModel => "Backgrounds.LoadingModel",
+        TeleportAvailability.NeedsRoom => "Teleport.HintCaptureRoom",
+        _ => "Teleport.HintRecapture",
+    });
 
     public string VersionNumber { get; } = Assembly.GetEntryAssembly()?
         .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? string.Empty;
@@ -256,6 +268,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public string TeleportHotkeyText => _platform.TeleportHotkeyText;
 
     public string GlobalTeleportHelp => Loc.T("Help.GlobalTeleport", _platform.TeleportHotkeyText);
+
+    /// <summary>
+    /// The TCP port the phone sends frames to. Differs from <see cref="Ports.Frames"/> only when the platform
+    /// falls back to a free port; updated once the receiver has started.
+    /// </summary>
+    public int FramesPort { get; private set; } = Ports.Frames;
 
     public void ReportHotkeyFailed() => Status = Loc.T("Hotkey.Failed", _platform.TeleportHotkeyText);
 
@@ -418,7 +436,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
         CheckUpdated();
         StartVirtualCamera();
         _receiver.Start();
-        _discovery.Start();
+        _discovery.Start(_receiver.Port);
+        FramesPort = _receiver.Port;
+        OnPropertyChanged(nameof(FramesPort));
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
         TeleportStyles.Load();
@@ -494,7 +514,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand(CanExecute = nameof(CanTeleport))]
     private void Teleport() => _pipeline.Teleport.Toggle();
 
-    private bool CanTeleport() => Backgrounds.IsActive;
+    private bool CanTeleport() => Backgrounds.TeleportAvailability == TeleportAvailability.Ready;
 
     private void CheckUpdated()
     {
@@ -542,13 +562,14 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private bool DefaultMirror(VideoSourceItem source) => source.IsPhone ? _settings.MirrorPhone : _settings.MirrorCameras;
 
-    private void OnBackgroundActiveChanged()
+    private void OnTeleportAvailabilityChanged()
     {
         TeleportCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(TeleportHint));
 
-        _gestures.CanTrigger = Backgrounds.IsActive;
-        if (Backgrounds.IsActive)
+        bool canTeleport = CanTeleport();
+        _gestures.CanTrigger = canTeleport;
+        if (canTeleport)
             _ = _gestures.EnsureLoadedAsync();
         else
             _gestures.ResetTracking();
@@ -558,6 +579,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         VirtualCameraStatus = _virtualCameraText();
         OnPropertyChanged(nameof(TeleportHint));
+        Room.RefreshLanguage();
         OnPropertyChanged(nameof(GlobalTeleportHotkeyLabel));
         OnPropertyChanged(nameof(GlobalTeleportHelp));
         OnPropertyChanged(nameof(UpdatedText));
@@ -631,6 +653,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             ClearOutput();
             _pipeline.ResetRotation();
             _pipeline.SetMirror(DefaultMirror(item));
+            Room.Load(item.Id);
 
             if (item.IsPhone)
             {

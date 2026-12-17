@@ -2,7 +2,7 @@
 
 [English](README.md) | **Polski**
 
-Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows lub Linuksem (Linux eksperymentalnie), z własnym tłem i 13 efektami teleportacji.
+Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows lub Linuksem (Linux eksperymentalnie), z własnym tłem i 15 efektami teleportacji.
 
 Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam” na Windows, kamera „Vision” z `v4l2loopback` na Linuksie) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
 
@@ -13,7 +13,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Automatyczne łączenie** - telefon sam znajduje komputer w sieci lokalnej, bez wpisywania adresu IP.
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow. Aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła; wycinanie osoby działa na karcie graficznej (DirectML) albo na procesorze.
-- **Teleportacja** - znikanie i pojawianie się z jednym z 13 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
+- **Teleportacja** - znikanie i pojawianie się z jednym z 15 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
 - **11 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski, włoski, czeski, turecki, japoński i chiński uproszczony; zmiana bez restartu.
@@ -35,6 +35,8 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Mjölnir | Thor |
 | Speed Force | The Flash |
 | Jack Out | The Matrix |
+| Rinnegan | Naruto |
+| Izanagi | Naruto |
 
 ## Wymagania
 
@@ -91,7 +93,7 @@ Po stronie komputera:
 
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds`.
-- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
+- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia. Z własnym tłem znikasz w nim; przy **Brak tła** lub **Rozmycie** kliknij najpierw **Uchwyć pusty pokój** i wyjdź z kadru w trakcie 3-sekundowego odliczania: Vision zapamięta zdjęcie pokoju dla danego źródła wideo (w folderze `Rooms` obok ustawień) i pokaże je, przy **Rozmycie** rozmyte, w miejscu, w którym byłeś. Przy **Brak tła** model usuwania tła działa tylko w trakcie efektu. Po obróceniu, odbiciu lub zmianie kadru uchwyć pokój ponownie. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
 - **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z Windows, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje.
 - Kropka na pasku stanu jest zielona, gdy źródło jest połączone; pigułka w prawym górnym rogu pokazuje, czy kamera wirtualna jest gotowa, czy w użyciu.
 

@@ -20,7 +20,7 @@ public sealed class BackgroundMatter : IDisposable
 
     public BackgroundMatter(string modelPath, bool useGpu = true)
     {
-        (_session, Provider) = CreateSession(modelPath, useGpu);
+        (_session, Provider) = MattingProviderSelection.CreateSession(modelPath, useGpu);
     }
 
     public string Provider { get; }
@@ -67,6 +67,12 @@ public sealed class BackgroundMatter : IDisposable
         return _alpha;
     }
 
+    /// <summary>
+    /// Forgets the earlier frames the model keeps in its recurrent state, so the next frame is matted as the first
+    /// one. After a pause that gives a cleaner mask than a memory of a scene that has changed since.
+    /// </summary>
+    public void ResetState() => (_r1, _r2, _r3, _r4) = (EmptyState(), EmptyState(), EmptyState(), EmptyState());
+
     private void WriteAlpha(Tensor<float> pha)
     {
         var values = pha.ToArray();
@@ -77,29 +83,6 @@ public sealed class BackgroundMatter : IDisposable
     private static DenseTensor<float> Clone(Tensor<float> t) => new(t.ToArray(), t.Dimensions.ToArray());
 
     private static DenseTensor<float> EmptyState() => new(new float[1], new[] { 1, 1, 1, 1 });
-
-    private static (InferenceSession Session, string Provider) CreateSession(string path, bool useGpu)
-    {
-        var isWindows = OperatingSystem.IsWindows();
-        var selected = MattingProviderSelection.Create(
-            useGpu,
-            "GPU",
-            () =>
-            {
-                using var options = new SessionOptions
-                {
-                    EnableMemoryPattern = false,
-                    ExecutionMode = ExecutionMode.ORT_SEQUENTIAL,
-                };
-                if (isWindows)
-                    options.AppendExecutionProvider_DML(0);
-                else
-                    options.AppendExecutionProvider_CUDA(0);
-                return new InferenceSession(path, options);
-            },
-            () => new InferenceSession(path));
-        return (selected.Session, selected.Provider);
-    }
 
     public void Dispose() => _session.Dispose();
 }

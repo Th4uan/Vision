@@ -1,6 +1,8 @@
 ﻿using System.IO;
 using System.Text.Json;
 
+using Vision.Desktop.Core.Segmentation;
+
 namespace Vision.Desktop.Core.Settings;
 
 public sealed class AppSettings
@@ -29,7 +31,7 @@ public sealed class AppSettings
 
     public bool RememberSession { get; set; } = true;
 
-    public bool UseGpu { get; set; } = true;
+    public bool UseGpu { get; set; } = GpuExecutionProvider.Current.EnabledByDefault;
 
     public string? Language { get; set; }
 

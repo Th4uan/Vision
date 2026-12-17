@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>起動しています...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>選択したスタイルでテレポート (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>テレポートを使うにはカスタム背景を選択してください</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>背景なしでテレポートするには、誰もいない部屋を撮影してください</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>誰もいない部屋を撮影した後に映像が変わりました。もう一度撮影してください</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>自動起動を変更できませんでした: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>グラフィックカード (推奨)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>プロセッサ (CPU)</value></data>
@@ -62,6 +63,8 @@
   <data name="Style.Lightning" xml:space="preserve"><value>ムジョルニア</value></data>
   <data name="Style.Speed" xml:space="preserve"><value>スピードフォース</value></data>
   <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>輪廻眼</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>イザナギ</value></data>
   <data name="Color.Red" xml:space="preserve"><value>赤</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>青</value></data>
   <data name="Color.Green" xml:space="preserve"><value>緑</value></data>
@@ -80,7 +83,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>映像をリセット</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>テレポート (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>背景を追加...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>カスタム背景で動作します。ショートカット: T</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>カスタム背景、または撮影した誰もいない部屋で動作します。ショートカット: T</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>元ネタ: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光の色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub のプロジェクト</value></data>
@@ -137,6 +140,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>システムとともに起動</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>Teams、Zoom、Discord、OBS で「Vision」仮想カメラ（v4l2loopback）を選択してください。</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>映像が出ない場合は、ユーザーが video グループに属し、他のアプリがカメラを使用していないか確認してください。</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>仮想カメラが見つかりません — OBS Studio をインストールして仮想カメラを一度開始し、Vision を再起動してください（README 参照）</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>Zoom、Teams、Discord、FaceTime で「OBS Virtual Camera」カメラを選択してください。OBS 自体を開いておく必要はありません。</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>映像が出ない場合は、システム設定 → プライバシーとセキュリティ → カメラ で Vision を許可してください。</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>スマートフォンは TCP ポート {0} で接続します（検出には UDP 5001 を使用）。macOS ではポート 5000 を AirPlay レシーバーが使用するため、Vision は次の空いているポートを選びます。</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>ハンドジェスチャーで発動（約0.5秒保持）</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>ピースサイン (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>開いた手のひら (🖐️)</value></data>
@@ -170,4 +177,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision の新しいバージョン</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – どのアプリからでもテレポート</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision はバージョン {0} に更新されました。</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>誰もいない部屋を撮影</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>フレームの外に出てください… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>誰もいない部屋を撮影しました。背景なしでもテレポートできます</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>誰もいない部屋を撮影できませんでした。映像ソースから画像が届いていません</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>誰もいない部屋を保存できませんでした: {0}</value></data>
 </root>

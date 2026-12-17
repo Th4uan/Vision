@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Uruchamianie...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportacja wybranym stylem (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Wybierz własne tło, aby użyć teleportacji</value></data>
+  <data name="Teleport.HintCaptureRoom" xml:space="preserve"><value>Uchwyć pusty pokój, aby teleportować się bez tła</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Obraz zmienił się od uchwycenia pustego pokoju – uchwyć go ponownie</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Nie udało się zmienić autostartu: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Karta graficzna (zalecane)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor</value></data>
@@ -62,6 +63,8 @@
   <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
   <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
   <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Color.Red" xml:space="preserve"><value>Czerwony</value></data>
   <data name="Color.Blue" xml:space="preserve"><value>Niebieski</value></data>
   <data name="Color.Green" xml:space="preserve"><value>Zielony</value></data>
@@ -80,7 +83,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Przywróć ustawienia obrazu</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportacja (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Dodaj tło...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Działa z własnym tłem. Skrót klawiszowy: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Działa z własnym tłem lub z uchwyconym pustym pokojem. Skrót klawiszowy: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspiracja: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Kolor promienia</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHubie</value></data>
@@ -137,6 +140,10 @@
   <data name="Settings.StartWithSystem" xml:space="preserve"><value>Uruchamiaj razem z systemem</value></data>
   <data name="Help.LinuxVirtualCamPick" xml:space="preserve"><value>W Teams, Zoomie, Discordzie lub OBS wybierz kamerę wirtualną „Vision” (v4l2loopback).</value></data>
   <data name="Help.LinuxLocalCameraPrivacy" xml:space="preserve"><value>Brak obrazu? Sprawdź, czy użytkownik należy do grupy video i czy kamera nie jest używana przez inną aplikację.</value></data>
+  <data name="VirtualCam.MacMissing" xml:space="preserve"><value>Brak kamery wirtualnej — zainstaluj OBS Studio, raz uruchom w nim kamerę wirtualną, a potem uruchom ponownie Vision (zobacz README)</value></data>
+  <data name="Help.MacVirtualCamPick" xml:space="preserve"><value>W Zoomie, Teams, Discordzie lub FaceTime wybierz kamerę „OBS Virtual Camera”. Samo OBS nie musi być otwarte.</value></data>
+  <data name="Help.MacLocalCameraPrivacy" xml:space="preserve"><value>Brak obrazu? Zezwól aplikacji Vision na dostęp w Ustawieniach systemowych → Prywatność i ochrona → Aparat.</value></data>
+  <data name="Help.MacPhonePorts" xml:space="preserve"><value>Telefon łączy się przez port TCP {0} (wykrywanie używa UDP 5001). W macOS port 5000 zajmuje Odbiornik AirPlay, więc Vision wybiera następny wolny port.</value></data>
   <data name="Gesture.Enable" xml:space="preserve"><value>Wyzwól gestem dłoni (przytrzymaj ~0,5 s)</value></data>
   <data name="Gesture.Peace" xml:space="preserve"><value>Znak pokoju (✌️)</value></data>
   <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otwarta dłoń (🖐️)</value></data>
@@ -170,4 +177,9 @@
   <data name="Update.NotifyTitle" xml:space="preserve"><value>Nowa wersja Vision</value></data>
   <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleportacja z dowolnej aplikacji</value></data>
   <data name="Update.Updated" xml:space="preserve"><value>Vision zaktualizowano do wersji {0}.</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Uchwyć pusty pokój</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Wyjdź z kadru… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Pusty pokój uchwycony – teleportacja działa teraz także bez tła</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Nie udało się uchwycić pustego pokoju – źródło wideo nie przesyła obrazu</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Nie udało się zapisać pustego pokoju: {0}</value></data>
 </root>
