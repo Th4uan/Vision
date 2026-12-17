@@ -79,6 +79,10 @@ public sealed class TeleportEffect(IReadOnlyList<ITeleportStyle> styles) : IDisp
 
     public void Overlay(Mat output, in TeleportFrame frame) => ActiveStyle.Overlay(output, frame);
 
+    public bool WarpsBackground => ActiveStyle.WarpsBackground;
+
+    public void TransformBackground(Mat background, in TeleportFrame frame) => ActiveStyle.TransformBackground(background, frame);
+
     private ITeleportStyle ActiveStyle
     {
         get { lock (_lock) return _active; }

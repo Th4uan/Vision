@@ -10,6 +10,7 @@
 - **Karasu Bunshin, reworked** - you are split into about 180 pieces and every crow carries one of them away: a piece darkens, turns into a crow and vanishes exactly when that crow takes off, starting from your outline and ending in the middle. Feathers fall from the places that just disappeared. When you come back, each piece reappears the moment its crow lands.
 - **New Ranger Teleport colors** - purple, cyan, orange, black, gold, silver and rainbow (the beam cycles through all colors while it flies), 13 colors in total.
 - **Kawarimi no Jutsu: realistic log** - the log now stands upright and rises from the ground in the smoke. It has rough bark with deep fissures, knots, lichen and moss at the base, a sawn top with growth rings, heartwood and drying cracks, and a soft shadow on the ground.
+- **Kamui: no second silhouette** - your mirrored copy no longer shows up in one of the swirl's spiral arms; you disappear only into the vortex.
 - **Fill the silhouette** - fills holes in the person mask, so dark clothes or a poorly lit body no longer turn see-through (on by default, adjustable in the Background panel).
 
 ### Windows
