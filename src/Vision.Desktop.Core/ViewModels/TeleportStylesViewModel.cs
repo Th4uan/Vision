@@ -36,6 +36,7 @@ public sealed class TeleportColorItem(BeamColor color, object brush) : Localized
 {
     public BeamColor Color => color;
     public object Brush => brush;
+    public bool IsRainbow => color.IsRainbow;
 }
 
 public sealed partial class TeleportStylesViewModel(

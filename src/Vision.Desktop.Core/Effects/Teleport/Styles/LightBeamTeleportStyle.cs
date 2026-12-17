@@ -5,9 +5,31 @@ using Vision.Desktop.Core.Localization;
 
 namespace Vision.Desktop.Core.Effects.Teleport.Styles;
 
-public sealed record BeamColor(string Id, string NameKey, Scalar Bgr)
+public sealed record BeamColor(string Id, string NameKey, Scalar Bgr, bool IsRainbow = false)
 {
+    private const double RainbowPeriod = 1.2;
+
     public string Name => Loc.T(NameKey);
+
+    public Scalar Current()
+    {
+        if (!IsRainbow) return Bgr;
+
+        double hue = Environment.TickCount64 / 1000.0 / RainbowPeriod % 1.0 * 6.0;
+        int sector = (int)hue;
+        double f = hue - sector;
+        double low = 40, high = 255, rise = low + (high - low) * f, fall = high - (high - low) * f;
+        var (r, g, b) = sector switch
+        {
+            0 => (high, rise, low),
+            1 => (fall, high, low),
+            2 => (low, high, rise),
+            3 => (low, fall, high),
+            4 => (rise, low, high),
+            _ => (high, low, fall),
+        };
+        return new Scalar(b, g, r);
+    }
 }
 
 public sealed class LightBeamTeleportStyle : ITeleportStyle
@@ -38,6 +60,13 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
         new("yellow", "Color.Yellow", new Scalar(30, 215, 245)),
         new("pink", "Color.Pink", new Scalar(200, 110, 255)),
         new("white", "Color.White", new Scalar(255, 245, 235)),
+        new("purple", "Color.Purple", new Scalar(200, 80, 200)),
+        new("cyan", "Color.Cyan", new Scalar(255, 255, 100)),
+        new("orange", "Color.Orange", new Scalar(50, 180, 255)),
+        new("black", "Color.Black", new Scalar(0, 0, 0)),
+        new("gold", "Color.Gold", new Scalar(55, 175, 212)),
+        new("silver", "Color.Silver", new Scalar(216, 204, 196)),
+        new("rainbow", "Color.Rainbow", new Scalar(255, 40, 255), IsRainbow: true)
     ];
 
     private readonly Random _random = new();
@@ -86,7 +115,7 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
 
         if (tint > 0)
         {
-            _solid.SetTo(_color.Bgr);
+            _solid.SetTo(_color.Current());
             Cv2.AddWeighted(person, 1 - TintStrength * tint, _solid, TintStrength * tint, 0, person);
         }
 
@@ -118,7 +147,7 @@ public sealed class LightBeamTeleportStyle : ITeleportStyle
         if (frame.IsHidden) return;
 
         float p = frame.Progress;
-        var color = _color.Bgr;
+        var color = _color.Current();
         float aura = Smooth(p / TintEnd) * (1f - Smooth((p - LaunchStart) / LaunchFade));
         float launch = Math.Clamp((p - LaunchStart + 0.04f) / (1f - LaunchStart), 0f, 1f);
 

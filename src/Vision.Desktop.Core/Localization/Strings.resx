@@ -228,4 +228,11 @@
   <data name="Spout.Failed" xml:space="preserve"><value>Spout2 is not working: {0}</value></data>
   <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Only you stay in the picture. In OBS, add a Chroma Key filter with this color to the camera.</value></data>
   <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Fill the silhouette</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>Silver</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>Rainbow</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>Purple</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>Cyan</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>Orange</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>Black</value></data>
 </root>

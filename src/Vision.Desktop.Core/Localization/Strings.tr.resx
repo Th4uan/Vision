@@ -228,4 +228,11 @@
   <data name="Spout.Failed" xml:space="preserve"><value>Spout2 çalışmıyor: {0}</value></data>
   <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Görüntüde yalnızca siz kalırsınız. OBS’te kameraya bu renkle bir “Chroma Key” filtresi ekleyin.</value></data>
   <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Siluet doldurma</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>Altın</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>Gümüş</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>Gökkuşağı</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>Mor</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>Camgöbeği</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>Turuncu</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>Siyah</value></data>
 </root>

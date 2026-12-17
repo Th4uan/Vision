@@ -228,4 +228,11 @@
   <data name="Spout.Failed" xml:space="preserve"><value>Spout2 无法工作：{0}</value></data>
   <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>画面中只保留你。在 OBS 中为摄像头添加使用此颜色的“色度键”滤镜。</value></data>
   <data name="Backgrounds.MaskFill" xml:space="preserve"><value>填充人物轮廓</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>金色</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>银色</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>彩虹</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>紫色</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>青色</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>橙色</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>黑色</value></data>
 </root>

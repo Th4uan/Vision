@@ -228,4 +228,11 @@
   <data name="Spout.Failed" xml:space="preserve"><value>Spout2 が動作していません: {0}</value></data>
   <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>映像にはあなただけが残ります。OBS でカメラにこの色の「クロマキー」フィルターを追加してください。</value></data>
   <data name="Backgrounds.MaskFill" xml:space="preserve"><value>シルエットの塗りつぶし</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>ゴールド</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>シルバー</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>レインボー</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>パープル</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>シアン</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>オレンジ</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>ブラック</value></data>
 </root>

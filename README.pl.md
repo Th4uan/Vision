@@ -35,7 +35,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 |---|---|
 | Instant Transmission | Dragon Ball Z |
 | Karasu Bunshin | Naruto |
-| Ranger Teleport (6 kolorów promienia) | Power Rangers |
+| Ranger Teleport (13 kolorów promienia, w tym tęczowy) | Power Rangers |
 | Kawarimi no Jutsu | Naruto |
 | Kamui | Naruto |
 | BAMF! | X-Men |

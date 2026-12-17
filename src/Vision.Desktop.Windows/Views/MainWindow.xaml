@@ -390,7 +390,21 @@
                                 </ListBox.ItemsPanel>
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Ellipse Width="22" Height="22" Fill="{Binding Brush}" ToolTip="{Binding Name}" />
+                                        <Grid ToolTip="{Binding Name}">
+                                            <Ellipse Width="22" Height="22" Fill="{Binding Brush}" />
+                                            <Ellipse Width="22" Height="22"
+                                                     Visibility="{Binding IsRainbow, Converter={StaticResource BoolToVisibility}}">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#FF2828" Offset="0" />
+                                                        <GradientStop Color="#FFD728" Offset="0.25" />
+                                                        <GradientStop Color="#28E650" Offset="0.5" />
+                                                        <GradientStop Color="#2878FF" Offset="0.75" />
+                                                        <GradientStop Color="#C828FF" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                        </Grid>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>

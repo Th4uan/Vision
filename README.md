@@ -35,7 +35,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 |---|---|
 | Instant Transmission | Dragon Ball Z |
 | Karasu Bunshin | Naruto |
-| Ranger Teleport (6 beam colors) | Power Rangers |
+| Ranger Teleport (13 beam colors, including rainbow) | Power Rangers |
 | Kawarimi no Jutsu | Naruto |
 | Kamui | Naruto |
 | BAMF! | X-Men |
