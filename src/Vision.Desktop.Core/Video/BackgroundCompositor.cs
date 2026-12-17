@@ -27,6 +27,7 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
     private readonly Mat _alpha8 = new();
     private readonly Mat _personOnly = new();
     private readonly Mat _backgroundWarped = new();
+    private readonly Mat _reference = new();
     private readonly Mat _closeKernel = Cv2.GetStructuringElement(MorphShapes.Ellipse, new Size(7, 7));
     private readonly byte[] _smallBytes = new byte[BackgroundMatter.Width * BackgroundMatter.Height * 3];
     private IBackgroundSource? _background;
@@ -126,7 +127,15 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
             teleport.Overlay(person, effect);
 
         if (produceAlpha)
-            WriteAlpha(person, _blended, _weights, _personOnly);
+        {
+            var reference = _blended;
+            if (!ReferenceEquals(backdrop, background))
+            {
+                Cv2.BlendLinear(_personOnly, background, _weights, _inverse, _reference);
+                reference = _reference;
+            }
+            WriteAlpha(person, reference, _weights, _personOnly);
+        }
     }
 
     private void WriteAlpha(Mat result, Mat beforeOverlay, Mat? weights, Mat color)
@@ -231,6 +240,7 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
         _alpha8.Dispose();
         _personOnly.Dispose();
         _backgroundWarped.Dispose();
+        _reference.Dispose();
         _closeKernel.Dispose();
     }
 }
