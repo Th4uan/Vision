@@ -22,6 +22,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Stan telefonu** - poziom baterii i temperatura telefonu widoczne na komputerze.
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow (Windows) albo `v4l2loopback` (Linux). Na Windows aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła. Wycinanie osoby działa na karcie graficznej (DirectML na Windows, opcjonalnie CUDA na Linuksie) albo na procesorze.
+- **Tylko Ty na streamie** - tło „Kolor jednolity” zostawia w obrazie tylko Ciebie, gotowego do filtra Chroma Key w OBS. Na Windows wyjście Spout2 wysyła Cię z naprawdę przezroczystym tłem (zobacz [Vision w OBS](#vision-w-obs)).
 - **Teleportacja** - znikanie i pojawianie się z jednym z 13 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
@@ -116,7 +117,7 @@ Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i 
 Po stronie komputera:
 
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
-- **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds` na Windows, `~/.config/Vision/Backgrounds` na Linuksie albo `~/Library/Application Support/Vision/Backgrounds` na macOS.
+- **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds` na Windows, `~/.config/Vision/Backgrounds` na Linuksie albo `~/Library/Application Support/Vision/Backgrounds` na macOS. **Kolor jednolity** zastępuje tło zielonym, niebieskim lub purpurowym dla OBS, **Wygładzanie krawędzi** zmiękcza krawędzie sylwetki, a **Wypełnienie sylwetki** sprawia, że ciemne ubranie nie robi się półprzezroczyste.
 - Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
 - **Telefon** - parowanie (kod QR i PIN), sparowane telefony, połączenie USB oraz bateria i temperatura telefonu.
 - **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje (Windows).
@@ -128,6 +129,22 @@ Na telefonie w **Ustawieniach** (ikona koła zębatego) są: połączenie (autom
 Podgląd w oknie pokazuje dokładnie to, co widzą inni. Po rozłączeniu źródła kamera wirtualna pokazuje czarny obraz zamiast zamrożonej klatki.
 
 Vision zapamiętuje ustawienia, rozmiar i położenie okna oraz ostatnio otwarty panel. Działa tylko jedna kopia programu: ponowne uruchomienie Vision przywraca już otwarte okno, także z zasobnika.
+
+## Vision w OBS
+
+Żeby pojawić się na tle gry albo sceny bez swojego pokoju:
+
+1. W Vision otwórz **Tło** i wybierz **Kolor jednolity**. Wybierz kolor, którego nie ma na Twoim ubraniu (domyślnie zielony).
+2. W OBS dodaj źródło **Urządzenie przechwytywania wideo** z kamerą Vision (**DirectShow Softcam** na Windows, **Vision** na Linuksie).
+3. Kliknij źródło prawym przyciskiem → **Filtry** → dodaj **Chroma Key** z tym samym kolorem (*Typ koloru klucza*: zielony, niebieski albo magenta). Jeśli zostaje cienka obwódka, popraw *Podobieństwo*.
+
+**Spout2 (Windows) – przezroczyste tło bez filtra:**
+
+1. Zainstaluj [wtyczkę Spout2 do OBS](https://github.com/Off-World-Live/obs-spout2-plugin).
+2. W Vision włącz **Ustawienia → Streaming (OBS) → Wysyłaj obraz przez Spout2** i wybierz tło **Kolor jednolity**.
+3. W OBS dodaj źródło **Spout2 Capture** i wybierz nadawcę **Vision**.
+
+Ze Spout2 krawędzie są gładkie (bez kolorowej obwódki we włosach), a efekty teleportacji, np. dym czy błyskawice, pozostają widoczne wokół Ciebie.
 
 ## Wersja na Linuksa (eksperymentalna)
 

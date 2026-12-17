@@ -37,6 +37,14 @@ public sealed class AppSettings
 
     public int BlurStrength { get; set; } = 60;
 
+    public string KeyColor { get; set; } = "green";
+
+    public int EdgeSmoothing { get; set; }
+
+    public int MaskFill { get; set; } = 50;
+
+    public bool SpoutEnabled { get; set; }
+
     public bool AutoAdjust { get; set; }
 
     public int Brightness { get; set; }

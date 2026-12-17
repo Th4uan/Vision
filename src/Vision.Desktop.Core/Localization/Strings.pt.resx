@@ -212,4 +212,20 @@
   <data name="Usb.Hint" xml:space="preserve"><value>No celular, ative uma vez a depuração USB nas opções do desenvolvedor – o app Vision mostra como nas configurações. Se o computador não reconhecer o celular, instale o driver USB do fabricante.</value></data>
   <data name="Reject.UsbDisabled" xml:space="preserve"><value>a conexão USB está desativada no painel Celular</value></data>
   <data name="Ui.ToggleTheme" xml:space="preserve"><value>Alternar tema claro/escuro</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>Cor sólida</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>Fundo: cor sólida – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>Cor do fundo</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>Só você fica na imagem. No OBS, adicione à câmera um filtro “Chroma Key” com esta cor. Para um fundo realmente transparente, ative o Spout2 nas Configurações.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>Só você fica na imagem. No OBS, adicione à câmera um filtro “Chroma Key” com esta cor.</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>Suavização das bordas</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>Verde</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>Azul</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>Magenta</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>Streaming (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Enviar vídeo pelo Spout2</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>No OBS, instale o plugin Spout2 e adicione uma fonte “Spout2 Capture” com o emissor Vision. Com o fundo “Cor sólida” só você aparece – o resto fica transparente.</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: emissor “Vision” ativo</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>O Spout2 não está funcionando: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Só você fica na imagem. No OBS, adicione à câmera um filtro “Chroma Key” com esta cor.</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Preenchimento da silhueta</value></data>
 </root>

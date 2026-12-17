@@ -22,6 +22,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Phone status** - battery level and temperature of the phone are shown on the computer.
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
+- **Only you on stream** - the Solid color background leaves only you in the picture, ready for a Chroma Key filter in OBS. On Windows, the Spout2 output sends you with a truly transparent background (see [Vision in OBS](#vision-in-obs)).
 - **Teleportation** - disappear and reappear with one of 13 effects inspired by anime, comics and films (press **T**).
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
@@ -116,7 +117,7 @@ Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and
 On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
-- **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS.
+- **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS. **Solid color** replaces the background with green, blue or magenta for OBS, **Edge smoothing** softens the edges of the person and **Fill the silhouette** stops dark clothes from turning see-through.
 - **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
 - **Phone** - pairing (QR code and PIN), paired phones, the USB connection and the phone's battery and temperature.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
@@ -128,6 +129,22 @@ On the phone, **Settings** (gear icon) hold the connection (automatic connection
 The preview window displays exactly what other people see. When the source disconnects, the virtual camera shows a black image instead of a frozen frame.
 
 Vision remembers its settings, the window size and position and the last open panel. Only one copy runs at a time: starting Vision again brings back the window that is already open, also from the tray.
+
+## Vision in OBS
+
+To appear over your game or scene without your room:
+
+1. In Vision, open **Background** and choose **Solid color**. Pick a color that is not on your clothes (green by default).
+2. In OBS, add a **Video Capture Device** source with the Vision camera (**DirectShow Softcam** on Windows, **Vision** on Linux).
+3. Right-click the source → **Filters** → add **Chroma Key** with the same color (*Key Color Type*: Green, Blue or Magenta). Adjust *Similarity* if a thin edge remains.
+
+**Spout2 (Windows) – transparent background without a filter:**
+
+1. Install the [OBS Spout2 plugin](https://github.com/Off-World-Live/obs-spout2-plugin).
+2. In Vision, turn on **Settings → Streaming (OBS) → Send video through Spout2** and choose the **Solid color** background.
+3. In OBS, add a **Spout2 Capture** source and select the sender **Vision**.
+
+With Spout2 the edges are smooth (no colored fringe in the hair) and teleport effects such as smoke or lightning stay visible around you.
 
 ## Linux port (experimental)
 

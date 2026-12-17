@@ -216,6 +216,47 @@
                                     Value="{Binding Backgrounds.BlurStrength, Delay=200}" />
                         </StackPanel>
 
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"
+                                    Visibility="{Binding Backgrounds.IsMaskSelected, Converter={StaticResource BoolToVisibility}}">
+                            <DockPanel Margin="4,0,4,0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.EdgeSmoothing}" Width="40" TextAlignment="Right"
+                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                <TextBlock Text="{loc:T Backgrounds.EdgeSmoothing}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                            </DockPanel>
+                            <Slider Margin="4,2,4,0" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                    Value="{Binding Backgrounds.EdgeSmoothing, Delay=200}" />
+                            <DockPanel Margin="4,6,4,0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.MaskFill}" Width="40" TextAlignment="Right"
+                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                <TextBlock Text="{loc:T Backgrounds.MaskFill}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                            </DockPanel>
+                            <Slider Margin="4,2,4,0" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                    Value="{Binding Backgrounds.MaskFill, Delay=200}" />
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"
+                                    Visibility="{Binding Backgrounds.IsColorSelected, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{loc:T Backgrounds.KeyColor}" Style="{StaticResource SectionTitle}" Margin="4,0,0,4" />
+                            <ListBox ItemsSource="{Binding Backgrounds.KeyColors}"
+                                     SelectedItem="{Binding Backgrounds.SelectedKeyColor}"
+                                     Background="Transparent" BorderThickness="0"
+                                     ItemContainerStyle="{StaticResource BackgroundTile}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Ellipse Width="22" Height="22" Fill="{Binding Brush}" ToolTip="{Binding Name}" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                       Text="{loc:T Backgrounds.ColorHint}" />
+                        </StackPanel>
+
                         <ListBox ItemsSource="{Binding Backgrounds.Items}"
                                  SelectedItem="{Binding Backgrounds.SelectedItem}"
                                  Background="Transparent" BorderThickness="0"
@@ -237,6 +278,9 @@
                                             <TextBlock Text="≋" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="26"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding IsBlur, Converter={StaticResource BoolToVisibility}}" />
+                                            <Border Width="30" Height="30" CornerRadius="6" Background="#00FF00"
+                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                    Visibility="{Binding IsColor, Converter={StaticResource BoolToVisibility}}" />
                                             <Border Background="#99000000" CornerRadius="3" Padding="4,1" Margin="3"
                                                     HorizontalAlignment="Right" VerticalAlignment="Bottom"
                                                     Visibility="{Binding IsVideo, Converter={StaticResource BoolToVisibility}}">
@@ -561,6 +605,12 @@
                                           SelectedIndex="{Binding MattingDeviceIndex}" />
                                 <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{loc:T Settings.OutputInfo}" />
+
+                                <TextBlock Text="{loc:T Settings.Streaming}" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="{loc:T Settings.Spout}" Style="{StaticResource PanelCheckBox}"
+                                          IsChecked="{Binding SpoutEnabled}" />
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                           Text="{loc:T Settings.SpoutInfo}" />
 
                                 <TextBlock Text="{loc:T Settings.Language}" Style="{StaticResource SectionTitle}" />
                                 <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"

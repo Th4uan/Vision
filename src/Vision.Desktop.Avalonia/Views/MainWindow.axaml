@@ -198,7 +198,7 @@
                             BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1,0,0,0"
                             IsVisible="{Binding IsPanelOpen}">
                         <Grid Margin="10">
-                            <Grid RowDefinitions="Auto,*,Auto,Auto" IsVisible="{Binding IsBackgroundsPanel}">
+                            <Grid RowDefinitions="Auto,*,Auto,Auto,Auto,Auto" IsVisible="{Binding IsBackgroundsPanel}">
                                 <TextBlock Grid.Row="0" Text="{loc:T Ui.Background}" Classes="panelTitle" />
                                 <ListBox Grid.Row="1" Classes="tiles"
                                          ItemsSource="{Binding Backgrounds.Items}"
@@ -221,6 +221,9 @@
                                                     <TextBlock Text="≋" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="26"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                                                IsVisible="{Binding IsBlur}" />
+                                                    <Border Width="30" Height="30" CornerRadius="6" Background="#00FF00"
+                                                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                            IsVisible="{Binding IsColor}" />
                                                     <Border Background="#99000000" CornerRadius="3" Padding="4,1"
                                                             Margin="3" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                                                             IsVisible="{Binding IsVideo}">
@@ -243,7 +246,42 @@
                                     <Slider Margin="4,0,4,0" Minimum="1" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
                                             Value="{Binding Backgrounds.BlurStrength, Mode=TwoWay}" />
                                 </StackPanel>
-                                <Button Grid.Row="3" Content="{loc:T Ui.AddBackground}" Classes="accent"
+                                <StackPanel Grid.Row="3" Margin="0,8,0,0" IsVisible="{Binding Backgrounds.IsColorSelected}">
+                                    <TextBlock Text="{loc:T Backgrounds.KeyColor}" Classes="sectionTitle" Margin="4,0,0,4" />
+                                    <ListBox Classes="tiles" ItemsSource="{Binding Backgrounds.KeyColors}"
+                                             SelectedItem="{Binding Backgrounds.SelectedKeyColor, Mode=TwoWay}"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Ellipse Width="22" Height="22" Fill="{Binding Brush}" ToolTip.Tip="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock Text="{loc:T Backgrounds.ColorHint}" Foreground="{DynamicResource MutedTextBrush}"
+                                               FontSize="12" TextWrapping="Wrap" Margin="4,4,4,0" />
+                                </StackPanel>
+                                <StackPanel Grid.Row="4" Margin="0,8,0,0" IsVisible="{Binding Backgrounds.IsMaskSelected}">
+                                    <DockPanel Margin="4,6,4,0">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.EdgeSmoothing}" Width="40" TextAlignment="Right"
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Backgrounds.EdgeSmoothing}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    </DockPanel>
+                                    <Slider Margin="4,0,4,0" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            Value="{Binding Backgrounds.EdgeSmoothing, Mode=TwoWay}" />
+                                    <DockPanel Margin="4,6,4,0">
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.MaskFill}" Width="40" TextAlignment="Right"
+                                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                        <TextBlock Text="{loc:T Backgrounds.MaskFill}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                                    </DockPanel>
+                                    <Slider Margin="4,0,4,0" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                            Value="{Binding Backgrounds.MaskFill, Mode=TwoWay}" />
+                                </StackPanel>
+                                <Button Grid.Row="5" Content="{loc:T Ui.AddBackground}" Classes="accent"
                                         Margin="4,8,4,0" Command="{Binding Backgrounds.AddCommand}" />
                             </Grid>
 

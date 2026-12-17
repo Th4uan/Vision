@@ -29,6 +29,10 @@ public sealed class FramePipeline : IDisposable
     private volatile bool _mirror;
     public double ProcessingMs { get; private set; }
     public double MattingMs => _compositor?.MattingMs ?? 0;
+    public byte[]? CurrentAlpha { get; private set; }
+
+    public byte[]? CurrentAlphaColor { get; private set; }
+
     public event Action<byte[]>? PreBackgroundFrame;
 
     public event Action<byte[]>? FrameReady;
@@ -130,10 +134,17 @@ public sealed class FramePipeline : IDisposable
     {
         lock (_stageLock)
         {
+            CurrentAlpha = null;
+            CurrentAlphaColor = null;
             if (_compositor is null) return;
             try
             {
                 _compositor.Apply(_output, Teleport);
+                if (_compositor.HasAlpha)
+                {
+                    CurrentAlpha = _compositor.Alpha;
+                    CurrentAlphaColor = _compositor.AlphaColor;
+                }
             }
             catch (Exception ex) when (ex is OnnxRuntimeException or OpenCVException)
             {

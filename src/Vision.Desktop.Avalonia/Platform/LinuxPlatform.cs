@@ -34,6 +34,10 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
 
     public IVirtualCamera CreateVirtualCamera() => new V4L2VirtualCamera();
 
+    public bool SupportsSpout => false;
+
+    public IFrameSender CreateSpoutSender() => throw new PlatformNotSupportedException();
+
     public string DescribeVirtualCameraError(Exception error) =>
         error is VirtualCameraException { Error: VirtualCameraError.MissingDevice }
             ? Loc.T("VirtualCam.Missing")

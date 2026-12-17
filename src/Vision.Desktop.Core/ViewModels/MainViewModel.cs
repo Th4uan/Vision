@@ -38,6 +38,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly Timer _statsTimer;
     private readonly byte[] _previewBuffer = new byte[OutputFormat.BufferSize];
     private readonly byte[] _blankFrame = new byte[OutputFormat.BufferSize];
+    private readonly byte[] _transparentAlpha = new byte[OutputFormat.Width * OutputFormat.Height];
+    private IFrameSender? _spout;
 
     private IVirtualCamera? _virtualCamera;
     private int _virtualCameraRetryTicks;
@@ -80,7 +82,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Sources.StatusChanged += s => _platform.Post(() => Status = s);
         Sources.SourceChanged += item => _ = SwitchSourceAsync(item);
 
-        Backgrounds = new BackgroundsViewModel(_pipeline, _settings, platform.FilePicker);
+        Backgrounds = new BackgroundsViewModel(_pipeline, _settings, platform.FilePicker, platform.CreateColorBrush);
         Backgrounds.StatusChanged += s => _platform.Post(() => Status = s);
         Backgrounds.PropertyChanged += (_, e) =>
         {
@@ -298,6 +300,24 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public void ReportHotkeyFailed() => Status = Loc.T("Hotkey.Failed", _platform.TeleportHotkeyText);
 
+    public bool SupportsSpout => _platform.SupportsSpout;
+
+    public bool SpoutEnabled
+    {
+        get => _settings.SpoutEnabled && _platform.SupportsSpout;
+        set
+        {
+            if (_settings.SpoutEnabled == value) return;
+            _settings.SpoutEnabled = value;
+            _settings.Save();
+            if (value)
+                StartSpout();
+            else
+                StopSpout();
+            OnPropertyChanged();
+        }
+    }
+
     public bool RememberSession
     {
         get => _settings.RememberSession;
@@ -475,6 +495,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
         CheckUpdated();
         StartVirtualCamera();
+        if (SpoutEnabled)
+            StartSpout();
         StartPhoneServer();
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
@@ -666,6 +688,41 @@ public partial class MainViewModel : ObservableObject, IDisposable
             Status = Loc.T("Camera.Active", _source.Name);
     }
 
+    private void StartSpout()
+    {
+        if (!_platform.SupportsSpout || _spout is not null) return;
+        try
+        {
+            _spout = _platform.CreateSpoutSender();
+            Status = Loc.T("Spout.Active");
+        }
+        catch (Exception ex)
+        {
+            _spout = null;
+            Status = Loc.T("Spout.Failed", ex.Message);
+        }
+    }
+
+    private void StopSpout() => Interlocked.Exchange(ref _spout, null)?.Dispose();
+
+    private void SendSpout(byte[] frame, byte[]? alpha)
+    {
+        var sender = _spout;
+        if (sender is null) return;
+        try
+        {
+            sender.Send(frame, alpha);
+        }
+        catch (Exception ex)
+        {
+            if (Interlocked.CompareExchange(ref _spout, null, sender) == sender)
+            {
+                sender.Dispose();
+                _platform.Post(() => Status = Loc.T("Spout.Failed", ex.Message));
+            }
+        }
+    }
+
     private void StartVirtualCamera()
     {
         try
@@ -812,6 +869,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
         if (!_outputEnabled) return;
 
         SendVirtualCamera(frame);
+        var alpha = _pipeline.CurrentAlpha;
+        SendSpout(alpha is null ? frame : _pipeline.CurrentAlphaColor ?? frame, alpha);
 
         if (Interlocked.Exchange(ref _previewPending, 1) == 1) return;
 
@@ -836,6 +895,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         _outputEnabled = false;
         SendVirtualCamera(_blankFrame);
+        SendSpout(_blankFrame, Backgrounds.IsColorSelected ? _transparentAlpha : null);
         _platform.Post(() =>
         {
             if (!_disposed)
@@ -877,6 +937,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _usb.Dispose();
         _discovery?.Dispose();
         _virtualCamera?.Dispose();
+        StopSpout();
         _gestures.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();

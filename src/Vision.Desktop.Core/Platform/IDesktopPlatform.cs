@@ -26,6 +26,10 @@ public interface IDesktopPlatform
 
     IVirtualCamera CreateVirtualCamera();
 
+    bool SupportsSpout { get; }
+
+    IFrameSender CreateSpoutSender();
+
     string DescribeVirtualCameraError(Exception error);
 
     object CreateColorBrush(byte red, byte green, byte blue);

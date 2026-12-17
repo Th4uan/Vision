@@ -212,4 +212,20 @@
   <data name="Usb.Hint" xml:space="preserve"><value>Sur le téléphone, activez une fois le débogage USB dans les options pour les développeurs – l’application Vision explique comment dans ses paramètres. Si l’ordinateur ne voit pas le téléphone, installez le pilote USB du fabricant.</value></data>
   <data name="Reject.UsbDisabled" xml:space="preserve"><value>la connexion USB est désactivée dans le panneau Téléphone</value></data>
   <data name="Ui.ToggleTheme" xml:space="preserve"><value>Basculer thème clair/sombre</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>Couleur unie</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>Arrière-plan : couleur unie – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>Couleur de fond</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>Seul vous restez à l’image. Dans OBS, ajoutez à la caméra un filtre « Chroma Key » avec cette couleur. Pour un fond vraiment transparent, activez Spout2 dans les Paramètres.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>Seul vous restez à l’image. Dans OBS, ajoutez à la caméra un filtre « Chroma Key » avec cette couleur.</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>Lissage des contours</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>Vert</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>Bleu</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>Magenta</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>Streaming (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Envoyer la vidéo via Spout2</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>Dans OBS, installez le plugin Spout2 et ajoutez une source « Spout2 Capture » avec l’émetteur Vision. Avec l’arrière-plan « Couleur unie », seul vous êtes visible – le reste est transparent.</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2 : émetteur « Vision » actif</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 ne fonctionne pas : {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Seul vous restez à l’image. Dans OBS, ajoutez à la caméra un filtre « Chroma Key » avec cette couleur.</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Remplissage de la silhouette</value></data>
 </root>

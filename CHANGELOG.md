@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.2.0
+
+### Windows, Linux and macOS
+
+- **Solid color background** - a new background tile that leaves only you in the picture on a green, blue or magenta background. In OBS, add a Chroma Key filter to the camera and you appear over your game or scene.
+- **Edge smoothing** - a slider in the Background panel that softens the edges of the person mask and reduces flicker.
+- **Fill the silhouette** - fills holes in the person mask, so dark clothes or a poorly lit body no longer turn see-through (on by default, adjustable in the Background panel).
+
+### Windows
+
+- **Spout2 output for OBS** - Settings → Streaming (OBS) sends the picture through Spout2. With the Solid color background the background is truly transparent (alpha channel), so there is no green fringe in the hair: Spout gets your real colors, not the ones mixed with the key color. Teleport effects stay visible. Requires the OBS Spout2 plugin.
+
 ## 3.1.0
 
 Desktop and phone now share the version number. **Update both apps** – Vision 3.1 on the phone works only with Vision 3.1 on the computer, because the connection is new and encrypted.
