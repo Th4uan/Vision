@@ -242,4 +242,5 @@
   <data name="Scene.Ocean" xml:space="preserve"><value>Mar</value></data>
   <data name="Scene.City" xml:space="preserve"><value>Cidade à noite</value></data>
   <data name="Scene.Space" xml:space="preserve"><value>Espaço</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
 </root>

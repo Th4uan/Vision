@@ -16,6 +16,7 @@ public sealed class TeleportStyleItem(ITeleportStyle style) : LocalizedText(() =
         ["beam"] = "Power Rangers",
         ["substitution"] = "Naruto",
         ["vortex"] = "Naruto",
+        ["windup"] = "Naruto",
         ["bamf"] = "X-Men",
         ["flash"] = "Naruto",
         ["portal"] = "Doctor Strange",

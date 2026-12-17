@@ -12,6 +12,7 @@ public static class TeleportStyleCatalog
         new LightBeamTeleportStyle(),
         new SubstitutionTeleportStyle(),
         new VortexTeleportStyle(),
+        new WindUpTeleportStyle(),
         new SmokeBurstTeleportStyle(),
         new FlashTeleportStyle(),
         new PortalTeleportStyle(),
