@@ -25,7 +25,8 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Only you on stream** - the Solid color background leaves only you in the picture, ready for a Chroma Key filter in OBS. On Windows, the Spout2 output sends you with a truly transparent background (see [Vision in OBS](#vision-in-obs)).
 - **Teleportation** - disappear and reappear with one of 20 effects inspired by anime, comics and films (press **T**).
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
-- **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
+- **Phone remote** - with Vision 3.2 on both sides, the phone shows a slim remote while a custom background is on: pick the teleport effect, switch the random effect and vanish or appear right from the phone.
+- **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it. The phone app checks for new versions too and downloads them for the Android installer.
 - **Light and dark theme** - on the computer and on the phone, following the system or chosen manually.
 - **20 languages** - Polish, English, French, German, Spanish, Portuguese (Brazil), Italian, Czech, Slovak, Hungarian, Romanian, Dutch, Turkish, Japanese, Korean, Simplified and Traditional Chinese, Indonesian, Vietnamese and Hindi, switchable without restarting.
 
@@ -109,6 +110,8 @@ The AppImage includes .NET and all libraries, so nothing else needs to be instal
 
 1. Download `Vision-<version>.apk` from the [Releases](https://github.com/adamosmanski/Vision/releases) page directly to your phone.
 2. Open the file and allow installation from this source when prompted by Android.
+
+Starting with 3.2, the phone app finds new versions by itself (*Settings → Updates*) and downloads them for you.
 
 Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round). Versions 3.1 and 3.2 work together in any combination; the phone remote needs 3.2 on both sides.
 
