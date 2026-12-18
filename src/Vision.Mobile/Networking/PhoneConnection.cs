@@ -28,6 +28,7 @@ public sealed class PhoneConnection : IDisposable
     public int Dropped => _dropped;
 
     public event Action<string>? Disconnected;
+    public event Action<RemoteState>? RemoteStateReceived;
 
     public static async Task<PhoneConnection> ConnectAsync(
         string host, int port, ClientCredentials credentials, TimeSpan timeout, CancellationToken ct)
@@ -68,6 +69,12 @@ public sealed class PhoneConnection : IDisposable
         _ = SendAsync(MessageType.PhoneStatus, Messages.EncodeStatus(status));
     }
 
+    public void SendCommand(RemoteCommand command)
+    {
+        if (Volatile.Read(ref _closed) == 1) return;
+        _ = SendAsync(MessageType.RemoteCommand, Messages.EncodeRemoteCommand(command));
+    }
+
     private async Task SendFrameAsync(byte[] jpeg, int rotation)
     {
         try
@@ -97,8 +104,10 @@ public sealed class PhoneConnection : IDisposable
         string reason = string.Empty;
         try
         {
-            while (await _session.Channel.ReceiveAsync(_cts.Token) is not null)
+            while (await _session.Channel.ReceiveAsync(_cts.Token) is { } message)
             {
+                if (message.Type == MessageType.RemoteState && Messages.DecodeRemoteState(message.Payload) is { } state)
+                    RemoteStateReceived?.Invoke(state);
             }
         }
         catch (Exception ex)

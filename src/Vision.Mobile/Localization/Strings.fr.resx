@@ -79,4 +79,29 @@
   <data name="Theme_System" xml:space="preserve"><value>Comme le système</value></data>
   <data name="Theme_Light" xml:space="preserve"><value>Clair</value></data>
   <data name="Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Effet</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Effet aléatoire</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Disparaître</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Apparaître</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>Le téléphone chauffe ({0} °C). Baissez la qualité pour le refroidir.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Batterie faible ({0} %). Branchez le chargeur ou baissez la qualité.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Baisser la qualité</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Mises à jour</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Rechercher les mises à jour automatiquement</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Vérifier maintenant</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Recherche de mises à jour…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Vous avez la dernière version.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Impossible de vérifier les mises à jour. Vérifiez la connexion Internet.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} est disponible</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Télécharger</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Téléchargement… {0} %</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} est téléchargé</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Installer</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Autorisez Vision à installer des applications, puis touchez à nouveau Installer.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Ignorer cette version</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Ordinateur</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Image</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Application</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Aide</value></data>
 </root>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>कनेक्ट नहीं है</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>आपका कंप्यूटर खोजा जा रहा है...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>कोई कंप्यूटर नहीं मिला। जाँचें कि PC पर Vision चल रहा है और दोनों डिवाइस एक ही Wi-Fi नेटवर्क पर हैं – या फ़ोन को USB केबल से कनेक्ट करें।</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>{0} से कनेक्ट हो रहा है...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>{0} से कनेक्ट है</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>कैमरे की अनुमति अस्वीकार की गई</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>कनेक्ट नहीं हो सका: {0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>कनेक्शन टूट गया: {0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>डिस्कनेक्ट हुआ</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>कनेक्ट है</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} फ़्रेम · JPEG {1:F0} ms · छूटे {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>कनेक्ट होने पर प्रीव्यू दिखेगा</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>कंप्यूटर से कनेक्ट करें</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>डिस्कनेक्ट करें</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>आगे और पीछे के कैमरे के बीच बदलें</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>रिज़ॉल्यूशन</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>क्वालिटी</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>सेटिंग्स</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>भाषा</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>स्वचालित (सिस्टम)</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>कैसे कनेक्ट करें</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>अपने कंप्यूटर पर Vision शुरू करें।</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>फ़ोन और कंप्यूटर एक ही Wi-Fi नेटवर्क पर होने चाहिए – या USB केबल से जुड़े होने चाहिए।</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>“कंप्यूटर से कनेक्ट करें” पर टैप करें। पहली बार फ़ोन पेयर करें: कंप्यूटर पर Vision के फ़ोन पैनल का QR कोड स्कैन करें या PIN डालें।</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>बंद करें</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>GitHub पर प्रोजेक्ट</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>फिर से कनेक्ट हो रहा है</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>अपना कंप्यूटर चुनें</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>कंप्यूटर ने कनेक्शन अस्वीकार कर दिया: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>कंप्यूटर ने जवाब नहीं दिया</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>USB से {0} से कनेक्ट है</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>कनेक्शन टूट गया – फिर से कनेक्ट हो रहा है…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>कंप्यूटर चुनें</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>इस नेटवर्क पर Vision वाला कोई कंप्यूटर नहीं मिला। जाँचें कि Vision चल रहा है और दोनों डिवाइस एक ही Wi-Fi पर हैं – या कंप्यूटर पर Vision में दिख रहा QR कोड स्कैन करें।</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>पेयर किया गया</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>पेयर करने के लिए तैयार</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>पेयर नहीं है</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>QR कोड स्कैन करें</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>फिर से खोजें</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>{0} के साथ पेयर करें</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>कंप्यूटर पर Vision में फ़ोन पैनल खोलें, “नया फ़ोन पेयर करें” पर क्लिक करें और वहाँ दिखाया गया PIN डालें।</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>पेयर करें</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>कैमरे को अपने कंप्यूटर पर Vision में दिख रहे QR कोड की ओर करें</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>यह Vision का पेयरिंग कोड नहीं है</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>यह फ़ोन अब पेयर नहीं है – इसे फिर से पेयर करें</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>पहले कंप्यूटर के फ़ोन पैनल में “नया फ़ोन पेयर करें” पर क्लिक करें</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>गलत PIN या कोड</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>कंप्यूटर पर Vision अपडेट करें</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>यह चुना गया कंप्यूटर नहीं है</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>कंप्यूटर से अमान्य जवाब</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>कनेक्शन</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>पेयर किए गए कंप्यूटर से अपने आप कनेक्ट करें</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>कंप्यूटर चुनें</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>पेयर किए गए कंप्यूटर</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>कोई पेयर किया गया कंप्यूटर नहीं।</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>भूल जाएँ</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>फ़्रेम प्रति सेकंड</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps केवल उन फ़ोन पर काम करता है जो इसे सपोर्ट करते हैं और फ़ोन पर ज़्यादा भार डालता है।</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>स्क्रीन अंधेरी करें</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision अब भी वीडियो भेज रहा है। स्क्रीन जगाने के लिए टैप करें।</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Teams, Zoom या ब्राउज़र में Vision कैमरा चुनें – Windows पर इसका नाम “DirectShow Softcam” है।</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB केबल</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. डेवलपर विकल्प चालू करें: सेटिंग्स → फ़ोन के बारे में में “बिल्ड नंबर” पर 7 बार टैप करें।
+2. डेवलपर विकल्पों में “USB डीबगिंग” चालू करें।
+3. फ़ोन को केबल से उस कंप्यूटर से जोड़ें जिस पर Vision चल रहा है और डीबगिंग की अनुमति दें। फ़ोन अपने आप कनेक्ट हो जाएगा।</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>USB डीबगिंग चालू है</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>USB डीबगिंग बंद है</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>डेवलपर विकल्प खोलें</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>“फ़ोन के बारे में” खोलें</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>कंप्यूटर पर Vision में USB कनेक्शन बंद है</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>थीम</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>सिस्टम के अनुसार</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>लाइट</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>डार्क</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>इफ़ेक्ट</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>रैंडम इफ़ेक्ट</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>गायब हों</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>प्रकट हों</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>ज़ूम</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>फ़ोन गर्म है ({0} °C)। ठंडा करने के लिए क्वालिटी कम करें।</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>बैटरी कम है ({0}%)। चार्जर लगाएँ या क्वालिटी कम करें।</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>क्वालिटी कम करें</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>अपडेट</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>अपडेट अपने आप जाँचें</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>अभी जाँचें</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>अपडेट जाँचे जा रहे हैं…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>आपके पास नवीनतम संस्करण है।</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>अपडेट जाँचे नहीं जा सके। इंटरनेट कनेक्शन जाँचें।</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} उपलब्ध है</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>डाउनलोड करें</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>डाउनलोड हो रहा है… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} डाउनलोड हो गया</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>इंस्टॉल करें</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Vision को ऐप इंस्टॉल करने की अनुमति दें, फिर इंस्टॉल पर दोबारा टैप करें।</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>यह संस्करण छोड़ें</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>कंप्यूटर</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>छवि</value></data>
+  <data name="Section_App" xml:space="preserve"><value>ऐप</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>सहायता</value></data>
+</root>

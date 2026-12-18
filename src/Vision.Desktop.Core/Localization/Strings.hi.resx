@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Starting" xml:space="preserve"><value>शुरू हो रहा है...</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>चुनी गई शैली से टेलीपोर्ट करें (T)</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>टेलीपोर्ट के लिए कस्टम बैकग्राउंड चुनें</value></data>
+  <data name="Startup.Failed" xml:space="preserve"><value>स्टार्टअप सेटिंग नहीं बदली जा सकी: {0}</value></data>
+  <data name="Matting.Gpu" xml:space="preserve"><value>ग्राफ़िक्स कार्ड (अनुशंसित)</value></data>
+  <data name="Matting.Cpu" xml:space="preserve"><value>प्रोसेसर (CPU)</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>वर्चुअल कैमरा तैयार है</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>वर्चुअल कैमरा उपयोग में है</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>वर्चुअल कैमरा नहीं मिला (softcam.dll)</value></data>
+  <data name="VirtualCam.Error" xml:space="preserve"><value>वर्चुअल कैमरा: {0}</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam कैमरा नहीं बना सका। क्या कोई दूसरा ऐप इसे पहले से उपयोग कर रहा है?</value></data>
+  <data name="Phone.Waiting" xml:space="preserve"><value>फ़ोन की प्रतीक्षा हो रही है</value></data>
+  <data name="Phone.WaitingPort" xml:space="preserve"><value>फ़ोन की प्रतीक्षा हो रही है (पोर्ट {0})</value></data>
+  <data name="Phone.Connected" xml:space="preserve"><value>{0} से कनेक्ट है</value></data>
+  <data name="Phone.Disconnected" xml:space="preserve"><value>डिस्कनेक्ट हुआ, फ़ोन की प्रतीक्षा हो रही है</value></data>
+  <data name="Phone.Error" xml:space="preserve"><value>कनेक्शन त्रुटि: {0}</value></data>
+  <data name="Camera.Starting" xml:space="preserve"><value>कैमरा शुरू हो रहा है: {0}...</value></data>
+  <data name="Camera.Stopped" xml:space="preserve"><value>कैमरे ने काम करना बंद कर दिया: {0}</value></data>
+  <data name="Camera.Active" xml:space="preserve"><value>कैमरा: {0}</value></data>
+  <data name="Camera.StartFailed" xml:space="preserve"><value>कैमरा शुरू नहीं हो सका: {0}</value></data>
+  <data name="Camera.Unavailable" xml:space="preserve"><value>कैमरा उपलब्ध नहीं है</value></data>
+  <data name="Camera.OpenFailed" xml:space="preserve"><value>कैमरा खोला नहीं जा सका</value></data>
+  <data name="Camera.NoColor" xml:space="preserve"><value>कैमरा रंगीन छवि नहीं देता</value></data>
+  <data name="Camera.ReaderFailed" xml:space="preserve"><value>कैमरा शुरू नहीं हो सका ({0})</value></data>
+  <data name="Camera.AccessDenied" xml:space="preserve"><value>कैमरे की अनुमति नहीं है – सेटिंग्स → गोपनीयता → कैमरा देखें</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>कोई दूसरा ऐप (जैसे Teams) कैमरा उपयोग कर रहा है – उसे वहाँ बंद करें और उस ऐप में “DirectShow Softcam” कैमरा चुनें</value></data>
+  <data name="Camera.Disconnected" xml:space="preserve"><value>कैमरा डिस्कनेक्ट हो गया</value></data>
+  <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · प्रोसेसिंग {2:F0} ms · बैकग्राउंड {3:F0} ms</value></data>
+  <data name="Source.Phone" xml:space="preserve"><value>फ़ोन (Wi-Fi)</value></data>
+  <data name="Sources.SearchFailed" xml:space="preserve"><value>कैमरे नहीं खोजे जा सके: {0}</value></data>
+  <data name="Sources.None" xml:space="preserve"><value>इस कंप्यूटर पर कोई कैमरा नहीं मिला</value></data>
+  <data name="Sources.One" xml:space="preserve"><value>1 कैमरा मिला</value></data>
+  <data name="Sources.Many" xml:space="preserve"><value>मिले कैमरे: {0}</value></data>
+  <data name="Backgrounds.PickTitle" xml:space="preserve"><value>बैकग्राउंड चुनें</value></data>
+  <data name="Backgrounds.AddFailed" xml:space="preserve"><value>बैकग्राउंड नहीं जोड़ा जा सका: {0}</value></data>
+  <data name="Backgrounds.Off" xml:space="preserve"><value>बैकग्राउंड बंद</value></data>
+  <data name="Backgrounds.Active" xml:space="preserve"><value>बैकग्राउंड: {0} ({1})</value></data>
+  <data name="Backgrounds.SetFailed" xml:space="preserve"><value>बैकग्राउंड सेट नहीं हो सका: {0}</value></data>
+  <data name="Backgrounds.LoadingModel" xml:space="preserve"><value>बैकग्राउंड हटाने का मॉडल लोड हो रहा है...</value></data>
+  <data name="Backgrounds.ModelReady" xml:space="preserve"><value>मॉडल तैयार है ({0})</value></data>
+  <data name="Backgrounds.None" xml:space="preserve"><value>कोई बैकग्राउंड नहीं</value></data>
+  <data name="Backgrounds.Filter" xml:space="preserve"><value>चित्र और वीडियो</value></data>
+  <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>वीडियो नहीं खुल सका: {0}</value></data>
+  <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>चित्र नहीं पढ़ा जा सका: {0}</value></data>
+  <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>बैकग्राउंड बदलना रुक गया: {0}</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>Instant Transmission</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>Karasu Bunshin</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>Kawarimi no Jutsu</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>Kamui</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>Hiraishin no Jutsu</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>Shunshin no Jutsu</value></data>
+  <data name="Style.Apparition" xml:space="preserve"><value>Apparition</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Color.Red" xml:space="preserve"><value>लाल</value></data>
+  <data name="Color.Blue" xml:space="preserve"><value>नीला</value></data>
+  <data name="Color.Green" xml:space="preserve"><value>हरा</value></data>
+  <data name="Color.Yellow" xml:space="preserve"><value>पीला</value></data>
+  <data name="Color.Pink" xml:space="preserve"><value>गुलाबी</value></data>
+  <data name="Color.White" xml:space="preserve"><value>सफ़ेद</value></data>
+  <data name="Ui.Source" xml:space="preserve"><value>वीडियो स्रोत</value></data>
+  <data name="Ui.RefreshCameras" xml:space="preserve"><value>कैमरा सूची रीफ़्रेश करें</value></data>
+  <data name="Ui.Help" xml:space="preserve"><value>सहायता</value></data>
+  <data name="Ui.Settings" xml:space="preserve"><value>सेटिंग्स</value></data>
+  <data name="Ui.Background" xml:space="preserve"><value>बैकग्राउंड</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>विशेष इफ़ेक्ट</value></data>
+  <data name="Ui.RotateLeft" xml:space="preserve"><value>बाएँ घुमाएँ</value></data>
+  <data name="Ui.RotateRight" xml:space="preserve"><value>दाएँ घुमाएँ</value></data>
+  <data name="Ui.Mirror" xml:space="preserve"><value>मिरर</value></data>
+  <data name="Ui.ResetImage" xml:space="preserve"><value>छवि रीसेट करें</value></data>
+  <data name="Ui.TeleportButton" xml:space="preserve"><value>टेलीपोर्ट (T)</value></data>
+  <data name="Ui.AddBackground" xml:space="preserve"><value>बैकग्राउंड जोड़ें...</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>कस्टम बैकग्राउंड के साथ काम करता है। शॉर्टकट: T.</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>{0} से प्रेरित</value></data>
+  <data name="Ui.BeamColor" xml:space="preserve"><value>किरण का रंग</value></data>
+  <data name="Ui.GitHub" xml:space="preserve"><value>GitHub पर प्रोजेक्ट</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ मुझे एक कॉफ़ी पिलाएँ</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision मुफ़्त है। अगर यह उपयोगी लगे, तो आप प्रोजेक्ट का समर्थन कर सकते हैं।</value></data>
+  <data name="Help.VirtualCam" xml:space="preserve"><value>वर्चुअल कैमरा</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Teams, Zoom या Discord में “DirectShow Softcam” कैमरा चुनें।</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>पहले Vision शुरू करें, फिर कॉलिंग ऐप।</value></data>
+  <data name="Help.LocalCamera" xml:space="preserve"><value>कंप्यूटर कैमरा</value></data>
+  <data name="Help.LocalCameraOne" xml:space="preserve"><value>एक समय में केवल एक ऐप कैमरा उपयोग कर सकता है – इसे Teams में भी न चुनें।</value></data>
+  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>तस्वीर नहीं दिख रही? Windows गोपनीयता सेटिंग्स में डेस्कटॉप ऐप्स को कैमरा एक्सेस की अनुमति दें।</value></data>
+  <data name="Help.Phone" xml:space="preserve"><value>फ़ोन</value></data>
+  <data name="Help.PhoneWifi" xml:space="preserve"><value>कंप्यूटर और फ़ोन एक ही Wi-Fi नेटवर्क पर होने चाहिए।</value></data>
+  <data name="Help.PhonePorts" xml:space="preserve"><value>पोर्ट: 5000 (TCP, वीडियो), 5001 (UDP, खोज)।</value></data>
+  <data name="Help.Shortcuts" xml:space="preserve"><value>कीबोर्ड शॉर्टकट</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – टेलीपोर्ट</value></data>
+  <data name="Settings.MirrorTitle" xml:space="preserve"><value>स्रोत चुनने पर मिरर करें</value></data>
+  <data name="Settings.MirrorCameras" xml:space="preserve"><value>कंप्यूटर कैमरे</value></data>
+  <data name="Settings.MirrorPhone" xml:space="preserve"><value>फ़ोन</value></data>
+  <data name="Settings.Startup" xml:space="preserve"><value>स्टार्टअप</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Windows के साथ शुरू करें</value></data>
+  <data name="Settings.StartMinimized" xml:space="preserve"><value>छोटा करके शुरू करें</value></data>
+  <data name="Settings.Remember" xml:space="preserve"><value>पिछला बैकग्राउंड और स्रोत याद रखें</value></data>
+  <data name="Settings.Output" xml:space="preserve"><value>आउटपुट</value></data>
+  <data name="Settings.Matting" xml:space="preserve"><value>बैकग्राउंड हटाना</value></data>
+  <data name="Settings.OutputInfo" xml:space="preserve"><value>वर्चुअल कैमरा: 1280 × 720, 30 fps</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>भाषा</value></data>
+  <data name="Language.Auto" xml:space="preserve"><value>स्वचालित (सिस्टम)</value></data>
+  <data name="Window.Minimize" xml:space="preserve"><value>छोटा करें</value></data>
+  <data name="Window.Maximize" xml:space="preserve"><value>बड़ा करें</value></data>
+  <data name="Window.Restore" xml:space="preserve"><value>पहले आकार में लाएँ</value></data>
+  <data name="Window.Close" xml:space="preserve"><value>बंद करें</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Vision का नया संस्करण उपलब्ध है: {0}।</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>संस्करण {0} डाउनलोड हो रहा है… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>संस्करण {0} तैयार है। Vision बंद करने पर यह इंस्टॉल होगा।</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>अपडेट करें</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>अभी इंस्टॉल करें</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>डाउनलोड करें</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>नया क्या है</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>यह संस्करण छोड़ें</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>छिपाएँ</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>अपडेट जाँचे जा रहे हैं…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>आपके पास नवीनतम संस्करण है ({0})।</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>अपडेट जाँचे नहीं जा सके: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>अपडेट डाउनलोड नहीं हो सका: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>डाउनलोड की गई फ़ाइल खराब है या मेल नहीं खाती – अपडेट रोक दिया गया।</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>अपडेट रद्द कर दिया गया।</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>अपने आप डाउनलोड और इंस्टॉल करें</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>सिर्फ़ सूचित करें</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>अपडेट न जाँचें</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>अपडेट</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>अभी जाँचें</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>वर्चुअल कैमरा नहीं मिला — card_label="Vision" के साथ v4l2loopback लोड करें (README देखें)</value></data>
+  <data name="Settings.StartWithSystem" xml:space="preserve"><value>सिस्टम के साथ शुरू करें</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Teams, Zoom, Discord या OBS में “Vision” वर्चुअल कैमरा (v4l2loopback) चुनें।</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>तस्वीर नहीं दिख रही? जाँचें कि आपका उपयोगकर्ता video समूह में है और कोई दूसरा ऐप कैमरा उपयोग नहीं कर रहा।</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>हाथ के इशारे से चालू करें (~0.5 सेकंड रोकें)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>शांति का निशान (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>खुली हथेली (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>अंगूठा ऊपर (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>हाथ के इशारे की पहचान लोड नहीं हो सकी: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – टेलीपोर्ट के लिए हाथ का इशारा लगभग आधा सेकंड रोकें (विशेष इफ़ेक्ट पैनल में चालू करें)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>छवि</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>छवि सुधार</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>स्वचालित सुधार</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>चमक</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>कंट्रास्ट</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>व्हाइट बैलेंस (ठंडा – गर्म)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>फ़्रेमिंग</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>स्वचालित फ़्रेमिंग</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>फ़्रेम आपके साथ चलता है। पहली बार मॉडल लोड होता है (कुछ सेकंड)।</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>ज़ूम</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>क्षैतिज स्थिति</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>ऊर्ध्वाधर स्थिति</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>रीसेट करें</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>स्वचालित फ़्रेमिंग शुरू नहीं हो सकी: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>छवि प्रोसेसिंग विफल रही: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>धुंधला</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>धुंधलापन</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>बैकग्राउंड धुंधला चालू ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Vision दिखाएँ</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>बाहर निकलें</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>ट्रे और शॉर्टकट</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>सिस्टम ट्रे में छोटा करें</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>ग्लोबल टेलीपोर्ट शॉर्टकट ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>{0} शॉर्टकट सेट नहीं हो सका – कोई दूसरा ऐप इसका उपयोग कर रहा है।</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision का नया संस्करण</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – किसी भी ऐप से टेलीपोर्ट करें</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision संस्करण {0} पर अपडेट हो गया है।</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>वर्चुअल कैमरा सेट नहीं है (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>OBS वर्चुअल कैमरा शुरू नहीं हो सका। क्या OBS इसका उपयोग कर रहा है?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>कैमरे की अनुमति नहीं है – सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा → कैमरा देखें</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>एक बार की सेटअप: OBS Studio इंस्टॉल करें, उसे खोलें, “Start Virtual Camera” पर क्लिक करें, सिस्टम सेटिंग्स में एक्सटेंशन की अनुमति दें, फिर OBS बंद करें। इसके बाद Vision फिर से खोलें।</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Teams, Zoom या Discord में “OBS Virtual Camera” कैमरा चुनें।</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>तस्वीर नहीं दिख रही? सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा → कैमरा में Vision को अनुमति दें।</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>पोर्ट: 5002 (TCP, वीडियो), 5001 (UDP, खोज)।</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>फ़ोन</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>USB से {0} से कनेक्ट है</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>फ़ोन कनेक्शन अस्वीकार किया गया: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>यह फ़ोन पेयर नहीं है – इसे फिर से पेयर करें</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>पेयरिंग चालू नहीं है</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>गलत PIN या कोड</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>USB कनेक्शन इसी कंप्यूटर से आना चाहिए</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>फ़ोन पर Vision ऐप अपडेट करें</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>अमान्य कनेक्शन डेटा</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>{0} को पेयर किया गया</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>कोड {0} में समाप्त होगा</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>बैटरी {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>बैटरी {0}% (चार्ज हो रही है)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>फ़ोन गर्म हो रहा है</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>बैटरी कम है</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>फ़ोन की स्थिति</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>पेयरिंग</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>अपना फ़ोन पेयर करें ताकि केवल वही इस कंप्यूटर से कनेक्ट हो सके। इसके बाद पेयर किया गया फ़ोन अपने आप कनेक्ट होगा।</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>नया फ़ोन पेयर करें</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>फ़ोन पर Vision ऐप में QR कोड स्कैन करें, या यह कंप्यूटर चुनें और PIN डालें।</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>पेयर किए गए फ़ोन</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>कोई पेयर किया गया फ़ोन नहीं।</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>पेयरिंग हटाएँ</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB केबल</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>फ़ोन को USB केबल से कनेक्ट करें</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>adb टूल नहीं मिला – USB कनेक्शन उपलब्ध नहीं है</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>फ़ोन को USB केबल से कनेक्ट करें (USB डीबगिंग चालू करके)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>फ़ोन की स्क्रीन पर USB डीबगिंग की अनुमति दें</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} USB से कनेक्ट है – Vision ऐप में कनेक्ट पर टैप करें</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>USB कनेक्शन बंद है</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>फ़ोन पर डेवलपर विकल्पों में एक बार USB डीबगिंग चालू करें – Vision ऐप अपनी सेटिंग्स में तरीका बताता है। अगर कंप्यूटर फ़ोन को नहीं पहचानता, तो फ़ोन निर्माता का USB ड्राइवर इंस्टॉल करें।</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>फ़ोन पैनल में USB कनेक्शन बंद है</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>लाइट/डार्क थीम बदलें</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>एक रंग</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>बैकग्राउंड: एक रंग – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>बैकग्राउंड का रंग</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें। पूरी तरह पारदर्शी बैकग्राउंड के लिए सेटिंग्स में Spout2 चालू करें।</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें।</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>किनारे मुलायम करना</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>हरा</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>नीला</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>मैजेंटा</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>स्ट्रीमिंग (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Spout2 से वीडियो भेजें</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>OBS में Spout2 प्लगइन इंस्टॉल करें और Vision भेजने वाले के साथ Spout2 Capture स्रोत जोड़ें। एक रंग वाले बैकग्राउंड में केवल आप दिखते हैं – बाकी पारदर्शी है।</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: "Vision" भेजने वाला चालू है</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 काम नहीं कर रहा: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>तस्वीर में केवल आप रहते हैं। OBS में कैमरे पर इस रंग के साथ Chroma Key फ़िल्टर जोड़ें।</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>आकृति भरें</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>सुनहरा</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>चाँदी जैसा</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>इंद्रधनुष</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>बैंगनी</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>सियान</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>नारंगी</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>काला</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>धुएँ का रंग</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>पोर्टल का दृश्य</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>पहाड़</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>रेगिस्तान</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>समुद्र</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>रात का शहर</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>अंतरिक्ष</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>होलोग्राम</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>क्वांटम किरण</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>क्लोन</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>आपकी छवि</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>छवि चुनें…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>पोर्टल के लिए छवि</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>हर बार गायब होने पर रैंडम इफ़ेक्ट</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>चित्र</value></data>
+</root>

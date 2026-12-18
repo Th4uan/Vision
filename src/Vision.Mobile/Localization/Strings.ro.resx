@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>Neconectat</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>Se caută computerul tău...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Nu s-a găsit niciun computer. Verifică dacă Vision rulează pe PC și dacă ambele dispozitive sunt în aceeași rețea Wi-Fi – sau conectează telefonul cu un cablu USB.</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>Se conectează la {0}...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>Conectat la {0}</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>Permisiunea pentru cameră a fost refuzată</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>Conectarea a eșuat: {0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>Conexiune pierdută: {0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>Deconectat</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>Conectat</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} cadre · JPEG {1:F0} ms · pierdute {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>Previzualizarea apare după conectare</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>Conectează-te la computer</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>Deconectează</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>Comută între camera din față și cea din spate</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>Rezoluție</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>Calitate</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>Setări</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>Limbă</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>Automat (sistem)</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Cum te conectezi</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Pornește Vision pe computer.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>Telefonul și computerul trebuie să fie în aceeași rețea Wi-Fi – sau legate prin cablu USB.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Atinge „Conectează-te la computer”. Prima dată, asociază telefonul: scanează codul QR sau introdu PIN-ul din panoul Telefon din Vision de pe computer.</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Închide</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>Proiectul pe GitHub</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Se reconectează</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Anulează</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Alege computerul</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>Computerul a refuzat conexiunea: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>computerul nu a răspuns</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Conectat la {0} prin USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Conexiune pierdută – se reconectează…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Alege un computer</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>Nu s-a găsit niciun computer cu Vision în această rețea. Verifică dacă Vision rulează și dacă ambele dispozitive sunt pe același Wi-Fi – sau scanează codul QR afișat de Vision pe computer.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Asociat</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Gata de asociere</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Neasociat</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Scanează codul QR</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Caută din nou</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Asociere cu {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>Pe computer, deschide panoul Telefon din Vision, apasă „Asociază un telefon nou” și introdu PIN-ul afișat acolo.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Asociază</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Îndreaptă camera spre codul QR afișat de Vision pe computer</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Acesta nu e un cod de asociere Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>acest telefon nu mai e asociat – asociază-l din nou</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>mai întâi apasă „Asociază un telefon nou” în panoul Telefon de pe computer</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>PIN sau cod greșit</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>actualizează Vision pe computer</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>acesta nu este computerul ales</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>răspuns nevalid de la computer</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Conexiune</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Conectare automată la un computer asociat</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Alege computerul</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Computere asociate</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Niciun computer asociat.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Uită</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Cadre pe secundă</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps funcționează doar pe telefoanele care îl suportă și solicită mai mult telefonul.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Întunecă ecranul</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision trimite în continuare video. Atinge pentru a trezi ecranul.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>În Teams, Zoom sau browser, alege camera Vision – pe Windows se numește „DirectShow Softcam”.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>Cablu USB</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Activează opțiunile pentru dezvoltatori: în Setări → Despre telefon, atinge de 7 ori „Numărul versiunii”.
+2. În opțiunile pentru dezvoltatori, activează „Depanare USB”.
+3. Conectează telefonul cu un cablu la un computer pe care rulează Vision și permite depanarea. Telefonul se conectează apoi singur.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>Depanarea USB e activată</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>Depanarea USB e dezactivată</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Deschide opțiunile pentru dezvoltatori</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Deschide „Despre telefon”</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>Conexiunea USB e oprită în Vision pe computer</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Temă</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Ca sistemul</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Luminoasă</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Întunecată</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Efect</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Efect aleatoriu</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Dispari</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Apari</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>Telefonul e fierbinte ({0} °C). Redu calitatea ca să se răcească.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Baterie descărcată ({0}%). Conectează încărcătorul sau redu calitatea.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Redu calitatea</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Actualizări</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Caută automat actualizări</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Verifică acum</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Se caută actualizări…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Ai cea mai nouă versiune.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Nu s-au putut căuta actualizări. Verifică conexiunea la internet.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} este disponibil</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Descarcă</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Se descarcă… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} a fost descărcat</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Instalează</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Permite aplicației Vision să instaleze aplicații, apoi atinge din nou Instalează.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Omite această versiune</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Computer</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Imagine</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Aplicație</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Ajutor</value></data>
+</root>

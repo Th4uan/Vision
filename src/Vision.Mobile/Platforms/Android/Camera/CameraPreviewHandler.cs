@@ -37,7 +37,9 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
     {
         base.ConnectHandler(platformView);
         VirtualView.RebindRequested += Rebind;
-        platformView.SetOnTouchListener(new FocusListener(this));
+        VirtualView.ZoomRequested += ApplyZoom;
+        VirtualView.RotationRequested += ApplyRotation;
+        platformView.SetOnTouchListener(new FocusListener(this, new Android.Views.ScaleGestureDetector(MauiContext!.Context!, new PinchListener(this))));
 
         var context = MauiContext!.Context!;
         var executor = ContextCompat.GetMainExecutor(context);
@@ -106,6 +108,7 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         _provider.UnbindAll();
         _camera = _provider.BindToLifecycle(
             (ILifecycleOwner)Platform.CurrentActivity!, selector, _preview, _analysis);
+        ApplyZoom();
 
         if (_frameRateChecked || VirtualView.ScanMode || CameraSettings.FrameRate <= 30) return;
 
@@ -143,6 +146,42 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
 
     private static int Upper(Range range) => ((Java.Lang.Integer)range.Upper!).IntValue();
 
+    private void ApplyRotation()
+    {
+        if (PlatformView?.Display is not { } display) return;
+
+        try
+        {
+            var rotation = (int)display.Rotation;
+            if (_analysis is not null) _analysis.TargetRotation = rotation;
+            if (_preview is not null) _preview.TargetRotation = rotation;
+        }
+        catch (Java.Lang.Exception)
+        {
+        }
+    }
+
+    private void ApplyZoom()
+    {
+        if (_camera is null || VirtualView is null || VirtualView.ScanMode) return;
+
+        try
+        {
+            _camera.CameraControl.SetLinearZoom((float)VirtualView.Zoom);
+        }
+        catch (Java.Lang.Exception)
+        {
+        }
+    }
+
+    internal void Pinch(float factor)
+    {
+        if (VirtualView is null || VirtualView.ScanMode) return;
+
+        VirtualView.RaiseZoomChanged(VirtualView.Zoom + (factor - 1f) * 0.6);
+        ApplyZoom();
+    }
+
     internal void Focus(PreviewView view, float x, float y)
     {
         if (_camera is null || VirtualView?.ScanMode != false) return;
@@ -165,6 +204,8 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
     {
         _disconnected = true;
         VirtualView.RebindRequested -= Rebind;
+        VirtualView.ZoomRequested -= ApplyZoom;
+        VirtualView.RotationRequested -= ApplyRotation;
         platformView.SetOnTouchListener(null);
         _provider?.UnbindAll();
         _analysis?.ClearAnalyzer();
@@ -172,12 +213,34 @@ public class CameraPreviewHandler : ViewHandler<CameraPreview, PreviewView>
         base.DisconnectHandler(platformView);
     }
 
-    private sealed class FocusListener(CameraPreviewHandler handler) : Java.Lang.Object, Android.Views.View.IOnTouchListener
+    private sealed class FocusListener(CameraPreviewHandler handler, Android.Views.ScaleGestureDetector pinch)
+        : Java.Lang.Object, Android.Views.View.IOnTouchListener
     {
+        private bool _pinched;
+
         public bool OnTouch(Android.Views.View? view, Android.Views.MotionEvent? e)
         {
-            if (e?.Action == Android.Views.MotionEventActions.Up && view is PreviewView preview)
-                handler.Focus(preview, e.GetX(), e.GetY());
+            if (e is null) return true;
+
+            pinch.OnTouchEvent(e);
+            if (e.PointerCount > 1 || pinch.IsInProgress)
+                _pinched = true;
+
+            if (e.ActionMasked == Android.Views.MotionEventActions.Up)
+            {
+                if (!_pinched && view is PreviewView preview)
+                    handler.Focus(preview, e.GetX(), e.GetY());
+                _pinched = false;
+            }
+            return true;
+        }
+    }
+
+    private sealed class PinchListener(CameraPreviewHandler handler) : Android.Views.ScaleGestureDetector.SimpleOnScaleGestureListener
+    {
+        public override bool OnScale(Android.Views.ScaleGestureDetector detector)
+        {
+            handler.Pinch(detector.ScaleFactor);
             return true;
         }
     }

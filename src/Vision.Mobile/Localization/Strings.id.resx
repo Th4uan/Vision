@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>Tidak terhubung</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>Mencari komputer Anda...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Komputer tidak ditemukan. Pastikan Vision berjalan di PC dan kedua perangkat ada di jaringan Wi-Fi yang sama – atau hubungkan ponsel dengan kabel USB.</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>Menghubungkan ke {0}...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>Terhubung ke {0}</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>Izin kamera ditolak</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>Tidak dapat terhubung: {0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>Koneksi terputus: {0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>Terputus</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>Terhubung</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} frame · JPEG {1:F0} ms · terlewat {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>Pratinjau muncul setelah terhubung</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>Hubungkan ke komputer</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>Putuskan</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>Ganti kamera depan dan belakang</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>Resolusi</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>Kualitas</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>Otomatis (sistem)</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Cara menghubungkan</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Jalankan Vision di komputer Anda.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>Ponsel dan komputer harus berada di jaringan Wi-Fi yang sama – atau terhubung dengan kabel USB.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Ketuk “Hubungkan ke komputer”. Pertama kali, pasangkan ponsel: pindai kode QR atau masukkan PIN dari panel Ponsel di Vision pada komputer.</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>Proyek di GitHub</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Menghubungkan ulang</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Pilih komputer Anda</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>Komputer menolak koneksi: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>komputer tidak merespons</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Terhubung ke {0} lewat USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Koneksi terputus – menghubungkan ulang…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Pilih komputer</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>Tidak ada komputer dengan Vision di jaringan ini. Pastikan Vision berjalan dan kedua perangkat ada di Wi-Fi yang sama – atau pindai kode QR yang ditampilkan Vision di komputer.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Terpasang</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Siap dipasangkan</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Belum dipasangkan</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Pindai kode QR</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Cari lagi</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Pasangkan dengan {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>Di komputer, buka panel Ponsel di Vision, klik “Pasangkan ponsel baru”, dan masukkan PIN yang ditampilkan.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Pasangkan</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Arahkan kamera ke kode QR yang ditampilkan Vision di komputer Anda</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Ini bukan kode pemasangan Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>ponsel ini tidak lagi terpasang – pasangkan lagi</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>klik “Pasangkan ponsel baru” di panel Ponsel pada komputer terlebih dahulu</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>PIN atau kode salah</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>perbarui Vision di komputer</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>ini bukan komputer yang dipilih</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>respons tidak valid dari komputer</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Koneksi</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Hubungkan otomatis ke komputer terpasang</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Pilih komputer</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Komputer terpasang</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Tidak ada komputer terpasang.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Lupakan</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Frame per detik</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps hanya bekerja di ponsel yang mendukungnya dan membuat ponsel lebih berat.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Gelapkan layar</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision masih mengirim video. Ketuk untuk menyalakan layar.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Di Teams, Zoom, atau browser, pilih kamera Vision – di Windows namanya “DirectShow Softcam”.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>Kabel USB</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Aktifkan opsi pengembang: di Setelan → Tentang ponsel, ketuk “Nomor build” 7 kali.
+2. Di opsi pengembang, aktifkan “Debugging USB”.
+3. Hubungkan ponsel dengan kabel ke komputer yang menjalankan Vision dan izinkan debugging. Ponsel lalu terhubung sendiri.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>Debugging USB aktif</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>Debugging USB mati</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Buka opsi pengembang</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Buka “Tentang ponsel”</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>Koneksi USB dimatikan di Vision pada komputer</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Ikuti sistem</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Terang</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Gelap</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Efek</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Efek acak</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Menghilang</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Muncul</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>Ponsel panas ({0} °C). Turunkan kualitas untuk mendinginkannya.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Baterai lemah ({0}%). Colokkan pengisi daya atau turunkan kualitas.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Turunkan kualitas</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Pembaruan</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Periksa pembaruan otomatis</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Periksa sekarang</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Memeriksa pembaruan…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Anda memakai versi terbaru.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Tidak dapat memeriksa pembaruan. Periksa koneksi internet.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} tersedia</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Unduh</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Mengunduh… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} sudah diunduh</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Pasang</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Izinkan Vision memasang aplikasi, lalu ketuk Pasang lagi.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Lewati versi ini</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Komputer</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Bantuan</value></data>
+</root>

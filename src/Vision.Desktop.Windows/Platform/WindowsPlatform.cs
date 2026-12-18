@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Security.Cryptography;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
 
@@ -11,6 +12,7 @@ using Vision.Desktop.Windows.Sources;
 using Vision.Desktop.Core.VirtualCam;
 using Vision.Desktop.Windows.VirtualCam;
 using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Core.Settings;
 using Vision.Protocol;
 
 namespace Vision.Desktop.Windows.Platform;
@@ -22,6 +24,12 @@ public sealed class WindowsPlatform : IDesktopPlatform
     public IPreviewSurface Preview { get; } = new WpfPreviewSurface();
 
     public IFilePickerService FilePicker { get; } = new FilePickerService();
+
+    public ISecretStore Secrets { get; } = new FileSecretStore(
+        data => ProtectedData.Protect(data, Entropy, DataProtectionScope.CurrentUser),
+        data => ProtectedData.Unprotect(data, Entropy, DataProtectionScope.CurrentUser));
+
+    private static readonly byte[] Entropy = "Vision.PairingKeys"u8.ToArray();
 
     public bool IsStartupEnabled => StartupService.IsEnabled;
 

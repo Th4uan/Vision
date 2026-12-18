@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Vision.Mobile.ViewModels"
@@ -89,9 +89,9 @@
     </ContentPage.Resources>
 
     <Grid>
-        <Grid x:Name="Root" RowDefinitions="Auto,*">
+        <Grid x:Name="Root" RowDefinitions="Auto,Auto,*">
 
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10" Padding="16,10,12,4">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10" Padding="16,10,12,4">
                 <Border WidthRequest="32" HeightRequest="32" StrokeThickness="0"
                         BackgroundColor="{StaticResource Accent}" StrokeShape="RoundRectangle 9"
                         VerticalOptions="Center">
@@ -101,14 +101,14 @@
                 <Label Grid.Column="1" Text="Vision" TextColor="{DynamicResource TextPrimary}" FontSize="20" FontAttributes="Bold"
                        VerticalOptions="Center" />
 
-                <Border Grid.Column="2" Padding="10,6" StrokeThickness="0" VerticalOptions="Center"
+                <Border Grid.Column="2" Padding="10,6" StrokeThickness="0" VerticalOptions="Center" HorizontalOptions="End"
                         BackgroundColor="{DynamicResource Card}" StrokeShape="RoundRectangle 14">
-                    <HorizontalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
                         <Ellipse WidthRequest="8" HeightRequest="8" VerticalOptions="Center"
                                  Style="{StaticResource StatusDot}" />
-                        <Label Text="{Binding ConnectionText}" TextColor="{DynamicResource TextPrimary}" FontSize="12"
+                        <Label Grid.Column="1" Text="{Binding ConnectionText}" TextColor="{DynamicResource TextPrimary}" FontSize="12"
                                VerticalOptions="Center" MaxLines="1" LineBreakMode="TailTruncation" />
-                    </HorizontalStackLayout>
+                    </Grid>
                 </Border>
 
                 <Button Grid.Column="3" Text="⚙" Style="{StaticResource RoundIconButton}"
@@ -116,7 +116,23 @@
                         SemanticProperties.Description="{loc:T Key=Label_Settings}" />
             </Grid>
 
-            <Border x:Name="PreviewCard" Grid.Row="1" Margin="12,6,12,12"
+            <Border Grid.Row="1" Margin="12,6,12,0" Padding="14,10" StrokeThickness="0"
+                    BackgroundColor="{StaticResource Accent}" StrokeShape="RoundRectangle 18"
+                    IsVisible="{Binding IsUpdateVisible}">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <Label Text="{Binding UpdateText}" TextColor="White" FontSize="13" FontAttributes="Bold"
+                           VerticalOptions="Center" MaxLines="2" LineBreakMode="TailTruncation" />
+                    <Button Grid.Column="1" Text="{Binding UpdateButtonText}" Command="{Binding UpdateCommand}"
+                            BackgroundColor="White" TextColor="{StaticResource Accent}" FontSize="13" FontAttributes="Bold"
+                            CornerRadius="14" HeightRequest="36" Padding="12,0" />
+                    <Button Grid.Column="2" Text="✕" Command="{Binding HideUpdateCommand}"
+                            BackgroundColor="Transparent" TextColor="White" FontSize="14"
+                            WidthRequest="36" HeightRequest="36" Padding="0"
+                            SemanticProperties.Description="{loc:T Key=Button_Close}" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="PreviewCard" Grid.Row="2" Margin="12,6,12,12"
                     StrokeThickness="0" BackgroundColor="Black" StrokeShape="RoundRectangle 24">
                 <Grid>
                     <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8" Padding="24">
@@ -134,13 +150,58 @@
 
                     <Border VerticalOptions="Start" HorizontalOptions="Center"
                             Margin="16" Padding="14,7" StrokeThickness="0"
-                            BackgroundColor="#B3000000" StrokeShape="RoundRectangle 16">
+                            BackgroundColor="#B3000000" StrokeShape="RoundRectangle 16"
+                            IsVisible="{Binding IsStatusVisible}">
                         <Label Text="{Binding Status}" TextColor="White" FontSize="13"
                                MaxLines="3" LineBreakMode="TailTruncation"
                                HorizontalTextAlignment="Center" />
                     </Border>
 
-                    <VerticalStackLayout VerticalOptions="End" Spacing="10" Padding="16,0,16,16">
+                    <Border VerticalOptions="Start" Margin="16" Padding="12,8" StrokeThickness="0"
+                            BackgroundColor="#E6C0392B" StrokeShape="RoundRectangle 16"
+                            IsVisible="{Binding IsWarningVisible}">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                            <Label Text="{Binding WarningText}" TextColor="White" FontSize="12"
+                                   VerticalOptions="Center" MaxLines="3" LineBreakMode="TailTruncation" />
+                            <Button Grid.Column="1" Text="{loc:T Key=Warning_Lower}" Command="{Binding LowerQualityCommand}"
+                                    IsVisible="{Binding CanLowerQuality}"
+                                    BackgroundColor="White" TextColor="#C0392B" FontSize="12" FontAttributes="Bold"
+                                    CornerRadius="14" HeightRequest="34" Padding="10,0" />
+                            <Button Grid.Column="2" Text="✕" Command="{Binding DismissWarningCommand}"
+                                    BackgroundColor="Transparent" TextColor="White" FontSize="14"
+                                    WidthRequest="34" HeightRequest="34" Padding="0"
+                                    SemanticProperties.Description="{loc:T Key=Button_Close}" />
+                        </Grid>
+                    </Border>
+
+                    <VerticalStackLayout x:Name="BottomControls" VerticalOptions="End" Spacing="8" Padding="16,0,16,16">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6" HeightRequest="28" Margin="6,0" IsVisible="{Binding IsConnected}">
+                            <Label Text="🔍" FontSize="13" VerticalOptions="Center"
+                                   SemanticProperties.Description="{loc:T Key=Label_Zoom}" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="1" Value="{Binding Zoom}"
+                                    MinimumTrackColor="{StaticResource AccentLight}" MaximumTrackColor="#66FFFFFF"
+                                    ThumbColor="White" />
+                        </Grid>
+
+                        <Border Padding="6" StrokeThickness="0" BackgroundColor="#B3000000"
+                                StrokeShape="RoundRectangle 22" IsVisible="{Binding IsRemoteVisible}">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                                <Picker ItemsSource="{Binding RemoteEffects}"
+                                        SelectedItem="{Binding SelectedRemoteEffect, Mode=TwoWay}"
+                                        IsEnabled="{Binding CanPickRemoteEffect}"
+                                        Title="{loc:T Key=Remote_Effect}" TextColor="White" TitleColor="#B0B0C0"
+                                        FontSize="13" HeightRequest="40" Margin="8,0,0,0" VerticalOptions="Center" />
+                                <Button Grid.Column="1" Text="🎲" Command="{Binding ToggleRemoteRandomCommand}"
+                                        BackgroundColor="{Binding RandomButtonColor}" TextColor="White"
+                                        WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0" FontSize="17"
+                                        SemanticProperties.Description="{loc:T Key=Remote_Random}" />
+                                <Button Grid.Column="2" Text="{Binding RemoteTeleportText}" Command="{Binding RemoteTeleportCommand}"
+                                        IsEnabled="{Binding CanRemoteTeleport}"
+                                        BackgroundColor="{StaticResource AccentLight}" TextColor="White"
+                                        FontSize="13" FontAttributes="Bold" CornerRadius="20" HeightRequest="40" Padding="14,0" />
+                            </Grid>
+                        </Border>
+
                         <Border HorizontalOptions="Center" Padding="12,5" StrokeThickness="0"
                                 BackgroundColor="#99000000" StrokeShape="RoundRectangle 12"
                                 IsVisible="{Binding IsConnected}">
@@ -183,7 +244,7 @@
                     StrokeShape="RoundRectangle 28,28,0,0">
                 <Grid RowDefinitions="Auto,*">
                     <VerticalStackLayout Spacing="12" Padding="20,10,20,8" BackgroundColor="Transparent">
-                        <BoxView WidthRequest="44" HeightRequest="5" CornerRadius="2.5"
+                        <BoxView x:Name="SheetHandle" WidthRequest="44" HeightRequest="5" CornerRadius="2.5"
                                  Color="{DynamicResource Handle}" HorizontalOptions="Center" />
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{loc:T Key=Label_Settings}" TextColor="{DynamicResource TextPrimary}" FontSize="20"
@@ -196,6 +257,9 @@
 
                 <ScrollView Grid.Row="1">
                     <VerticalStackLayout Spacing="14" Padding="20,6,20,24">
+
+                        <Label Text="{loc:T Key=Section_Connection}" TextColor="{DynamicResource TextPrimary}" FontSize="16"
+                               FontAttributes="Bold" Margin="4,6,0,-4" />
 
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="10">
@@ -233,17 +297,9 @@
                             </VerticalStackLayout>
                         </Border>
 
-                        <Border Style="{StaticResource CardBox}">
-                            <VerticalStackLayout Spacing="8">
-                                <Label Text="{loc:T Key=Label_Usb}" Style="{StaticResource CardLabel}" />
-                                <Label Text="{loc:T Key=Usb_Steps}" TextColor="{DynamicResource TextPrimary}" FontSize="14" />
-                                <Label Text="{Binding UsbDebugText}" TextColor="{DynamicResource AccentText}" FontSize="13"
-                                       FontAttributes="Bold" />
-                                <Button Text="{Binding UsbSettingsButtonText}" Command="{Binding OpenUsbSettingsCommand}"
-                                        BackgroundColor="{DynamicResource Hairline}" TextColor="{DynamicResource TextPrimary}"
-                                        CornerRadius="14" HeightRequest="44" FontSize="13" />
-                            </VerticalStackLayout>
-                        </Border>
+
+                        <Label Text="{loc:T Key=Section_Picture}" TextColor="{DynamicResource TextPrimary}" FontSize="16"
+                               FontAttributes="Bold" Margin="4,6,0,-4" />
 
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="10">
@@ -270,6 +326,7 @@
                             </VerticalStackLayout>
                         </Border>
 
+
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="10">
                                 <Label Text="{loc:T Key=Label_FrameRate}" Style="{StaticResource CardLabel}" />
@@ -292,6 +349,7 @@
                             </VerticalStackLayout>
                         </Border>
 
+
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="4">
                                 <Grid ColumnDefinitions="*,Auto">
@@ -308,6 +366,10 @@
                                         ThumbColor="{StaticResource AccentLight}" />
                             </VerticalStackLayout>
                         </Border>
+
+
+                        <Label Text="{loc:T Key=Section_App}" TextColor="{DynamicResource TextPrimary}" FontSize="16"
+                               FontAttributes="Bold" Margin="4,6,0,-4" />
 
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="10">
@@ -330,23 +392,53 @@
                             </VerticalStackLayout>
                         </Border>
 
-                        <Label Text="{loc:T Key=Label_Language}" Style="{StaticResource CardLabel}" />
-                        <CollectionView ItemsSource="{Binding Languages}"
-                                        SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
-                                        SelectionMode="Single" HeightRequest="312">
-                            <CollectionView.ItemsLayout>
-                                <GridItemsLayout Orientation="Vertical" Span="2"
-                                                 HorizontalItemSpacing="8" VerticalItemSpacing="8" />
-                            </CollectionView.ItemsLayout>
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate x:DataType="loc:LocalizedText">
-                                    <Border Padding="12,0" HeightRequest="44" Style="{StaticResource OptionBorder}">
-                                        <Label Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
-                                               VerticalOptions="Center" MaxLines="1" LineBreakMode="TailTruncation" />
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
+
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{loc:T Key=Label_Language}" Style="{StaticResource CardLabel}" />
+                                <CollectionView ItemsSource="{Binding Languages}"
+                                                SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                                SelectionMode="Single" HeightRequest="572">
+                                    <CollectionView.ItemsLayout>
+                                        <GridItemsLayout Orientation="Vertical" Span="2"
+                                                         HorizontalItemSpacing="8" VerticalItemSpacing="8" />
+                                    </CollectionView.ItemsLayout>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate x:DataType="loc:LocalizedText">
+                                            <Border Padding="12,0" HeightRequest="44" Style="{StaticResource OptionBorder}">
+                                                <Label Text="{Binding Name}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
+                                                       VerticalOptions="Center" MaxLines="1" LineBreakMode="TailTruncation" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+        
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{loc:T Key=Label_Updates}" Style="{StaticResource CardLabel}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <Label Text="{loc:T Key=Update_Auto}" TextColor="{DynamicResource TextPrimary}" FontSize="14"
+                                           VerticalOptions="Center" />
+                                    <Switch Grid.Column="1" IsToggled="{Binding AutoUpdate}"
+                                            OnColor="{StaticResource Accent}" ThumbColor="White" />
+                                </Grid>
+                                <Button Text="{loc:T Key=Update_CheckNow}" Command="{Binding CheckUpdatesCommand}"
+                                        BackgroundColor="{DynamicResource Hairline}" TextColor="{DynamicResource TextPrimary}"
+                                        CornerRadius="14" HeightRequest="44" FontSize="13" />
+                                <Label Text="{Binding UpdateStatus}" TextColor="{DynamicResource TextMuted}" FontSize="12" />
+                                <Button Text="{loc:T Key=Update_Skip}" Command="{Binding SkipUpdateCommand}"
+                                        IsVisible="{Binding IsUpdateVisible}"
+                                        BackgroundColor="Transparent" TextColor="{DynamicResource TextMuted}"
+                                        FontSize="13" HeightRequest="36" Padding="8,0" HorizontalOptions="Start" />
+                            </VerticalStackLayout>
+                        </Border>
+
+
+                        <Label Text="{loc:T Key=Section_Help}" TextColor="{DynamicResource TextPrimary}" FontSize="16"
+                               FontAttributes="Bold" Margin="4,6,0,-4" />
 
                         <Border Style="{StaticResource CardBox}">
                             <VerticalStackLayout Spacing="8">
@@ -385,6 +477,19 @@
                                 </Label>
                             </VerticalStackLayout>
                         </Border>
+
+                        <Border Style="{StaticResource CardBox}">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{loc:T Key=Label_Usb}" Style="{StaticResource CardLabel}" />
+                                <Label Text="{loc:T Key=Usb_Steps}" TextColor="{DynamicResource TextPrimary}" FontSize="14" />
+                                <Label Text="{Binding UsbDebugText}" TextColor="{DynamicResource AccentText}" FontSize="13"
+                                       FontAttributes="Bold" />
+                                <Button Text="{Binding UsbSettingsButtonText}" Command="{Binding OpenUsbSettingsCommand}"
+                                        BackgroundColor="{DynamicResource Hairline}" TextColor="{DynamicResource TextPrimary}"
+                                        CornerRadius="14" HeightRequest="44" FontSize="13" />
+                            </VerticalStackLayout>
+                        </Border>
+
 
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding AppVersion}" TextColor="{DynamicResource TextMuted}" FontSize="12"

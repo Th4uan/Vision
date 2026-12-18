@@ -7,6 +7,7 @@ using System.Security;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
+using Vision.Desktop.Core.Effects.Teleport;
 using Vision.Desktop.Core.Gestures;
 using Vision.Desktop.Core.Localization;
 using Vision.Desktop.Core.Networking;
@@ -30,6 +31,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private readonly AppSettings _settings = AppSettings.Load();
     private readonly PairingService _pairing;
     private readonly FrameReceiver _receiver;
+    private TeleportEffect.State _remoteTeleportState;
     private readonly AdbBridge _usb;
     private DiscoveryResponder? _discovery;
     private readonly FramePipeline _pipeline = new();
@@ -60,7 +62,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel(IDesktopPlatform platform)
     {
         _platform = platform;
-        _pairing = new PairingService(_settings);
+        _pairing = new PairingService(_settings, platform.Secrets);
         _receiver = new FrameReceiver(platform.FramePorts, _pairing.Identity, _pairing);
         platform.ThemeChanged += () => _platform.Post(() => OnPropertyChanged(nameof(IsDarkTheme)));
         _usb = new AdbBridge(() => _receiver.Port);
@@ -117,6 +119,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             var name = hello.PhoneName;
             var key = hello.Mode == HandshakeMode.Usb ? "Phone.ConnectedUsb" : "Phone.Connected";
             SetPhoneStatus(() => Loc.T(key, name));
+            _platform.Post(SendRemoteState);
         };
         _receiver.Paired += (hello, key) => _pairing.Remember(hello, key);
         _receiver.Disconnected += () =>
@@ -130,6 +133,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
         };
         _receiver.Rejected += reason => SetPhoneStatus(() => Loc.T("Phone.Rejected", DescribeRejection(reason)));
         _receiver.Failed += message => SetPhoneStatus(() => Loc.T("Phone.Error", message));
+        _receiver.RemoteCommandReceived += command => _platform.Post(() => OnRemoteCommand(command));
+        TeleportStyles.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(TeleportStylesViewModel.SelectedItem) or nameof(TeleportStylesViewModel.RandomMode))
+                SendRemoteState();
+        };
         _receiver.PhoneStatusReceived += status => _platform.Post(() =>
         {
             Phone.UpdateStatus(status);
@@ -663,8 +672,44 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private bool DefaultMirror(VideoSourceItem source) => source.IsPhone ? _settings.MirrorPhone : _settings.MirrorCameras;
 
+    private void OnRemoteCommand(RemoteCommand command)
+    {
+        switch (command.Action)
+        {
+            case RemoteActions.Teleport when TeleportCommand.CanExecute(null):
+                TeleportCommand.Execute(null);
+                break;
+            case RemoteActions.Select when !TeleportStyles.RandomMode
+                                           && TeleportStyles.Items.FirstOrDefault(i => i.Id == command.Effect) is { } item:
+                TeleportStyles.SelectedItem = item;
+                break;
+            case RemoteActions.Random:
+                TeleportStyles.RandomMode = true;
+                break;
+            case RemoteActions.Fixed:
+                TeleportStyles.RandomMode = false;
+                break;
+        }
+        SendRemoteState();
+    }
+
+    private void SendRemoteState()
+    {
+        if (!_phoneConnected || _disposed) return;
+        var state = _pipeline.Teleport.Current;
+        _remoteTeleportState = state;
+        _receiver.SendRemoteState(new RemoteState(
+            [.. TeleportStyles.Items.Select(i => new RemoteEffect(i.Id, i.Name))],
+            _settings.TeleportStyle,
+            TeleportStyles.RandomMode,
+            CanTeleport(),
+            state is TeleportEffect.State.Vanishing or TeleportEffect.State.Appearing,
+            state == TeleportEffect.State.Gone));
+    }
+
     private void OnBackgroundActiveChanged()
     {
+        SendRemoteState();
         TeleportCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(TeleportHint));
 
@@ -684,6 +729,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(UpdatedText));
 
         Phone.OnLanguageChanged();
+        SendRemoteState();
 
         if (_source.IsPhone)
             Status = PhoneStatusText();
@@ -869,6 +915,12 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     private void OnFrameComposed(byte[] frame)
     {
+        if (_phoneConnected && _pipeline.Teleport.Current is var teleportState && teleportState != _remoteTeleportState)
+        {
+            _remoteTeleportState = teleportState;
+            _platform.Post(SendRemoteState);
+        }
+
         if (!_outputEnabled) return;
 
         SendVirtualCamera(frame);

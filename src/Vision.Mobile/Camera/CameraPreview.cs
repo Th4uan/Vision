@@ -8,6 +8,12 @@ public sealed class CameraPreview : View
 
     public event Action<double, double>? Focused;
 
+    public event Action<double>? ZoomChanged;
+
+    internal event Action? ZoomRequested;
+
+    internal event Action? RotationRequested;
+
     internal event Action? RebindRequested;
 
     public CameraPreview(bool useFrontCamera = false, bool scanMode = false)
@@ -20,6 +26,20 @@ public sealed class CameraPreview : View
 
     public bool ScanMode { get; }
 
+    public double Zoom { get; private set; }
+
+    public void SetZoom(double zoom)
+    {
+        Zoom = Math.Clamp(zoom, 0, 1);
+        ZoomRequested?.Invoke();
+    }
+
+    internal void RaiseZoomChanged(double zoom)
+    {
+        Zoom = Math.Clamp(zoom, 0, 1);
+        ZoomChanged?.Invoke(Zoom);
+    }
+
     public void SwitchCamera()
     {
         UseFrontCamera = !UseFrontCamera;
@@ -27,6 +47,8 @@ public sealed class CameraPreview : View
     }
 
     public void ApplySettings() => RebindRequested?.Invoke();
+
+    public void UpdateRotation() => RotationRequested?.Invoke();
 
     internal void RaiseFrameReady(byte[] jpeg, int rotation) => FrameReady?.Invoke(jpeg, rotation);
 

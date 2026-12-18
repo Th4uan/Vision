@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Starting" xml:space="preserve"><value>Spúšťa sa...</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportovať zvoleným štýlom (T)</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Na teleport si vyber vlastné pozadie</value></data>
+  <data name="Startup.Failed" xml:space="preserve"><value>Nastavenie spustenia sa nepodarilo zmeniť: {0}</value></data>
+  <data name="Matting.Gpu" xml:space="preserve"><value>Grafická karta (odporúčané)</value></data>
+  <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Virtuálna kamera je pripravená</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Virtuálna kamera sa používa</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Chýba virtuálna kamera (softcam.dll)</value></data>
+  <data name="VirtualCam.Error" xml:space="preserve"><value>Virtuálna kamera: {0}</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nedokázal vytvoriť kameru. Nepoužíva ju už iná aplikácia?</value></data>
+  <data name="Phone.Waiting" xml:space="preserve"><value>Čaká sa na telefón</value></data>
+  <data name="Phone.WaitingPort" xml:space="preserve"><value>Čaká sa na telefón (port {0})</value></data>
+  <data name="Phone.Connected" xml:space="preserve"><value>Pripojené k {0}</value></data>
+  <data name="Phone.Disconnected" xml:space="preserve"><value>Odpojené, čaká sa na telefón</value></data>
+  <data name="Phone.Error" xml:space="preserve"><value>Chyba pripojenia: {0}</value></data>
+  <data name="Camera.Starting" xml:space="preserve"><value>Spúšťa sa kamera: {0}...</value></data>
+  <data name="Camera.Stopped" xml:space="preserve"><value>Kamera prestala fungovať: {0}</value></data>
+  <data name="Camera.Active" xml:space="preserve"><value>Kamera: {0}</value></data>
+  <data name="Camera.StartFailed" xml:space="preserve"><value>Kameru sa nepodarilo spustiť: {0}</value></data>
+  <data name="Camera.Unavailable" xml:space="preserve"><value>kamera nie je dostupná</value></data>
+  <data name="Camera.OpenFailed" xml:space="preserve"><value>kameru sa nepodarilo otvoriť</value></data>
+  <data name="Camera.NoColor" xml:space="preserve"><value>kamera neposkytuje farebný obraz</value></data>
+  <data name="Camera.ReaderFailed" xml:space="preserve"><value>kameru sa nepodarilo spustiť ({0})</value></data>
+  <data name="Camera.AccessDenied" xml:space="preserve"><value>chýba prístup ku kamere – skontroluj Nastavenia → Ochrana súkromia → Kamera</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>kameru používa iná aplikácia (napr. Teams) – vypni ju tam a v tej aplikácii vyber kameru „DirectShow Softcam“</value></data>
+  <data name="Camera.Disconnected" xml:space="preserve"><value>kamera bola odpojená</value></data>
+  <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · spracovanie {2:F0} ms · pozadie {3:F0} ms</value></data>
+  <data name="Source.Phone" xml:space="preserve"><value>Telefón (Wi-Fi)</value></data>
+  <data name="Sources.SearchFailed" xml:space="preserve"><value>Kamery sa nepodarilo vyhľadať: {0}</value></data>
+  <data name="Sources.None" xml:space="preserve"><value>V tomto počítači sa nenašla žiadna kamera</value></data>
+  <data name="Sources.One" xml:space="preserve"><value>Našla sa 1 kamera</value></data>
+  <data name="Sources.Many" xml:space="preserve"><value>Nájdené kamery: {0}</value></data>
+  <data name="Backgrounds.PickTitle" xml:space="preserve"><value>Vyber pozadie</value></data>
+  <data name="Backgrounds.AddFailed" xml:space="preserve"><value>Pozadie sa nepodarilo pridať: {0}</value></data>
+  <data name="Backgrounds.Off" xml:space="preserve"><value>Pozadie vypnuté</value></data>
+  <data name="Backgrounds.Active" xml:space="preserve"><value>Pozadie: {0} ({1})</value></data>
+  <data name="Backgrounds.SetFailed" xml:space="preserve"><value>Pozadie sa nepodarilo nastaviť: {0}</value></data>
+  <data name="Backgrounds.LoadingModel" xml:space="preserve"><value>Načítava sa model na odstránenie pozadia...</value></data>
+  <data name="Backgrounds.ModelReady" xml:space="preserve"><value>Model je pripravený ({0})</value></data>
+  <data name="Backgrounds.None" xml:space="preserve"><value>Bez pozadia</value></data>
+  <data name="Backgrounds.Filter" xml:space="preserve"><value>Obrázky a videá</value></data>
+  <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>Video sa nedá otvoriť: {0}</value></data>
+  <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>Obrázok sa nedá načítať: {0}</value></data>
+  <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>Výmena pozadia sa zastavila: {0}</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>Instant Transmission</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>Karasu Bunshin</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>Kawarimi no Jutsu</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>Kamui</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>Hiraishin no Jutsu</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>Shunshin no Jutsu</value></data>
+  <data name="Style.Apparition" xml:space="preserve"><value>Apparition</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Color.Red" xml:space="preserve"><value>Červená</value></data>
+  <data name="Color.Blue" xml:space="preserve"><value>Modrá</value></data>
+  <data name="Color.Green" xml:space="preserve"><value>Zelená</value></data>
+  <data name="Color.Yellow" xml:space="preserve"><value>Žltá</value></data>
+  <data name="Color.Pink" xml:space="preserve"><value>Ružová</value></data>
+  <data name="Color.White" xml:space="preserve"><value>Biela</value></data>
+  <data name="Ui.Source" xml:space="preserve"><value>Zdroj videa</value></data>
+  <data name="Ui.RefreshCameras" xml:space="preserve"><value>Obnoviť zoznam kamier</value></data>
+  <data name="Ui.Help" xml:space="preserve"><value>Pomocník</value></data>
+  <data name="Ui.Settings" xml:space="preserve"><value>Nastavenia</value></data>
+  <data name="Ui.Background" xml:space="preserve"><value>Pozadie</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Špeciálne efekty</value></data>
+  <data name="Ui.RotateLeft" xml:space="preserve"><value>Otočiť doľava</value></data>
+  <data name="Ui.RotateRight" xml:space="preserve"><value>Otočiť doprava</value></data>
+  <data name="Ui.Mirror" xml:space="preserve"><value>Zrkadliť</value></data>
+  <data name="Ui.ResetImage" xml:space="preserve"><value>Obnoviť obraz</value></data>
+  <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleport (T)</value></data>
+  <data name="Ui.AddBackground" xml:space="preserve"><value>Pridať pozadie...</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastným pozadím. Skratka: T.</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>Inšpirované: {0}</value></data>
+  <data name="Ui.BeamColor" xml:space="preserve"><value>Farba lúča</value></data>
+  <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHube</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Kúp mi kávu</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision je zadarmo. Ak ti pomáha, môžeš projekt podporiť.</value></data>
+  <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuálna kamera</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>V Teams, Zoome alebo Discorde vyber kameru „DirectShow Softcam“.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Najprv spusti Vision, potom aplikáciu na hovory.</value></data>
+  <data name="Help.LocalCamera" xml:space="preserve"><value>Kamera počítača</value></data>
+  <data name="Help.LocalCameraOne" xml:space="preserve"><value>Kameru môže naraz používať iba jedna aplikácia – nevyberaj ju aj v Teams.</value></data>
+  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Žiadny obraz? Povoľ desktopovým aplikáciám prístup ku kamere v nastaveniach ochrany súkromia Windows.</value></data>
+  <data name="Help.Phone" xml:space="preserve"><value>Telefón</value></data>
+  <data name="Help.PhoneWifi" xml:space="preserve"><value>Počítač a telefón musia byť v rovnakej sieti Wi-Fi.</value></data>
+  <data name="Help.PhonePorts" xml:space="preserve"><value>Porty: 5000 (TCP, video), 5001 (UDP, vyhľadávanie).</value></data>
+  <data name="Help.Shortcuts" xml:space="preserve"><value>Klávesové skratky</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – teleport</value></data>
+  <data name="Settings.MirrorTitle" xml:space="preserve"><value>Zrkadliť po výbere zdroja</value></data>
+  <data name="Settings.MirrorCameras" xml:space="preserve"><value>Kamery počítača</value></data>
+  <data name="Settings.MirrorPhone" xml:space="preserve"><value>Telefón</value></data>
+  <data name="Settings.Startup" xml:space="preserve"><value>Spustenie</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Spúšťať so systémom Windows</value></data>
+  <data name="Settings.StartMinimized" xml:space="preserve"><value>Spúšťať minimalizované</value></data>
+  <data name="Settings.Remember" xml:space="preserve"><value>Pamätať si posledné pozadie a zdroj</value></data>
+  <data name="Settings.Output" xml:space="preserve"><value>Výstup</value></data>
+  <data name="Settings.Matting" xml:space="preserve"><value>Odstránenie pozadia</value></data>
+  <data name="Settings.OutputInfo" xml:space="preserve"><value>Virtuálna kamera: 1280 × 720, 30 fps</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="Language.Auto" xml:space="preserve"><value>Automaticky (systém)</value></data>
+  <data name="Window.Minimize" xml:space="preserve"><value>Minimalizovať</value></data>
+  <data name="Window.Maximize" xml:space="preserve"><value>Maximalizovať</value></data>
+  <data name="Window.Restore" xml:space="preserve"><value>Obnoviť veľkosť</value></data>
+  <data name="Window.Close" xml:space="preserve"><value>Zavrieť</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Je dostupná nová verzia Vision: {0}.</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>Sťahuje sa verzia {0}… {1} %</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Verzia {0} je pripravená. Nainštaluje sa po zatvorení Vision.</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>Aktualizovať</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>Nainštalovať teraz</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>Stiahnuť</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>Čo je nové</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>Preskočiť túto verziu</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>Skryť</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Hľadajú sa aktualizácie…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>Máš najnovšiu verziu ({0}).</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>Aktualizácie sa nepodarilo skontrolovať: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>Aktualizáciu sa nepodarilo stiahnuť: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>Stiahnutý súbor je poškodený alebo nesedí – aktualizácia sa zastavila.</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>Aktualizácia bola zrušená.</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>Sťahovať a inštalovať automaticky</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>Iba upozorniť</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>Nekontrolovať aktualizácie</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>Aktualizácie</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>Skontrolovať teraz</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Chýba virtuálna kamera — načítaj v4l2loopback s card_label="Vision" (pozri README)</value></data>
+  <data name="Settings.StartWithSystem" xml:space="preserve"><value>Spúšťať so systémom</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>V Teams, Zoome, Discorde alebo OBS vyber virtuálnu kameru „Vision“ (v4l2loopback).</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Žiadny obraz? Skontroluj, či je tvoj používateľ v skupine video a či kameru nepoužíva iná aplikácia.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Spustiť gestom ruky (podržať ~0,5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Znak mieru (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Otvorená dlaň (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Palec hore (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Rozpoznávanie gest ruky sa nepodarilo načítať: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – podrž gesto ruky asi pol sekundy a teleportuješ sa (zapni to v paneli Špeciálne efekty)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Obraz</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Úprava obrazu</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Automatická úprava</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Jas</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Kontrast</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Vyváženie bielej (studené – teplé)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Kompozícia</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Automatická kompozícia</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>Záber ťa sleduje. Pri prvom spustení sa načíta model (niekoľko sekúnd).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Priblíženie</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Vodorovná poloha</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Zvislá poloha</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Obnoviť</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Automatickú kompozíciu sa nepodarilo spustiť: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Spracovanie obrazu zlyhalo: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Rozmazanie</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Sila rozmazania</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Rozmazanie pozadia zapnuté ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Zobraziť Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Ukončiť</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Panel úloh a skratky</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Minimalizovať do oblasti oznámení</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Globálna skratka teleportu ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Skratku {0} sa nepodarilo nastaviť – používa ju iná aplikácia.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Nová verzia Vision</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleport z akejkoľvek aplikácie</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision bol aktualizovaný na verziu {0}.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>Virtuálna kamera nie je nastavená (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>virtuálnu kameru OBS sa nepodarilo spustiť. Nepoužíva ju OBS?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>chýba prístup ku kamere – skontroluj Systémové nastavenia → Súkromie a bezpečnosť → Kamera</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>Jednorazové nastavenie: nainštaluj OBS Studio, otvor ho, klikni na „Start Virtual Camera“, povoľ rozšírenie v Systémových nastaveniach a zatvor OBS. Potom znovu otvor Vision.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>V Teams, Zoome alebo Discorde vyber kameru „OBS Virtual Camera“.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Žiadny obraz? Povoľ Vision v Systémových nastaveniach → Súkromie a bezpečnosť → Kamera.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Porty: 5002 (TCP, video), 5001 (UDP, vyhľadávanie).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Telefón</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Pripojené k {0} cez USB</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>Pripojenie telefónu bolo odmietnuté: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>tento telefón nie je spárovaný – spáruj ho znova</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>párovanie nie je zapnuté</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>nesprávny PIN alebo kód</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>pripojenie cez USB musí prísť z tohto počítača</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>aktualizuj aplikáciu Vision v telefóne</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>neplatné údaje pripojenia</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Spárované {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>Kód vyprší o {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Batéria {0} %</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Batéria {0} % (nabíja sa)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>telefón sa zahrieva</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>slabá batéria</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Stav telefónu</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Párovanie</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Spáruj telefón, aby sa k tomuto počítaču mohol pripojiť iba on. Spárovaný telefón sa potom pripája automaticky.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Spárovať nový telefón</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>V aplikácii Vision v telefóne naskenuj QR kód alebo vyber tento počítač a zadaj PIN.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Zrušiť</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Spárované telefóny</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>Žiadne spárované telefóny.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Zrušiť spárovanie</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB kábel</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Pripojiť telefón cez USB kábel</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>Chýba nástroj adb – pripojenie cez USB nie je dostupné</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Pripoj telefón USB káblom (so zapnutým ladením cez USB)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Povoľ ladenie cez USB na obrazovke telefónu</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} je pripojený cez USB – ťukni na Pripojiť v aplikácii Vision</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>Pripojenie cez USB je vypnuté</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>V telefóne raz zapni ladenie cez USB v možnostiach pre vývojárov – aplikácia Vision to ukazuje vo svojich nastaveniach. Ak počítač telefón nevidí, nainštaluj ovládač USB od výrobcu telefónu.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>Pripojenie cez USB je vypnuté v paneli Telefón</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Prepnúť svetlý/tmavý motív</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>Jednofarebné</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>Pozadie: jednofarebné – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>Farba pozadia</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>Na obraze zostaneš iba ty. V OBS pridaj ku kamere filter Chroma Key s touto farbou. Pre skutočne priehľadné pozadie zapni Spout2 v Nastaveniach.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>Na obraze zostaneš iba ty. V OBS pridaj ku kamere filter Chroma Key s touto farbou.</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>Vyhladenie okrajov</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>Zelená</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>Modrá</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>Purpurová</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>Streamovanie (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Posielať video cez Spout2</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>V OBS nainštaluj doplnok Spout2 a pridaj zdroj Spout2 Capture s odosielateľom Vision. S jednofarebným pozadím si viditeľný iba ty – zvyšok je priehľadný.</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: odosielateľ "Vision" je zapnutý</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 nefunguje: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Na obraze zostaneš iba ty. V OBS pridaj ku kamere filter Chroma Key s touto farbou.</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Vyplniť siluetu</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>Zlatá</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>Strieborná</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>Dúhová</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>Fialová</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>Azúrová</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>Oranžová</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>Čierna</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>Farba dymu</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Pohľad do portálu</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Hory</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Púšť</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>More</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Nočné mesto</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Vesmír</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>Hologram</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>Kvantový lúč</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>Klony</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>Tvoj obrázok</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Vybrať obrázok…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Obrázok do portálu</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>Náhodný efekt pri každom zmiznutí</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>Obrázky</value></data>
+</root>

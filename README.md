@@ -27,7 +27,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
 - **Light and dark theme** - on the computer and on the phone, following the system or chosen manually.
-- **11 languages** - Polish, English, French, German, Spanish, Portuguese, Italian, Czech, Turkish, Japanese and Simplified Chinese, switchable without restarting.
+- **20 languages** - Polish, English, French, German, Spanish, Portuguese (Brazil), Italian, Czech, Slovak, Hungarian, Romanian, Dutch, Turkish, Japanese, Korean, Simplified and Traditional Chinese, Indonesian, Vietnamese and Hindi, switchable without restarting.
 
 ### Teleport effects
 
@@ -64,7 +64,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Phone | Android 6.0 or later, with a camera |
 | Network | Phone and computer on the same local network (Wi-Fi or Ethernet + Wi-Fi), or a USB cable |
 | USB connection | USB debugging turned on in the phone's developer options; on Windows some phones need the manufacturer's USB driver; on Linux the Android udev rules (for example the `android-sdk-platform-tools-common` package) |
-| Versions | Phone 3.1 with computer 3.1 or newer |
+| Versions | Phone 3.1 or newer with computer 3.1 or newer (the phone remote needs 3.2 on both) |
 | Custom backgrounds (Windows) | A graphics card supporting DirectX 12 is recommended |
 | Custom backgrounds (Linux) | CPU by default; optional CUDA build or NVIDIA CUDA runtime for GPU inference |
 | Custom backgrounds (macOS) | GPU through CoreML, with automatic fallback to the CPU |
@@ -110,7 +110,7 @@ The AppImage includes .NET and all libraries, so nothing else needs to be instal
 1. Download `Vision-<version>.apk` from the [Releases](https://github.com/adamosmanski/Vision/releases) page directly to your phone.
 2. Open the file and allow installation from this source when prompted by Android.
 
-Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round). The computer app 3.2 works with the phone app 3.1, which is still current.
+Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round). Versions 3.1 and 3.2 work together in any combination; the phone remote needs 3.2 on both sides.
 
 ## Usage
 
@@ -131,7 +131,7 @@ On the computer:
 - The **sun / moon** button on the left bar switches between the light and dark theme. Until you use it, Vision follows the system theme.
 - The dot in the status bar is green while the source is connected; the pill in the top right corner shows whether the virtual camera is ready, missing or has an error (Windows also shows when it is in use).
 
-On the phone, **Settings** (gear icon) hold the connection (automatic connection, choosing another computer, paired computers), the USB guide, resolution, frames per second, quality, theme and language. Swipe the panel down to close it. Tap the camera preview to focus, and **☾** to turn the screen dark while streaming.
+On the phone, **Settings** (gear icon) hold the connection (automatic connection, choosing another computer, paired computers), the USB guide, resolution, frames per second, quality, theme and language. Swipe the panel down to close it. Tap the camera preview to focus, pinch it (or use the slider) to zoom, and tap **☾** to turn the screen dark while streaming. When the phone is connected to Vision 3.2, a remote panel under the preview lets you pick the teleport effect and vanish or appear right from the phone. If the phone gets hot or the battery runs low, a warning offers to lower the quality. *Settings → Updates* checks for new versions; when one is out, a bar on top downloads it and opens the Android installer (the first time Android asks you to allow installing apps from Vision).
 
 The preview window displays exactly what other people see. When the source disconnects, the virtual camera shows a black image instead of a frozen frame.
 
