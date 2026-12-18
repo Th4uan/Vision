@@ -25,7 +25,8 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Tylko Ty na streamie** - tło „Kolor jednolity” zostawia w obrazie tylko Ciebie, gotowego do filtra Chroma Key w OBS. Na Windows wyjście Spout2 wysyła Cię z naprawdę przezroczystym tłem (zobacz [Vision w OBS](#vision-w-obs)).
 - **Teleportacja** - znikanie i pojawianie się z jednym z 20 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
-- **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
+- **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze jest włączone własne tło, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
+- **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu. Aplikacja na telefon też sama sprawdza nowe wersje i pobiera je do instalatora Androida.
 - **Motyw jasny i ciemny** - na komputerze i telefonie, zgodnie z systemem albo do wyboru.
 - **20 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski (brazylijski), włoski, czeski, słowacki, węgierski, rumuński, niderlandzki, turecki, japoński, koreański, chiński uproszczony i tradycyjny, indonezyjski, wietnamski i hindi; zmiana bez restartu.
 
@@ -109,6 +110,8 @@ AppImage zawiera .NET i wszystkie biblioteki, więc nie trzeba niczego doinstalo
 
 1. Pobierz `Vision-<wersja>.apk` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases) bezpośrednio na telefon.
 2. Otwórz plik i zezwól na instalację z tego źródła, gdy Android o to poprosi.
+
+Od wersji 3.2 aplikacja na telefon sama znajduje nowe wersje (*Ustawienia → Aktualizacje*) i pobiera je za ciebie.
 
 Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i odwrotnie). Wersje 3.1 i 3.2 działają ze sobą w dowolnym połączeniu; pilot w telefonie wymaga 3.2 po obu stronach.
 
