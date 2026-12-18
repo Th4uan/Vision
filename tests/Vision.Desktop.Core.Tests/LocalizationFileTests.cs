@@ -4,7 +4,7 @@ namespace Vision.Desktop.Core.Tests;
 
 public class LocalizationFileTests
 {
-    private static readonly string[] Cultures = ["pl", "fr", "de", "es", "pt", "it", "cs", "tr", "ja", "zh-Hans"];
+    private static readonly string[] Cultures = ["pl", "fr", "de", "es", "pt", "it", "cs", "tr", "ja", "zh-Hans", "zh-Hant", "ko", "nl", "sk", "hu", "ro", "id", "vi", "hi"];
 
     [Fact]
     public void EveryLanguageHasEveryKeyWithAValue()

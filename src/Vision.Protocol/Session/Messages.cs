@@ -46,4 +46,34 @@ public static class Messages
             return null;
         }
     }
+
+    public static byte[] EncodeRemoteState(RemoteState state) =>
+        JsonSerializer.SerializeToUtf8Bytes(state, ProtocolJson.Default.RemoteState);
+
+    public static RemoteState? DecodeRemoteState(ReadOnlyMemory<byte> payload)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize(payload.Span, ProtocolJson.Default.RemoteState);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    public static byte[] EncodeRemoteCommand(RemoteCommand command) =>
+        JsonSerializer.SerializeToUtf8Bytes(command, ProtocolJson.Default.RemoteCommand);
+
+    public static RemoteCommand? DecodeRemoteCommand(ReadOnlyMemory<byte> payload)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize(payload.Span, ProtocolJson.Default.RemoteCommand);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
 }

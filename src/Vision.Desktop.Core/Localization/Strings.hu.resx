@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Starting" xml:space="preserve"><value>Indítás...</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportálás a kiválasztott stílussal (T)</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>A teleportáláshoz válassz egyéni hátteret</value></data>
+  <data name="Startup.Failed" xml:space="preserve"><value>Nem sikerült módosítani az indítási beállítást: {0}</value></data>
+  <data name="Matting.Gpu" xml:space="preserve"><value>Videokártya (ajánlott)</value></data>
+  <data name="Matting.Cpu" xml:space="preserve"><value>Processzor (CPU)</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>A virtuális kamera kész</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>A virtuális kamera használatban van</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Hiányzik a virtuális kamera (softcam.dll)</value></data>
+  <data name="VirtualCam.Error" xml:space="preserve"><value>Virtuális kamera: {0}</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>A Softcam nem tudta létrehozni a kamerát. Egy másik alkalmazás már használja?</value></data>
+  <data name="Phone.Waiting" xml:space="preserve"><value>Várakozás a telefonra</value></data>
+  <data name="Phone.WaitingPort" xml:space="preserve"><value>Várakozás a telefonra ({0}. port)</value></data>
+  <data name="Phone.Connected" xml:space="preserve"><value>Csatlakozva: {0}</value></data>
+  <data name="Phone.Disconnected" xml:space="preserve"><value>Kapcsolat bontva, várakozás a telefonra</value></data>
+  <data name="Phone.Error" xml:space="preserve"><value>Kapcsolódási hiba: {0}</value></data>
+  <data name="Camera.Starting" xml:space="preserve"><value>Kamera indítása: {0}...</value></data>
+  <data name="Camera.Stopped" xml:space="preserve"><value>A kamera leállt: {0}</value></data>
+  <data name="Camera.Active" xml:space="preserve"><value>Kamera: {0}</value></data>
+  <data name="Camera.StartFailed" xml:space="preserve"><value>Nem sikerült elindítani a kamerát: {0}</value></data>
+  <data name="Camera.Unavailable" xml:space="preserve"><value>a kamera nem érhető el</value></data>
+  <data name="Camera.OpenFailed" xml:space="preserve"><value>nem sikerült megnyitni a kamerát</value></data>
+  <data name="Camera.NoColor" xml:space="preserve"><value>a kamera nem ad színes képet</value></data>
+  <data name="Camera.ReaderFailed" xml:space="preserve"><value>nem sikerült elindítani a kamerát ({0})</value></data>
+  <data name="Camera.AccessDenied" xml:space="preserve"><value>nincs hozzáférés a kamerához – ellenőrizd: Beállítások → Adatvédelem → Kamera</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>egy másik alkalmazás (pl. Teams) használja a kamerát – kapcsold ki ott, és abban az alkalmazásban válaszd a „DirectShow Softcam” kamerát</value></data>
+  <data name="Camera.Disconnected" xml:space="preserve"><value>a kamera le lett választva</value></data>
+  <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · feldolgozás {2:F0} ms · háttér {3:F0} ms</value></data>
+  <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
+  <data name="Sources.SearchFailed" xml:space="preserve"><value>Nem sikerült kamerákat keresni: {0}</value></data>
+  <data name="Sources.None" xml:space="preserve"><value>Ezen a számítógépen nincs kamera</value></data>
+  <data name="Sources.One" xml:space="preserve"><value>1 kamera található</value></data>
+  <data name="Sources.Many" xml:space="preserve"><value>Talált kamerák: {0}</value></data>
+  <data name="Backgrounds.PickTitle" xml:space="preserve"><value>Háttér kiválasztása</value></data>
+  <data name="Backgrounds.AddFailed" xml:space="preserve"><value>Nem sikerült hozzáadni a hátteret: {0}</value></data>
+  <data name="Backgrounds.Off" xml:space="preserve"><value>Háttér kikapcsolva</value></data>
+  <data name="Backgrounds.Active" xml:space="preserve"><value>Háttér: {0} ({1})</value></data>
+  <data name="Backgrounds.SetFailed" xml:space="preserve"><value>Nem sikerült beállítani a hátteret: {0}</value></data>
+  <data name="Backgrounds.LoadingModel" xml:space="preserve"><value>A háttéreltávolító modell betöltése...</value></data>
+  <data name="Backgrounds.ModelReady" xml:space="preserve"><value>A modell kész ({0})</value></data>
+  <data name="Backgrounds.None" xml:space="preserve"><value>Nincs háttér</value></data>
+  <data name="Backgrounds.Filter" xml:space="preserve"><value>Képek és videók</value></data>
+  <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>Nem lehet megnyitni a videót: {0}</value></data>
+  <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>Nem lehet beolvasni a képet: {0}</value></data>
+  <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>A háttércsere leállt: {0}</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>Instant Transmission</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>Karasu Bunshin</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>Kawarimi no Jutsu</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>Kamui</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>Hiraishin no Jutsu</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>Shunshin no Jutsu</value></data>
+  <data name="Style.Apparition" xml:space="preserve"><value>Apparition</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Color.Red" xml:space="preserve"><value>Piros</value></data>
+  <data name="Color.Blue" xml:space="preserve"><value>Kék</value></data>
+  <data name="Color.Green" xml:space="preserve"><value>Zöld</value></data>
+  <data name="Color.Yellow" xml:space="preserve"><value>Sárga</value></data>
+  <data name="Color.Pink" xml:space="preserve"><value>Rózsaszín</value></data>
+  <data name="Color.White" xml:space="preserve"><value>Fehér</value></data>
+  <data name="Ui.Source" xml:space="preserve"><value>Videóforrás</value></data>
+  <data name="Ui.RefreshCameras" xml:space="preserve"><value>Kameralista frissítése</value></data>
+  <data name="Ui.Help" xml:space="preserve"><value>Súgó</value></data>
+  <data name="Ui.Settings" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Ui.Background" xml:space="preserve"><value>Háttér</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Speciális effektek</value></data>
+  <data name="Ui.RotateLeft" xml:space="preserve"><value>Forgatás balra</value></data>
+  <data name="Ui.RotateRight" xml:space="preserve"><value>Forgatás jobbra</value></data>
+  <data name="Ui.Mirror" xml:space="preserve"><value>Tükrözés</value></data>
+  <data name="Ui.ResetImage" xml:space="preserve"><value>Kép visszaállítása</value></data>
+  <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportálás (T)</value></data>
+  <data name="Ui.AddBackground" xml:space="preserve"><value>Háttér hozzáadása...</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Egyéni háttérrel működik. Billentyű: T.</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>Ihlette: {0}</value></data>
+  <data name="Ui.BeamColor" xml:space="preserve"><value>A sugár színe</value></data>
+  <data name="Ui.GitHub" xml:space="preserve"><value>Projekt a GitHubon</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Hívj meg egy kávéra</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>A Vision ingyenes. Ha hasznosnak találod, támogathatod a projektet.</value></data>
+  <data name="Help.VirtualCam" xml:space="preserve"><value>Virtuális kamera</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>A Teamsben, a Zoomban vagy a Discordban válaszd a „DirectShow Softcam” kamerát.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Először indítsd el a Visiont, aztán a hívóalkalmazást.</value></data>
+  <data name="Help.LocalCamera" xml:space="preserve"><value>A számítógép kamerája</value></data>
+  <data name="Help.LocalCameraOne" xml:space="preserve"><value>Egy kamerát egyszerre csak egy alkalmazás használhat – ne válaszd ki a Teamsben is.</value></data>
+  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Nincs kép? Engedélyezd az asztali alkalmazásoknak a kamera elérését a Windows adatvédelmi beállításaiban.</value></data>
+  <data name="Help.Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Help.PhoneWifi" xml:space="preserve"><value>A számítógépnek és a telefonnak ugyanazon a Wi-Fi-hálózaton kell lennie.</value></data>
+  <data name="Help.PhonePorts" xml:space="preserve"><value>Portok: 5000 (TCP, videó), 5001 (UDP, keresés).</value></data>
+  <data name="Help.Shortcuts" xml:space="preserve"><value>Billentyűparancsok</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – teleportálás</value></data>
+  <data name="Settings.MirrorTitle" xml:space="preserve"><value>Tükrözés forrás kiválasztásakor</value></data>
+  <data name="Settings.MirrorCameras" xml:space="preserve"><value>A számítógép kamerái</value></data>
+  <data name="Settings.MirrorPhone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Settings.Startup" xml:space="preserve"><value>Indítás</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Indítás a Windowszal</value></data>
+  <data name="Settings.StartMinimized" xml:space="preserve"><value>Indítás kis méretben</value></data>
+  <data name="Settings.Remember" xml:space="preserve"><value>Az utolsó háttér és forrás megjegyzése</value></data>
+  <data name="Settings.Output" xml:space="preserve"><value>Kimenet</value></data>
+  <data name="Settings.Matting" xml:space="preserve"><value>Háttéreltávolítás</value></data>
+  <data name="Settings.OutputInfo" xml:space="preserve"><value>Virtuális kamera: 1280 × 720, 30 fps</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="Language.Auto" xml:space="preserve"><value>Automatikus (rendszer)</value></data>
+  <data name="Window.Minimize" xml:space="preserve"><value>Kis méret</value></data>
+  <data name="Window.Maximize" xml:space="preserve"><value>Teljes méret</value></data>
+  <data name="Window.Restore" xml:space="preserve"><value>Előző méret</value></data>
+  <data name="Window.Close" xml:space="preserve"><value>Bezárás</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Elérhető a Vision új verziója: {0}.</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>A(z) {0} verzió letöltése… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>A(z) {0} verzió kész. A Vision bezárásakor települ.</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>Telepítés most</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>Letöltés</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>Újdonságok</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>Verzió kihagyása</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>Elrejtés</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Frissítések keresése…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>A legújabb verziót használod ({0}).</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>Nem sikerült frissítést keresni: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>Nem sikerült letölteni a frissítést: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>A letöltött fájl sérült vagy nem egyezik – a frissítés leállt.</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>A frissítés megszakítva.</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>Automatikus letöltés és telepítés</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>Csak értesítés</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>Ne keressen frissítéseket</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>Frissítések</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>Ellenőrzés most</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Hiányzik a virtuális kamera — töltsd be a v4l2loopback modult card_label="Vision" beállítással (lásd README)</value></data>
+  <data name="Settings.StartWithSystem" xml:space="preserve"><value>Indítás a rendszerrel</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>A Teamsben, a Zoomban, a Discordban vagy az OBS-ben válaszd a „Vision” virtuális kamerát (v4l2loopback).</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Nincs kép? Ellenőrizd, hogy a felhasználód a video csoport tagja-e, és hogy más alkalmazás nem használja-e a kamerát.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Indítás kézmozdulattal (~0,5 mp-ig tartsd)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Béke jel (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Nyitott tenyér (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Felfelé mutató hüvelykujj (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Nem sikerült betölteni a kézmozdulat-felismerést: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – tarts egy kézmozdulatot kb. fél másodpercig a teleportáláshoz (a Speciális effektek panelen kapcsold be)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Kép</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Képjavítás</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Automatikus javítás</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Fényerő</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Kontraszt</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Fehéregyensúly (hideg – meleg)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Képkivágás</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Automatikus képkivágás</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>A kép követ téged. Első indításkor betölti a modellt (néhány másodperc).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Nagyítás</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Vízszintes helyzet</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Függőleges helyzet</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Visszaállítás</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Nem sikerült elindítani az automatikus képkivágást: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>A képfeldolgozás sikertelen: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Elmosás</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Elmosás erőssége</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Háttérelmosás bekapcsolva ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Vision megjelenítése</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Kilépés</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Tálca és billentyűk</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Kis méretben a tálcára</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Globális teleport-billentyű ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Nem sikerült beállítani a(z) {0} billentyűt – egy másik alkalmazás használja.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>A Vision új verziója</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleportálás bármely alkalmazásból</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>A Vision frissült a(z) {0} verzióra.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>A virtuális kamera nincs beállítva (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>nem sikerült elindítani az OBS virtuális kameráját. Az OBS használja?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>nincs hozzáférés a kamerához – ellenőrizd: Rendszerbeállítások → Adatvédelem és biztonság → Kamera</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>Egyszeri beállítás: telepítsd az OBS Studiót, nyisd meg, kattints a „Start Virtual Camera” gombra, engedélyezd a bővítményt a Rendszerbeállításokban, majd zárd be az OBS-t. Ezután nyisd meg újra a Visiont.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>A Teamsben, a Zoomban vagy a Discordban válaszd az „OBS Virtual Camera” kamerát.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Nincs kép? Engedélyezd a Visiont: Rendszerbeállítások → Adatvédelem és biztonság → Kamera.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Portok: 5002 (TCP, videó), 5001 (UDP, keresés).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Csatlakozva USB-n: {0}</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>A telefon kapcsolata elutasítva: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>ez a telefon nincs párosítva – párosítsd újra</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>a párosítás nincs bekapcsolva</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>hibás PIN vagy kód</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>az USB-kapcsolatnak erről a számítógépről kell jönnie</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>frissítsd a Vision alkalmazást a telefonon</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>érvénytelen kapcsolati adatok</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Párosítva: {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>A kód lejár: {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Akkumulátor {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Akkumulátor {0}% (töltés)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>a telefon melegszik</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>alacsony töltöttség</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Telefon állapota</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Párosítás</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Párosítsd a telefonod, hogy csak az csatlakozhasson ehhez a számítógéphez. A párosított telefon ezután automatikusan csatlakozik.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Új telefon párosítása</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>A telefonon a Vision alkalmazásban olvasd be a QR-kódot, vagy válaszd ezt a számítógépet, és írd be a PIN-t.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Párosított telefonok</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>Nincs párosított telefon.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Párosítás törlése</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB-kábel</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Telefon csatlakoztatása USB-kábellel</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>Hiányzik az adb eszköz – az USB-kapcsolat nem érhető el</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Csatlakoztasd a telefont USB-kábellel (bekapcsolt USB-hibakereséssel)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Engedélyezd az USB-hibakeresést a telefon képernyőjén</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>A(z) {0} USB-n csatlakozik – koppints a Csatlakozás gombra a Vision alkalmazásban</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>Az USB-kapcsolat ki van kapcsolva</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>A telefonon egyszer kapcsold be az USB-hibakeresést a fejlesztői beállításokban – a Vision alkalmazás a beállításaiban megmutatja, hogyan. Ha a számítógép nem látja a telefont, telepítsd a gyártó USB-illesztőprogramját.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>Az USB-kapcsolat ki van kapcsolva a Telefon panelen</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Világos/sötét téma váltása</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>Egyszínű</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>Háttér: egyszínű – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>Háttérszín</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>Csak te maradsz a képen. Az OBS-ben adj a kamerához Chroma Key szűrőt ezzel a színnel. Valóban átlátszó háttérhez kapcsold be a Spout2-t a Beállításokban.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>Csak te maradsz a képen. Az OBS-ben adj a kamerához Chroma Key szűrőt ezzel a színnel.</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>Élsimítás</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>Zöld</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>Kék</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>Bíbor</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>Streamelés (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Videó küldése Spout2-n</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>Az OBS-ben telepítsd a Spout2 bővítményt, és adj hozzá egy Spout2 Capture forrást Vision küldővel. Egyszínű háttérrel csak te látszol – a többi átlátszó.</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: a "Vision" küldő be van kapcsolva</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>A Spout2 nem működik: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Csak te maradsz a képen. Az OBS-ben adj a kamerához Chroma Key szűrőt ezzel a színnel.</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Sziluett kitöltése</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>Arany</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>Ezüst</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>Szivárvány</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>Lila</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>Ciánkék</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>Narancs</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>Fekete</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>A füst színe</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Kilátás a portálban</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Hegyek</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Sivatag</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>Tenger</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Éjszakai város</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Világűr</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>Hologram</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>Kvantumsugár</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>Klónok</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>Saját kép</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Kép kiválasztása…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Kép a portálhoz</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>Véletlen effekt minden eltűnéskor</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>Képek</value></data>
+</root>

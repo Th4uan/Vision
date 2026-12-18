@@ -10,4 +10,5 @@ public interface ICameraHost
     void StopCamera();
     void SwitchCamera();
     void ApplyCameraSettings();
+    void SetZoom(double zoom);
 }

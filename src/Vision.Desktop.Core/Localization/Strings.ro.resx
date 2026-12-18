@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Starting" xml:space="preserve"><value>Se pornește...</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportare cu stilul ales (T)</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Alege un fundal personalizat ca să folosești teleportarea</value></data>
+  <data name="Startup.Failed" xml:space="preserve"><value>Nu s-a putut schimba setarea de pornire: {0}</value></data>
+  <data name="Matting.Gpu" xml:space="preserve"><value>Placă video (recomandat)</value></data>
+  <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Camera virtuală e pregătită</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Camera virtuală e în uz</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Lipsește camera virtuală (softcam.dll)</value></data>
+  <data name="VirtualCam.Error" xml:space="preserve"><value>Cameră virtuală: {0}</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam nu a putut crea camera. O folosește deja altă aplicație?</value></data>
+  <data name="Phone.Waiting" xml:space="preserve"><value>Se așteaptă telefonul</value></data>
+  <data name="Phone.WaitingPort" xml:space="preserve"><value>Se așteaptă telefonul (portul {0})</value></data>
+  <data name="Phone.Connected" xml:space="preserve"><value>Conectat la {0}</value></data>
+  <data name="Phone.Disconnected" xml:space="preserve"><value>Deconectat, se așteaptă telefonul</value></data>
+  <data name="Phone.Error" xml:space="preserve"><value>Eroare de conexiune: {0}</value></data>
+  <data name="Camera.Starting" xml:space="preserve"><value>Se pornește camera: {0}...</value></data>
+  <data name="Camera.Stopped" xml:space="preserve"><value>Camera s-a oprit: {0}</value></data>
+  <data name="Camera.Active" xml:space="preserve"><value>Cameră: {0}</value></data>
+  <data name="Camera.StartFailed" xml:space="preserve"><value>Camera nu a putut porni: {0}</value></data>
+  <data name="Camera.Unavailable" xml:space="preserve"><value>camera nu este disponibilă</value></data>
+  <data name="Camera.OpenFailed" xml:space="preserve"><value>camera nu a putut fi deschisă</value></data>
+  <data name="Camera.NoColor" xml:space="preserve"><value>camera nu oferă imagine color</value></data>
+  <data name="Camera.ReaderFailed" xml:space="preserve"><value>camera nu a putut porni ({0})</value></data>
+  <data name="Camera.AccessDenied" xml:space="preserve"><value>fără acces la cameră – verifică Setări → Confidențialitate → Cameră</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>altă aplicație (de ex. Teams) folosește camera – oprește-o acolo și alege în acea aplicație camera „DirectShow Softcam”</value></data>
+  <data name="Camera.Disconnected" xml:space="preserve"><value>camera a fost deconectată</value></data>
+  <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · procesare {2:F0} ms · fundal {3:F0} ms</value></data>
+  <data name="Source.Phone" xml:space="preserve"><value>Telefon (Wi-Fi)</value></data>
+  <data name="Sources.SearchFailed" xml:space="preserve"><value>Nu s-au putut căuta camere: {0}</value></data>
+  <data name="Sources.None" xml:space="preserve"><value>Nu s-a găsit nicio cameră pe acest computer</value></data>
+  <data name="Sources.One" xml:space="preserve"><value>S-a găsit 1 cameră</value></data>
+  <data name="Sources.Many" xml:space="preserve"><value>Camere găsite: {0}</value></data>
+  <data name="Backgrounds.PickTitle" xml:space="preserve"><value>Alege un fundal</value></data>
+  <data name="Backgrounds.AddFailed" xml:space="preserve"><value>Fundalul nu a putut fi adăugat: {0}</value></data>
+  <data name="Backgrounds.Off" xml:space="preserve"><value>Fundal oprit</value></data>
+  <data name="Backgrounds.Active" xml:space="preserve"><value>Fundal: {0} ({1})</value></data>
+  <data name="Backgrounds.SetFailed" xml:space="preserve"><value>Fundalul nu a putut fi setat: {0}</value></data>
+  <data name="Backgrounds.LoadingModel" xml:space="preserve"><value>Se încarcă modelul de eliminare a fundalului...</value></data>
+  <data name="Backgrounds.ModelReady" xml:space="preserve"><value>Modelul e pregătit ({0})</value></data>
+  <data name="Backgrounds.None" xml:space="preserve"><value>Fără fundal</value></data>
+  <data name="Backgrounds.Filter" xml:space="preserve"><value>Imagini și videoclipuri</value></data>
+  <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>Videoclipul nu poate fi deschis: {0}</value></data>
+  <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>Imaginea nu poate fi citită: {0}</value></data>
+  <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>Înlocuirea fundalului s-a oprit: {0}</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>Instant Transmission</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>Karasu Bunshin</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>Kawarimi no Jutsu</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>Kamui</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>Hiraishin no Jutsu</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>Shunshin no Jutsu</value></data>
+  <data name="Style.Apparition" xml:space="preserve"><value>Apparition</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Color.Red" xml:space="preserve"><value>Roșu</value></data>
+  <data name="Color.Blue" xml:space="preserve"><value>Albastru</value></data>
+  <data name="Color.Green" xml:space="preserve"><value>Verde</value></data>
+  <data name="Color.Yellow" xml:space="preserve"><value>Galben</value></data>
+  <data name="Color.Pink" xml:space="preserve"><value>Roz</value></data>
+  <data name="Color.White" xml:space="preserve"><value>Alb</value></data>
+  <data name="Ui.Source" xml:space="preserve"><value>Sursă video</value></data>
+  <data name="Ui.RefreshCameras" xml:space="preserve"><value>Reîmprospătează lista de camere</value></data>
+  <data name="Ui.Help" xml:space="preserve"><value>Ajutor</value></data>
+  <data name="Ui.Settings" xml:space="preserve"><value>Setări</value></data>
+  <data name="Ui.Background" xml:space="preserve"><value>Fundal</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Efecte speciale</value></data>
+  <data name="Ui.RotateLeft" xml:space="preserve"><value>Rotește la stânga</value></data>
+  <data name="Ui.RotateRight" xml:space="preserve"><value>Rotește la dreapta</value></data>
+  <data name="Ui.Mirror" xml:space="preserve"><value>Oglindă</value></data>
+  <data name="Ui.ResetImage" xml:space="preserve"><value>Resetează imaginea</value></data>
+  <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportare (T)</value></data>
+  <data name="Ui.AddBackground" xml:space="preserve"><value>Adaugă fundal...</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funcționează cu un fundal personalizat. Scurtătură: T.</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirat de {0}</value></data>
+  <data name="Ui.BeamColor" xml:space="preserve"><value>Culoarea razei</value></data>
+  <data name="Ui.GitHub" xml:space="preserve"><value>Proiectul pe GitHub</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Fă-mi cinste cu o cafea</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision este gratuit. Dacă îți e util, poți susține proiectul.</value></data>
+  <data name="Help.VirtualCam" xml:space="preserve"><value>Cameră virtuală</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>În Teams, Zoom sau Discord, alege camera „DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Pornește mai întâi Vision, apoi aplicația de apeluri.</value></data>
+  <data name="Help.LocalCamera" xml:space="preserve"><value>Camera computerului</value></data>
+  <data name="Help.LocalCameraOne" xml:space="preserve"><value>O cameră poate fi folosită de o singură aplicație odată – nu o selecta și în Teams.</value></data>
+  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Nu apare imaginea? Permite aplicațiilor desktop accesul la cameră în setările de confidențialitate Windows.</value></data>
+  <data name="Help.Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Help.PhoneWifi" xml:space="preserve"><value>Computerul și telefonul trebuie să fie în aceeași rețea Wi-Fi.</value></data>
+  <data name="Help.PhonePorts" xml:space="preserve"><value>Porturi: 5000 (TCP, video), 5001 (UDP, descoperire).</value></data>
+  <data name="Help.Shortcuts" xml:space="preserve"><value>Comenzi rapide de la tastatură</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – teleportare</value></data>
+  <data name="Settings.MirrorTitle" xml:space="preserve"><value>Oglindește la alegerea sursei</value></data>
+  <data name="Settings.MirrorCameras" xml:space="preserve"><value>Camerele computerului</value></data>
+  <data name="Settings.MirrorPhone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Settings.Startup" xml:space="preserve"><value>Pornire</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Pornește odată cu Windows</value></data>
+  <data name="Settings.StartMinimized" xml:space="preserve"><value>Pornește minimizat</value></data>
+  <data name="Settings.Remember" xml:space="preserve"><value>Ține minte ultimul fundal și ultima sursă</value></data>
+  <data name="Settings.Output" xml:space="preserve"><value>Ieșire</value></data>
+  <data name="Settings.Matting" xml:space="preserve"><value>Eliminarea fundalului</value></data>
+  <data name="Settings.OutputInfo" xml:space="preserve"><value>Cameră virtuală: 1280 × 720, 30 fps</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Limbă</value></data>
+  <data name="Language.Auto" xml:space="preserve"><value>Automat (sistem)</value></data>
+  <data name="Window.Minimize" xml:space="preserve"><value>Minimizează</value></data>
+  <data name="Window.Maximize" xml:space="preserve"><value>Maximizează</value></data>
+  <data name="Window.Restore" xml:space="preserve"><value>Restabilește</value></data>
+  <data name="Window.Close" xml:space="preserve"><value>Închide</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Este disponibilă o versiune nouă de Vision: {0}.</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>Se descarcă versiunea {0}… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Versiunea {0} e pregătită. Se instalează când închizi Vision.</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>Actualizează</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>Instalează acum</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>Descarcă</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>Ce e nou</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>Omite această versiune</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>Ascunde</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Se caută actualizări…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>Ai cea mai nouă versiune ({0}).</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>Nu s-au putut căuta actualizări: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>Actualizarea nu a putut fi descărcată: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>Fișierul descărcat e deteriorat sau nu corespunde – actualizarea a fost oprită.</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>Actualizarea a fost anulată.</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>Descarcă și instalează automat</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>Doar anunță-mă</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>Nu căuta actualizări</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>Actualizări</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>Verifică acum</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Lipsește camera virtuală — încarcă v4l2loopback cu card_label="Vision" (vezi README)</value></data>
+  <data name="Settings.StartWithSystem" xml:space="preserve"><value>Pornește odată cu sistemul</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>În Teams, Zoom, Discord sau OBS, alege camera virtuală „Vision” (v4l2loopback).</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Nu apare imaginea? Verifică dacă utilizatorul tău e în grupul video și dacă altă aplicație nu folosește camera.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Declanșează cu un gest al mâinii (ține ~0,5 s)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Semnul păcii (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Palma deschisă (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Degetul mare în sus (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Detectarea gesturilor nu a putut fi încărcată: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – ține un gest al mâinii cam o jumătate de secundă ca să te teleportezi (activează-l în panoul Efecte speciale)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Imagine</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Corectarea imaginii</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Corectare automată</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Luminozitate</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Contrast</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Balans de alb (rece – cald)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Încadrare</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Încadrare automată</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>Cadrul te urmărește. La prima pornire se încarcă modelul (câteva secunde).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Poziție orizontală</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Poziție verticală</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Resetează</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Încadrarea automată nu a putut porni: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Procesarea imaginii a eșuat: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Estompare</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Intensitatea estompării</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Estomparea fundalului e activă ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Afișează Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Ieșire</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Zona de notificare și comenzi rapide</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Minimizează în zona de notificare</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Scurtătură globală de teleportare ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Scurtătura {0} nu a putut fi setată – o folosește altă aplicație.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Versiune nouă de Vision</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – teleportare din orice aplicație</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision a fost actualizat la versiunea {0}.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>Camera virtuală nu e configurată (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>camera virtuală OBS nu a putut porni. O folosește OBS?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>fără acces la cameră – verifică Configurări sistem → Confidențialitate și securitate → Cameră</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>Configurare unică: instalează OBS Studio, deschide-l, apasă „Start Virtual Camera”, permite extensia în Configurări sistem, apoi închide OBS. După aceea, redeschide Vision.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>În Teams, Zoom sau Discord, alege camera „OBS Virtual Camera”.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Nu apare imaginea? Permite Vision în Configurări sistem → Confidențialitate și securitate → Cameră.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Porturi: 5002 (TCP, video), 5001 (UDP, descoperire).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Conectat la {0} prin USB</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>Conexiunea telefonului a fost refuzată: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>acest telefon nu e asociat – asociază-l din nou</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>asocierea nu este pornită</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>PIN sau cod greșit</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>o conexiune USB trebuie să vină de la acest computer</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>actualizează aplicația Vision de pe telefon</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>date de conexiune nevalide</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Asociat pe {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>Codul expiră în {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Baterie {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Baterie {0}% (se încarcă)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>telefonul se încălzește</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>baterie descărcată</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Starea telefonului</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Asociere</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Asociază telefonul ca doar el să se poată conecta la acest computer. Un telefon asociat se conectează apoi automat.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Asociază un telefon nou</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>În aplicația Vision de pe telefon, scanează codul QR sau alege acest computer și introdu PIN-ul.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Anulează</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Telefoane asociate</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>Niciun telefon asociat.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Elimină asocierea</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>Cablu USB</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Conectează telefonul prin cablu USB</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>Lipsește instrumentul adb – conexiunea USB nu e disponibilă</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Conectează telefonul cu un cablu USB (cu depanarea USB activată)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Permite depanarea USB pe ecranul telefonului</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} e conectat prin USB – atinge Conectează în aplicația Vision</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>Conexiunea USB e oprită</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>Pe telefon, activează o singură dată depanarea USB din opțiunile pentru dezvoltatori – aplicația Vision arată cum în setările ei. Dacă computerul nu vede telefonul, instalează driverul USB al producătorului.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>Conexiunea USB e oprită în panoul Telefon</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Comută tema luminoasă/întunecată</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>Culoare uniformă</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>Fundal: culoare uniformă – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>Culoarea fundalului</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>Rămâi doar tu în imagine. În OBS, adaugă camerei un filtru Chroma Key cu această culoare. Pentru un fundal cu adevărat transparent, activează Spout2 în Setări.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>Rămâi doar tu în imagine. În OBS, adaugă camerei un filtru Chroma Key cu această culoare.</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>Netezirea marginilor</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>Verde</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>Albastru</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>Magenta</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>Streaming (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Trimite video prin Spout2</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>În OBS, instalează pluginul Spout2 și adaugă o sursă Spout2 Capture cu expeditorul Vision. Cu fundalul de culoare uniformă se vede doar tu – restul e transparent.</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: expeditorul "Vision" e pornit</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 nu funcționează: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Rămâi doar tu în imagine. În OBS, adaugă camerei un filtru Chroma Key cu această culoare.</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Umple silueta</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>Auriu</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>Argintiu</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>Curcubeu</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>Mov</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>Cyan</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>Portocaliu</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>Negru</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>Culoarea fumului</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Priveliștea din portal</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Munți</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Deșert</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>Mare</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Oraș noaptea</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Cosmos</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>Hologramă</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>Rază cuantică</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>Clone</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>Imaginea ta</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Alege imaginea…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagine pentru portal</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>Efect aleatoriu la fiecare dispariție</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>Imagini</value></data>
+</root>

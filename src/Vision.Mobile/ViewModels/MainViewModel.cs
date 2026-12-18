@@ -29,6 +29,11 @@ public sealed record ComputerItem(DiscoveredHost Host, string Detail)
 
 public sealed record PairedComputerItem(string Id, string Name);
 
+public sealed record RemoteEffectItem(string Id, string Name)
+{
+    public override string ToString() => Name;
+}
+
 public sealed record FrameRateOption(int Fps)
 {
     public string Label => Fps.ToString();
@@ -41,6 +46,8 @@ public sealed partial class MainViewModel : ObservableObject
     private const string QualityKey = "jpeg_quality";
     private const string FrameRateKey = "frame_rate";
     private const string AutoConnectKey = "auto_connect";
+    private const double HotTemperature = 42.0;
+    private const int LowBattery = 15;
 
     private static readonly TimeSpan DiscoveryTime = TimeSpan.FromSeconds(1.5);
     private static readonly TimeSpan UsbTimeout = TimeSpan.FromMilliseconds(700);
@@ -66,6 +73,12 @@ public sealed partial class MainViewModel : ObservableObject
     private Target? _target;
     private int _frames;
     private bool _ready;
+    private bool _applyingRemote;
+    private bool _warningDismissed;
+    private bool _pinching;
+    private UpdateInfo? _update;
+    private string? _downloadedUpdate;
+    private CancellationTokenSource? _download;
 
     public MainViewModel(ICameraHost camera, IPageServices page)
     {
@@ -88,15 +101,333 @@ public sealed partial class MainViewModel : ObservableObject
         Loc.LanguageChanged += () =>
         {
             Status = _status();
+            OnPropertyChanged(nameof(RemoteTeleportText));
+            OnPropertyChanged(nameof(UpdateButtonText));
+            if (_update is not null && !IsDownloading)
+                UpdateText = Loc.T("Update_Available", _update.Version.ToString(3));
             OnPropertyChanged(nameof(ConnectionText));
             OnPropertyChanged(nameof(ConnectButtonText));
             RefreshUsb();
         };
 
+        AutoUpdate = Preferences.Default.Get(UpdateService.AutoCheckKey, true);
         RefreshPaired();
         RefreshUsb();
         _usbProbe = new Timer(_ => MainThread.BeginInvokeOnMainThread(() => _ = ProbeUsbAsync()), null, UsbProbeInterval, UsbProbeInterval);
         _ready = true;
+
+        if (AutoUpdate && UpdateService.IsCheckDue)
+            _ = CheckForUpdateAsync(manual: false);
+    }
+
+    public ObservableCollection<RemoteEffectItem> RemoteEffects { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsRemoteVisible))]
+    public partial bool HasRemote { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsRemoteVisible))]
+    [NotifyPropertyChangedFor(nameof(CanRemoteTeleport))]
+    public partial bool RemoteReady { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanRemoteTeleport))]
+    public partial bool RemoteBusy { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RemoteTeleportText))]
+    public partial bool RemoteHidden { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanPickRemoteEffect))]
+    [NotifyPropertyChangedFor(nameof(RandomButtonColor))]
+    public partial bool RemoteRandom { get; set; }
+
+    [ObservableProperty]
+    public partial RemoteEffectItem? SelectedRemoteEffect { get; set; }
+
+    public bool IsRemoteVisible => HasRemote && RemoteReady && IsConnected;
+
+    public bool CanRemoteTeleport => RemoteReady && !RemoteBusy;
+
+    public bool CanPickRemoteEffect => !RemoteRandom;
+
+    public Color RandomButtonColor => RemoteRandom ? Color.FromArgb("#512BD4") : Color.FromArgb("#33FFFFFF");
+
+    [RelayCommand]
+    private void ToggleRemoteRandom() => RemoteRandom = !RemoteRandom;
+
+    public string RemoteTeleportText => Loc.T(RemoteHidden ? "Remote_Appear" : "Remote_Vanish");
+
+    [RelayCommand]
+    private void RemoteTeleport()
+    {
+        if (!CanRemoteTeleport || _connection is null) return;
+
+        Haptics.Play(HapticKind.Heavy);
+        _connection.SendCommand(new RemoteCommand(RemoteActions.Teleport, null));
+    }
+
+    partial void OnSelectedRemoteEffectChanged(RemoteEffectItem? value)
+    {
+        if (_applyingRemote || value is null || _connection is null) return;
+
+        Haptics.Play();
+        _connection.SendCommand(new RemoteCommand(RemoteActions.Select, value.Id));
+    }
+
+    partial void OnRemoteRandomChanged(bool value)
+    {
+        if (_applyingRemote || _connection is null) return;
+
+        Haptics.Play();
+        _connection.SendCommand(new RemoteCommand(value ? RemoteActions.Random : RemoteActions.Fixed, null));
+    }
+
+    private void OnRemoteState(RemoteState state) => MainThread.BeginInvokeOnMainThread(() =>
+    {
+        if (_connection is null) return;
+
+        _applyingRemote = true;
+        try
+        {
+            if (!RemoteEffects.Select(e => (e.Id, e.Name)).SequenceEqual(state.Effects.Select(e => (e.Id, e.Name))))
+            {
+                RemoteEffects.Clear();
+                foreach (var effect in state.Effects)
+                    RemoteEffects.Add(new RemoteEffectItem(effect.Id, effect.Name));
+            }
+
+            SelectedRemoteEffect = RemoteEffects.FirstOrDefault(e => e.Id == state.Selected);
+            RemoteRandom = state.Random;
+            RemoteReady = state.Ready;
+            RemoteBusy = state.Busy;
+            RemoteHidden = state.Hidden;
+            HasRemote = true;
+        }
+        finally
+        {
+            _applyingRemote = false;
+        }
+    });
+
+    private void ResetRemote()
+    {
+        HasRemote = false;
+        RemoteEffects.Clear();
+        SelectedRemoteEffect = null;
+    }
+
+    [ObservableProperty]
+    public partial double Zoom { get; set; }
+
+    partial void OnZoomChanged(double value)
+    {
+        if (!_pinching)
+            _camera.SetZoom(value);
+    }
+
+    public void OnPinchZoom(double zoom)
+    {
+        _pinching = true;
+        try
+        {
+            Zoom = zoom;
+        }
+        finally
+        {
+            _pinching = false;
+        }
+    }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsWarningVisible))]
+    public partial string WarningText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsWarningVisible))]
+    public partial bool HasWarning { get; set; }
+
+    public bool IsWarningVisible => HasWarning && !_warningDismissed && IsConnected;
+
+    public bool CanLowerQuality => SelectedResolution is { Height: > 480 } || SelectedFrameRate is { Fps: > 30 };
+
+    [RelayCommand]
+    private void LowerQuality()
+    {
+        Haptics.Play();
+        if (SelectedFrameRate.Fps > 30)
+            SelectedFrameRate = FrameRates.First(f => f.Fps == 30);
+        else if (Resolutions.ToList().IndexOf(SelectedResolution) is var index and > 0)
+            SelectedResolution = Resolutions[index - 1];
+        OnPropertyChanged(nameof(CanLowerQuality));
+    }
+
+    [RelayCommand]
+    private void DismissWarning()
+    {
+        Haptics.Play();
+        _warningDismissed = true;
+        OnPropertyChanged(nameof(IsWarningVisible));
+    }
+
+    private void OnDeviceStatus(PhoneStatus status)
+    {
+        _connection?.SendStatus(status);
+
+        bool hot = status.Temperature is { } celsius && celsius >= HotTemperature;
+        bool low = status.Battery >= 0 && status.Battery <= LowBattery && !status.Charging;
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            if (!hot && !low)
+            {
+                HasWarning = false;
+                _warningDismissed = false;
+                return;
+            }
+
+            WarningText = hot
+                ? Loc.T("Warning_Hot", Math.Round(status.Temperature!.Value))
+                : Loc.T("Warning_Battery", status.Battery);
+            HasWarning = true;
+            OnPropertyChanged(nameof(CanLowerQuality));
+        });
+    }
+
+    [ObservableProperty]
+    public partial bool AutoUpdate { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsUpdateVisible))]
+    public partial bool HasUpdate { get; set; }
+
+    [ObservableProperty]
+    public partial string UpdateText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string UpdateStatus { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UpdateButtonText))]
+    public partial bool IsDownloading { get; set; }
+
+    public bool IsUpdateVisible => HasUpdate;
+
+    public string UpdateButtonText => Loc.T(IsDownloading ? "Button_Cancel" : _downloadedUpdate is null ? "Update_Download" : "Update_Install");
+
+    partial void OnAutoUpdateChanged(bool value)
+    {
+        if (_ready) Haptics.Play();
+        Preferences.Default.Set(UpdateService.AutoCheckKey, value);
+    }
+
+    [RelayCommand]
+    private Task CheckUpdatesAsync()
+    {
+        Haptics.Play();
+        return CheckForUpdateAsync(manual: true);
+    }
+
+    private async Task CheckForUpdateAsync(bool manual)
+    {
+        if (manual) UpdateStatus = Loc.T("Update_Checking");
+        try
+        {
+            var update = await UpdateService.CheckAsync(CancellationToken.None);
+            if (update is null)
+            {
+                if (manual) UpdateStatus = Loc.T("Update_UpToDate");
+                return;
+            }
+
+            if (!manual && Preferences.Default.Get(UpdateService.SkippedKey, string.Empty) == update.Version.ToString())
+                return;
+
+            _update = update;
+            _downloadedUpdate = null;
+            UpdateText = Loc.T("Update_Available", update.Version.ToString(3));
+            UpdateStatus = UpdateText;
+            HasUpdate = true;
+            OnPropertyChanged(nameof(UpdateButtonText));
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or IOException or KeyNotFoundException or InvalidOperationException)
+        {
+            if (manual) UpdateStatus = Loc.T("Update_Failed");
+        }
+    }
+
+    [RelayCommand]
+    private async Task UpdateAsync()
+    {
+        Haptics.Play();
+        if (_update is null) return;
+
+        if (IsDownloading)
+        {
+            _download?.Cancel();
+            return;
+        }
+
+        if (_downloadedUpdate is { } file && File.Exists(file))
+        {
+            Install(file);
+            return;
+        }
+
+        _download = new CancellationTokenSource();
+        IsDownloading = true;
+        try
+        {
+            var progress = new Progress<double>(value => UpdateText = Loc.T("Update_Downloading", (int)(value * 100)));
+            _downloadedUpdate = await UpdateService.DownloadAsync(_update, progress, _download.Token);
+            UpdateText = Loc.T("Update_Ready", _update.Version.ToString(3));
+            Install(_downloadedUpdate);
+        }
+        catch (OperationCanceledException)
+        {
+            UpdateText = Loc.T("Update_Available", _update.Version.ToString(3));
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException)
+        {
+            UpdateText = Loc.T("Update_Failed");
+        }
+        finally
+        {
+            IsDownloading = false;
+            _download.Dispose();
+            _download = null;
+            OnPropertyChanged(nameof(UpdateButtonText));
+        }
+    }
+
+    private void Install(string file)
+    {
+        if (!UpdateService.CanInstall)
+        {
+            UpdateText = Loc.T("Update_AllowInstall");
+            UpdateService.OpenInstallPermission();
+            return;
+        }
+
+        UpdateService.Install(file);
+    }
+
+    [RelayCommand]
+    private void SkipUpdate()
+    {
+        Haptics.Play();
+        if (_update is not null)
+            Preferences.Default.Set(UpdateService.SkippedKey, _update.Version.ToString());
+        _download?.Cancel();
+        HasUpdate = false;
+    }
+
+    [RelayCommand]
+    private void HideUpdate()
+    {
+        Haptics.Play();
+        HasUpdate = false;
     }
 
     [ObservableProperty]
@@ -194,6 +525,9 @@ public sealed partial class MainViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(ConnectionText))]
     [NotifyPropertyChangedFor(nameof(ConnectButtonText))]
     [NotifyPropertyChangedFor(nameof(CanDimScreen))]
+    [NotifyPropertyChangedFor(nameof(IsRemoteVisible))]
+    [NotifyPropertyChangedFor(nameof(IsWarningVisible))]
+    [NotifyPropertyChangedFor(nameof(IsStatusVisible))]
     public partial bool IsConnected { get; set; }
 
     [ObservableProperty]
@@ -231,8 +565,10 @@ public sealed partial class MainViewModel : ObservableObject
 
     public bool CanDimScreen => IsConnected || IsReconnecting;
 
+    public bool IsStatusVisible => !IsConnected;
+
     public string ConnectionText =>
-        IsConnected ? Loc.T("Pill_Connected")
+        IsConnected && _connection is { } connection ? Loc.T(connection.IsUsb ? "Status_ConnectedUsb" : "Status_Connected", connection.PcName)
         : IsReconnecting ? Loc.T("Pill_Reconnecting")
         : Loc.T("Status_NotConnected");
 
@@ -287,6 +623,7 @@ public sealed partial class MainViewModel : ObservableObject
     private async Task SelectComputerAsync(ComputerItem? item)
     {
         if (item is null) return;
+        await PairedComputers.EnsureReadyAsync();
 
         Haptics.Play();
         IsPickerOpen = false;
@@ -421,6 +758,7 @@ public sealed partial class MainViewModel : ObservableObject
         CameraSettings.Resolution = value;
         Preferences.Default.Set(ResolutionKey, value.Height);
         _camera.ApplyCameraSettings();
+        OnPropertyChanged(nameof(CanLowerQuality));
     }
 
     partial void OnSelectedFrameRateChanged(FrameRateOption value)
@@ -431,6 +769,7 @@ public sealed partial class MainViewModel : ObservableObject
         CameraSettings.FrameRate = value.Fps;
         Preferences.Default.Set(FrameRateKey, value.Fps);
         _camera.ApplyCameraSettings();
+        OnPropertyChanged(nameof(CanLowerQuality));
     }
 
     partial void OnJpegQualityChanged(double value)
@@ -473,6 +812,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     private async Task ConnectAsync(bool choose)
     {
+        await PairedComputers.EnsureReadyAsync();
         var operation = BeginOperation();
         try
         {
@@ -595,24 +935,24 @@ public sealed partial class MainViewModel : ObservableObject
     private async Task OnConnectedAsync(PhoneConnection connection, string? host, int port)
     {
         var existing = PairedComputers.Find(connection.PcId);
-        var key = connection.PairingKey is { } fresh ? Convert.ToBase64String(fresh) : existing?.Key;
+        var key = connection.PairingKey ?? existing?.KeyBytes();
         if (key is not null)
         {
             PairedComputers.Save(new PairedComputer
             {
                 Id = connection.PcId,
                 Name = connection.PcName,
-                Key = key,
                 LastHost = host ?? existing?.LastHost,
                 LastPort = host is null ? existing?.LastPort ?? 0 : port,
                 LastUsed = DateTime.UtcNow,
-            });
+            }, key);
             RefreshPaired();
         }
 
         _connection = connection;
         _target = new Target(connection.IsUsb, connection.PcId);
         connection.Disconnected += OnConnectionLost;
+        connection.RemoteStateReceived += OnRemoteState;
 
         _frames = 0;
         IsPickerOpen = false;
@@ -625,7 +965,7 @@ public sealed partial class MainViewModel : ObservableObject
         SetStatus(() => Loc.T(usb ? "Status_ConnectedUsb" : "Status_Connected", name));
 
         _statusTimer?.Dispose();
-        _statusTimer = new Timer(_ => _connection?.SendStatus(DeviceStatus.Read()), null, TimeSpan.Zero, StatusInterval);
+        _statusTimer = new Timer(_ => OnDeviceStatus(DeviceStatus.Read()), null, TimeSpan.Zero, StatusInterval);
 
         if (!await _camera.StartCameraAsync())
             SetStatus(() => Loc.T("Status_NoCamera"));
@@ -644,6 +984,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     private async Task ReconnectAsync(string message)
     {
+        await PairedComputers.EnsureReadyAsync();
         if (_target is not { } target)
         {
             StopAll(() => Loc.T("Status_ConnectionLost", message));
@@ -717,7 +1058,11 @@ public sealed partial class MainViewModel : ObservableObject
 
         _connection = null;
         connection.Disconnected -= OnConnectionLost;
+        connection.RemoteStateReceived -= OnRemoteState;
         connection.Dispose();
+        ResetRemote();
+        HasWarning = false;
+        _warningDismissed = false;
     }
 
     private CancellationTokenSource BeginOperation()

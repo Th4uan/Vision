@@ -27,7 +27,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
 - **Motyw jasny i ciemny** - na komputerze i telefonie, zgodnie z systemem albo do wyboru.
-- **11 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski, włoski, czeski, turecki, japoński i chiński uproszczony; zmiana bez restartu.
+- **20 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski (brazylijski), włoski, czeski, słowacki, węgierski, rumuński, niderlandzki, turecki, japoński, koreański, chiński uproszczony i tradycyjny, indonezyjski, wietnamski i hindi; zmiana bez restartu.
 
 ### Efekty teleportacji
 
@@ -64,7 +64,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Telefon | Android 6.0 lub nowszy, z aparatem |
 | Sieć | telefon i komputer w tej samej sieci lokalnej (Wi-Fi lub kabel + Wi-Fi) albo kabel USB |
 | Połączenie USB | włączone debugowanie USB w opcjach programisty telefonu; na Windows niektóre telefony potrzebują sterownika USB producenta, na Linuksie reguł udev dla Androida (np. pakiet `android-sdk-platform-tools-common`) |
-| Wersje | telefon 3.1 z komputerem 3.1 lub nowszym |
+| Wersje | telefon 3.1 lub nowszy z komputerem 3.1 lub nowszym (pilot w telefonie wymaga 3.2 po obu stronach) |
 | Własne tło (Windows) | zalecana karta graficzna z obsługą DirectX 12 |
 | Własne tło (Linux) | domyślnie procesor; opcjonalnie build z CUDA albo środowisko NVIDIA CUDA dla karty graficznej |
 | Własne tło (macOS) | karta graficzna przez CoreML, z automatycznym przejściem na procesor |
@@ -110,7 +110,7 @@ AppImage zawiera .NET i wszystkie biblioteki, więc nie trzeba niczego doinstalo
 1. Pobierz `Vision-<wersja>.apk` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases) bezpośrednio na telefon.
 2. Otwórz plik i zezwól na instalację z tego źródła, gdy Android o to poprosi.
 
-Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i odwrotnie). Aplikacja na komputer 3.2 działa z aplikacją na telefon 3.1, która nadal jest aktualna.
+Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i odwrotnie). Wersje 3.1 i 3.2 działają ze sobą w dowolnym połączeniu; pilot w telefonie wymaga 3.2 po obu stronach.
 
 ## Użycie
 
@@ -131,7 +131,7 @@ Po stronie komputera:
 - Przycisk **słońce / księżyc** na lewym pasku przełącza motyw jasny i ciemny. Dopóki go nie użyjesz, Vision korzysta z motywu systemu.
 - Kropka na pasku stanu jest zielona, gdy źródło jest połączone; pigułka w prawym górnym rogu pokazuje, czy kamera wirtualna jest gotowa, czy jej brakuje, czy wystąpił błąd (na Windows także, czy jest w użyciu).
 
-Na telefonie w **Ustawieniach** (ikona koła zębatego) są: połączenie (automatyczne łączenie, wybór innego komputera, sparowane komputery), instrukcja USB, rozdzielczość, liczba klatek, jakość, motyw i język. Panel zamkniesz, zsuwając go w dół. Dotknij podglądu, aby ustawić ostrość, a **☾**, aby wygasić ekran podczas nadawania.
+Na telefonie w **Ustawieniach** (ikona koła zębatego) są: połączenie (automatyczne łączenie, wybór innego komputera, sparowane komputery), instrukcja USB, rozdzielczość, liczba klatek, jakość, motyw i język. Panel zamkniesz, zsuwając go w dół. Dotknij podglądu, aby ustawić ostrość, rozsuń na nim palce (albo użyj suwaka), aby przybliżyć, a **☾**, aby wygasić ekran podczas nadawania. Gdy telefon jest połączony z Vision 3.2, pod podglądem pojawia się pilot: wybierzesz efekt teleportacji i znikniesz albo się pojawisz prosto z telefonu. Jeśli telefon się nagrzeje albo bateria będzie słaba, pojawi się ostrzeżenie z propozycją obniżenia jakości. *Ustawienia → Aktualizacje* sprawdzają nowe wersje; gdy jakaś wyjdzie, pasek na górze pobierze ją i otworzy instalator Androida (za pierwszym razem Android poprosi o zgodę na instalowanie aplikacji z Vision).
 
 Podgląd w oknie pokazuje dokładnie to, co widzą inni. Po rozłączeniu źródła kamera wirtualna pokazuje czarny obraz zamiast zamrożonej klatki.
 

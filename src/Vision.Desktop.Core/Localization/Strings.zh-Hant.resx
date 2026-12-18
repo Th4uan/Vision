@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Starting" xml:space="preserve"><value>正在啟動...</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>使用所選樣式傳送 (T)</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>請選擇自訂背景才能使用傳送</value></data>
+  <data name="Startup.Failed" xml:space="preserve"><value>無法變更開機啟動設定：{0}</value></data>
+  <data name="Matting.Gpu" xml:space="preserve"><value>顯示卡（建議）</value></data>
+  <data name="Matting.Cpu" xml:space="preserve"><value>處理器 (CPU)</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>虛擬攝影機已就緒</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>虛擬攝影機使用中</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>缺少虛擬攝影機 (softcam.dll)</value></data>
+  <data name="VirtualCam.Error" xml:space="preserve"><value>虛擬攝影機：{0}</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam 無法建立攝影機。是否有其他應用程式正在使用？</value></data>
+  <data name="Phone.Waiting" xml:space="preserve"><value>正在等待手機</value></data>
+  <data name="Phone.WaitingPort" xml:space="preserve"><value>正在等待手機（連接埠 {0}）</value></data>
+  <data name="Phone.Connected" xml:space="preserve"><value>已連線到 {0}</value></data>
+  <data name="Phone.Disconnected" xml:space="preserve"><value>已中斷連線，正在等待手機</value></data>
+  <data name="Phone.Error" xml:space="preserve"><value>連線錯誤：{0}</value></data>
+  <data name="Camera.Starting" xml:space="preserve"><value>正在啟動攝影機：{0}...</value></data>
+  <data name="Camera.Stopped" xml:space="preserve"><value>攝影機已停止運作：{0}</value></data>
+  <data name="Camera.Active" xml:space="preserve"><value>攝影機：{0}</value></data>
+  <data name="Camera.StartFailed" xml:space="preserve"><value>無法啟動攝影機：{0}</value></data>
+  <data name="Camera.Unavailable" xml:space="preserve"><value>攝影機無法使用</value></data>
+  <data name="Camera.OpenFailed" xml:space="preserve"><value>無法開啟攝影機</value></data>
+  <data name="Camera.NoColor" xml:space="preserve"><value>攝影機未提供彩色影像</value></data>
+  <data name="Camera.ReaderFailed" xml:space="preserve"><value>無法啟動攝影機 ({0})</value></data>
+  <data name="Camera.AccessDenied" xml:space="preserve"><value>沒有攝影機存取權 – 請檢查 設定 → 隱私權 → 相機</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>其他應用程式（例如 Teams）正在使用攝影機 – 請在該應用程式中關閉它，並選擇「DirectShow Softcam」攝影機</value></data>
+  <data name="Camera.Disconnected" xml:space="preserve"><value>攝影機已中斷連線</value></data>
+  <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · 處理 {2:F0} ms · 背景 {3:F0} ms</value></data>
+  <data name="Source.Phone" xml:space="preserve"><value>手機 (Wi-Fi)</value></data>
+  <data name="Sources.SearchFailed" xml:space="preserve"><value>無法搜尋攝影機：{0}</value></data>
+  <data name="Sources.None" xml:space="preserve"><value>這台電腦上找不到攝影機</value></data>
+  <data name="Sources.One" xml:space="preserve"><value>找到 1 台攝影機</value></data>
+  <data name="Sources.Many" xml:space="preserve"><value>找到的攝影機：{0}</value></data>
+  <data name="Backgrounds.PickTitle" xml:space="preserve"><value>選擇背景</value></data>
+  <data name="Backgrounds.AddFailed" xml:space="preserve"><value>無法新增背景：{0}</value></data>
+  <data name="Backgrounds.Off" xml:space="preserve"><value>背景已關閉</value></data>
+  <data name="Backgrounds.Active" xml:space="preserve"><value>背景：{0} ({1})</value></data>
+  <data name="Backgrounds.SetFailed" xml:space="preserve"><value>無法設定背景：{0}</value></data>
+  <data name="Backgrounds.LoadingModel" xml:space="preserve"><value>正在載入背景移除模型...</value></data>
+  <data name="Backgrounds.ModelReady" xml:space="preserve"><value>模型已就緒 ({0})</value></data>
+  <data name="Backgrounds.None" xml:space="preserve"><value>無背景</value></data>
+  <data name="Backgrounds.Filter" xml:space="preserve"><value>圖片與影片</value></data>
+  <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>無法開啟影片：{0}</value></data>
+  <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>無法讀取圖片：{0}</value></data>
+  <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>背景替換已停止：{0}</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>Instant Transmission</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>Karasu Bunshin</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>Kawarimi no Jutsu</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>Kamui</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>Hiraishin no Jutsu</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>Shunshin no Jutsu</value></data>
+  <data name="Style.Apparition" xml:space="preserve"><value>Apparition</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Color.Red" xml:space="preserve"><value>紅色</value></data>
+  <data name="Color.Blue" xml:space="preserve"><value>藍色</value></data>
+  <data name="Color.Green" xml:space="preserve"><value>綠色</value></data>
+  <data name="Color.Yellow" xml:space="preserve"><value>黃色</value></data>
+  <data name="Color.Pink" xml:space="preserve"><value>粉紅色</value></data>
+  <data name="Color.White" xml:space="preserve"><value>白色</value></data>
+  <data name="Ui.Source" xml:space="preserve"><value>影像來源</value></data>
+  <data name="Ui.RefreshCameras" xml:space="preserve"><value>重新整理攝影機清單</value></data>
+  <data name="Ui.Help" xml:space="preserve"><value>說明</value></data>
+  <data name="Ui.Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Ui.Background" xml:space="preserve"><value>背景</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>特效</value></data>
+  <data name="Ui.RotateLeft" xml:space="preserve"><value>向左旋轉</value></data>
+  <data name="Ui.RotateRight" xml:space="preserve"><value>向右旋轉</value></data>
+  <data name="Ui.Mirror" xml:space="preserve"><value>鏡像</value></data>
+  <data name="Ui.ResetImage" xml:space="preserve"><value>重設影像</value></data>
+  <data name="Ui.TeleportButton" xml:space="preserve"><value>傳送 (T)</value></data>
+  <data name="Ui.AddBackground" xml:space="preserve"><value>新增背景...</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需搭配自訂背景使用。快速鍵：T。</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>靈感來自 {0}</value></data>
+  <data name="Ui.BeamColor" xml:space="preserve"><value>光束顏色</value></data>
+  <data name="Ui.GitHub" xml:space="preserve"><value>GitHub 上的專案</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ 請我喝杯咖啡</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision 是免費的。如果覺得有用，歡迎支持這個專案。</value></data>
+  <data name="Help.VirtualCam" xml:space="preserve"><value>虛擬攝影機</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中選擇「DirectShow Softcam」攝影機。</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>請先啟動 Vision，再啟動通話應用程式。</value></data>
+  <data name="Help.LocalCamera" xml:space="preserve"><value>電腦攝影機</value></data>
+  <data name="Help.LocalCameraOne" xml:space="preserve"><value>同一時間只能有一個應用程式使用攝影機 – 不要在 Teams 中也選擇它。</value></data>
+  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>沒有畫面？請在 Windows 隱私權設定中允許桌面應用程式存取相機。</value></data>
+  <data name="Help.Phone" xml:space="preserve"><value>手機</value></data>
+  <data name="Help.PhoneWifi" xml:space="preserve"><value>電腦和手機必須在同一個 Wi-Fi 網路中。</value></data>
+  <data name="Help.PhonePorts" xml:space="preserve"><value>連接埠：5000（TCP，影像）、5001（UDP，探索）。</value></data>
+  <data name="Help.Shortcuts" xml:space="preserve"><value>鍵盤快速鍵</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – 傳送</value></data>
+  <data name="Settings.MirrorTitle" xml:space="preserve"><value>選擇來源時鏡像</value></data>
+  <data name="Settings.MirrorCameras" xml:space="preserve"><value>電腦攝影機</value></data>
+  <data name="Settings.MirrorPhone" xml:space="preserve"><value>手機</value></data>
+  <data name="Settings.Startup" xml:space="preserve"><value>啟動</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>隨 Windows 啟動</value></data>
+  <data name="Settings.StartMinimized" xml:space="preserve"><value>以最小化方式啟動</value></data>
+  <data name="Settings.Remember" xml:space="preserve"><value>記住上次的背景和來源</value></data>
+  <data name="Settings.Output" xml:space="preserve"><value>輸出</value></data>
+  <data name="Settings.Matting" xml:space="preserve"><value>背景移除</value></data>
+  <data name="Settings.OutputInfo" xml:space="preserve"><value>虛擬攝影機：1280 × 720，30 fps</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>語言</value></data>
+  <data name="Language.Auto" xml:space="preserve"><value>自動（系統）</value></data>
+  <data name="Window.Minimize" xml:space="preserve"><value>最小化</value></data>
+  <data name="Window.Maximize" xml:space="preserve"><value>最大化</value></data>
+  <data name="Window.Restore" xml:space="preserve"><value>還原大小</value></data>
+  <data name="Window.Close" xml:space="preserve"><value>關閉</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Vision 有新版本可用：{0}。</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>正在下載版本 {0}… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>版本 {0} 已就緒，會在你關閉 Vision 時安裝。</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>更新</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>立即安裝</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>下載</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>新功能</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>略過此版本</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>隱藏</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>正在檢查更新…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>你已是最新版本 ({0})。</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>無法檢查更新：{0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>無法下載更新：{0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>下載的檔案已損壞或不相符 – 已停止更新。</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>已取消更新。</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>自動下載並安裝</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>只通知我</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>不要檢查更新</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>立即檢查</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>缺少虛擬攝影機 — 請以 card_label="Vision" 載入 v4l2loopback（見 README）</value></data>
+  <data name="Settings.StartWithSystem" xml:space="preserve"><value>隨系統啟動</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>在 Teams、Zoom、Discord 或 OBS 中選擇「Vision」虛擬攝影機 (v4l2loopback)。</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>沒有畫面？請確認你的使用者在 video 群組中，且沒有其他應用程式正在使用攝影機。</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>以手勢觸發（維持約 0.5 秒）</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>和平手勢 (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>張開手掌 (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>豎起大拇指 (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>無法載入手勢偵測：{0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – 維持手勢約半秒即可傳送（請在特效面板中開啟）</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>影像</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>影像校正</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>自動校正</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>亮度</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>對比</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>白平衡（冷 – 暖）</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>取景</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>自動取景</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>畫面會跟著你移動。第一次啟動時會載入模型（幾秒鐘）。</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>縮放</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>水平位置</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>垂直位置</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>重設</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>無法啟動自動取景：{0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>影像處理失敗：{0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>模糊</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>模糊強度</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>背景模糊已開啟 ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>顯示 Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>結束</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>系統匣與快速鍵</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>最小化到系統匣</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>全域傳送快速鍵 ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>無法設定 {0} 快速鍵 – 其他應用程式正在使用。</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Vision 新版本</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – 在任何應用程式中傳送</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision 已更新到版本 {0}。</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>尚未設定虛擬攝影機 (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>無法啟動 OBS 虛擬攝影機。OBS 是否正在使用？</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>沒有攝影機存取權 – 請檢查 系統設定 → 隱私權與安全性 → 相機</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>一次性設定：安裝 OBS Studio 並開啟，按下「Start Virtual Camera」，在系統設定中允許延伸功能，然後結束 OBS。之後重新開啟 Vision。</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>在 Teams、Zoom 或 Discord 中選擇「OBS Virtual Camera」攝影機。</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>沒有畫面？請在 系統設定 → 隱私權與安全性 → 相機 中允許 Vision。</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>連接埠：5002（TCP，影像）、5001（UDP，探索）。</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>手機</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>已透過 USB 連線到 {0}</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>手機連線遭拒：{0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>這支手機尚未配對 – 請重新配對</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>尚未開啟配對</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>PIN 或代碼錯誤</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>USB 連線必須來自這台電腦</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>請更新手機上的 Vision 應用程式</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>連線資料無效</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>配對於 {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>代碼將在 {0} 後失效</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>電量 {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>電量 {0}%（充電中）</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>手機正在變熱</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>電量低</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>手機狀態</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>配對</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>配對你的手機，讓只有它能連線到這台電腦。配對後的手機之後會自動連線。</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>配對新手機</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>在手機的 Vision 應用程式中掃描 QR 碼，或選擇這台電腦並輸入 PIN。</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>已配對的手機</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>沒有已配對的手機。</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>移除配對</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>USB 傳輸線</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>透過 USB 傳輸線連接手機</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>缺少 adb 工具 – 無法使用 USB 連線</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>請用 USB 傳輸線連接手機（並開啟 USB 偵錯）</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>請在手機畫面上允許 USB 偵錯</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} 已透過 USB 連線 – 請在 Vision 應用程式中點選「連線」</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>USB 連線已關閉</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>請在手機的開發人員選項中開啟一次 USB 偵錯 – Vision 應用程式的設定中有說明。如果電腦找不到手機，請安裝手機製造商的 USB 驅動程式。</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>USB 連線已在手機面板中關閉</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>切換淺色／深色主題</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>純色</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>背景：純色 – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>背景顏色</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>畫面中只會留下你。在 OBS 中為攝影機加上使用此顏色的色度鍵濾鏡。若要真正透明的背景，請在設定中開啟 Spout2。</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>畫面中只會留下你。在 OBS 中為攝影機加上使用此顏色的色度鍵濾鏡。</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>邊緣柔化</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>綠色</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>藍色</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>洋紅色</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>直播 (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>透過 Spout2 傳送影像</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>在 OBS 中安裝 Spout2 外掛，並新增傳送端為 Vision 的 Spout2 Capture 來源。使用純色背景時只會顯示你 – 其餘部分是透明的。</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2："Vision" 傳送端已開啟</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 無法運作：{0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>畫面中只會留下你。在 OBS 中為攝影機加上使用此顏色的色度鍵濾鏡。</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>填滿輪廓</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>金色</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>銀色</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>彩虹</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>紫色</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>青色</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>橘色</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>黑色</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>煙霧顏色</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>傳送門景色</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>山脈</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>沙漠</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>大海</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>夜晚城市</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>太空</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>全像投影</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>量子光束</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>分身</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>你的圖片</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>選擇圖片…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>傳送門圖片</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>每次消失時隨機特效</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>圖片</value></data>
+</root>

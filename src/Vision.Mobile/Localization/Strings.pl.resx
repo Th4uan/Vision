@@ -79,4 +79,29 @@
   <data name="Theme_System" xml:space="preserve"><value>Jak w systemie</value></data>
   <data name="Theme_Light" xml:space="preserve"><value>Jasny</value></data>
   <data name="Theme_Dark" xml:space="preserve"><value>Ciemny</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Efekt</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Losowy efekt</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Zniknij</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Pojaw się</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Powiększenie</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>Telefon jest gorący ({0} °C). Obniż jakość, żeby go schłodzić.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Słaba bateria ({0}%). Podłącz ładowarkę albo obniż jakość.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Obniż jakość</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Aktualizacje</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Sprawdzaj aktualizacje automatycznie</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Sprawdzam aktualizacje…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Masz najnowszą wersję.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Nie udało się sprawdzić aktualizacji. Sprawdź połączenie z internetem.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Dostępna jest wersja Vision {0}</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Pobierz</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Pobieranie… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} jest pobrany</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Zainstaluj</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Zezwól Vision na instalowanie aplikacji, a potem stuknij Zainstaluj jeszcze raz.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Pomiń tę wersję</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Komputer</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Obraz</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Aplikacja</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Pomoc</value></data>
 </root>

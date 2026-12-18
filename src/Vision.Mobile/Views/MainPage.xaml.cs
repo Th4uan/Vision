@@ -22,6 +22,7 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         InitializeComponent();
         BindingContext = _viewModel = new MainViewModel(this, this);
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        DeviceDisplay.Current.MainDisplayInfoChanged += (_, _) => _camera?.UpdateRotation();
     }
 
     public async Task<bool> StartCameraAsync()
@@ -36,6 +37,8 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         _camera = new CameraPreview(_useFrontCamera);
         _camera.FrameReady += _viewModel.OnFrame;
         _camera.Focused += OnCameraFocused;
+        _camera.ZoomChanged += OnCameraZoomChanged;
+        _camera.SetZoom(_viewModel.Zoom);
         PreviewHost.Children.Clear();
         PreviewHost.Children.Add(_camera);
         return true;
@@ -50,6 +53,7 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         _useFrontCamera = camera.UseFrontCamera;
         camera.FrameReady -= _viewModel.OnFrame;
         camera.Focused -= OnCameraFocused;
+        camera.ZoomChanged -= OnCameraZoomChanged;
         PreviewHost.Children.Remove(camera);
         camera.Handler?.DisconnectHandler();
         DeviceDisplay.Current.KeepScreenOn = false;
@@ -58,6 +62,10 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
     public void SwitchCamera() => _camera?.SwitchCamera();
 
     public void ApplyCameraSettings() => _camera?.ApplySettings();
+
+    public void SetZoom(double zoom) => _camera?.SetZoom(zoom);
+
+    private void OnCameraZoomChanged(double zoom) => MainThread.BeginInvokeOnMainThread(() => _viewModel.OnPinchZoom(zoom));
 
     public Task<string?> PromptPinAsync(string computerName) =>
         DisplayPromptAsync(
@@ -131,7 +139,8 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         ++_sheetVersion;
         SettingsOverlay.IsVisible = true;
         SettingsDim.Opacity = 0;
-        SettingsSheet.TranslationY = Height;
+        SettingsSheet.TranslationX = IsSide ? Width : 0;
+        SettingsSheet.TranslationY = IsSide ? 0 : Height;
 
         await Task.WhenAll(
             SettingsDim.FadeToAsync(1, 180),
@@ -144,13 +153,17 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
 
         await Task.WhenAll(
             SettingsDim.FadeToAsync(0, 160),
-            SettingsSheet.TranslateToAsync(0, SettingsSheet.Height + SettingsSheet.Margin.Top, 200, Easing.CubicIn));
+            IsSide
+                ? SettingsSheet.TranslateToAsync(SettingsSheet.Width, 0, 200, Easing.CubicIn)
+                : SettingsSheet.TranslateToAsync(0, SettingsSheet.Height + SettingsSheet.Margin.Top, 200, Easing.CubicIn));
 
         if (version == _sheetVersion)
             SettingsOverlay.IsVisible = false;
     }
 
-    private double CloseThreshold => Math.Min(140, SettingsSheet.Height * 0.25);
+    private bool IsSide => _landscape == true;
+
+    private double CloseThreshold => Math.Min(140, (IsSide ? SettingsSheet.Width : SettingsSheet.Height) * 0.25);
 
     private void OnSettingsOverlayTapped(object? sender, TappedEventArgs e)
     {
@@ -170,9 +183,12 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
                 break;
 
             case GestureStatus.Running:
-                var offset = Math.Max(0, e.TotalY);
-                SettingsSheet.TranslationY = offset;
-                SettingsDim.Opacity = 1 - Math.Min(1, offset / Math.Max(1, SettingsSheet.Height));
+                var offset = Math.Max(0, IsSide ? e.TotalX : e.TotalY);
+                if (IsSide)
+                    SettingsSheet.TranslationX = offset;
+                else
+                    SettingsSheet.TranslationY = offset;
+                SettingsDim.Opacity = 1 - Math.Min(1, offset / Math.Max(1, IsSide ? SettingsSheet.Width : SettingsSheet.Height));
 
                 bool past = offset > CloseThreshold;
                 if (past != _pastCloseThreshold)
@@ -184,7 +200,7 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
 
             case GestureStatus.Completed:
             case GestureStatus.Canceled:
-                if (SettingsSheet.TranslationY > CloseThreshold)
+                if ((IsSide ? SettingsSheet.TranslationX : SettingsSheet.TranslationY) > CloseThreshold)
                 {
                     _viewModel.CloseSettingsCommand.Execute(null);
                 }
@@ -209,14 +225,24 @@ public partial class MainPage : ContentPage, ICameraHost, IPageServices
         if (landscape)
         {
             SettingsSheet.HorizontalOptions = LayoutOptions.End;
-            SettingsSheet.WidthRequest = 420;
-            SettingsSheet.Margin = new Thickness(0, 12, 12, 0);
+            SettingsSheet.VerticalOptions = LayoutOptions.Fill;
+            SettingsSheet.WidthRequest = Math.Min(440, width * 0.55);
+            SettingsSheet.Margin = new Thickness(0);
+            SettingsSheet.StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = new CornerRadius(28, 0, 28, 0) };
+            SheetHandle.IsVisible = false;
+            BottomControls.MaximumWidthRequest = 340;
+            BottomControls.HorizontalOptions = LayoutOptions.End;
         }
         else
         {
             SettingsSheet.HorizontalOptions = LayoutOptions.Fill;
+            SettingsSheet.VerticalOptions = LayoutOptions.End;
             SettingsSheet.WidthRequest = -1;
             SettingsSheet.Margin = new Thickness(0, 48, 0, 0);
+            SettingsSheet.StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = new CornerRadius(28, 28, 0, 0) };
+            SheetHandle.IsVisible = true;
+            BottomControls.MaximumWidthRequest = double.PositiveInfinity;
+            BottomControls.HorizontalOptions = LayoutOptions.Fill;
         }
     }
 }

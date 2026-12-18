@@ -79,4 +79,29 @@
   <data name="Theme_System" xml:space="preserve"><value>システムに合わせる</value></data>
   <data name="Theme_Light" xml:space="preserve"><value>ライト</value></data>
   <data name="Theme_Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>エフェクト</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>ランダムなエフェクト</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>消える</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>現れる</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>ズーム</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>スマホが熱くなっています ({0} °C)。画質を下げて冷やしてください。</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>バッテリー残量が少なくなっています ({0}%)。充電するか画質を下げてください。</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>画質を下げる</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>アップデート</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>アップデートを自動で確認</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>今すぐ確認</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>アップデートを確認しています…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>最新バージョンです。</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>アップデートを確認できませんでした。インターネット接続を確認してください。</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} が利用可能です</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>ダウンロード中… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} をダウンロードしました</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>インストール</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Vision にアプリのインストールを許可してから、もう一度「インストール」をタップしてください。</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>このバージョンをスキップ</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>パソコン</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>映像</value></data>
+  <data name="Section_App" xml:space="preserve"><value>アプリ</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>ヘルプ</value></data>
 </root>

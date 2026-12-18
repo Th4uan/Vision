@@ -79,4 +79,29 @@
   <data name="Theme_System" xml:space="preserve"><value>Podle systému</value></data>
   <data name="Theme_Light" xml:space="preserve"><value>Světlý</value></data>
   <data name="Theme_Dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Efekt</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Náhodný efekt</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Zmizet</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Objevit se</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Přiblížení</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>Telefon je horký ({0} °C). Sniž kvalitu, aby vychladl.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Slabá baterie ({0} %). Připoj nabíječku nebo sniž kvalitu.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Snížit kvalitu</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Aktualizace</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Automaticky hledat aktualizace</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Zkontrolovat nyní</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Hledám aktualizace…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Máš nejnovější verzi.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Aktualizace se nepodařilo zkontrolovat. Zkontroluj připojení k internetu.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Je k dispozici Vision {0}</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Stáhnout</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Stahování… {0} %</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} je stažen</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Nainstalovat</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Povol Vision instalovat aplikace a pak znovu klepni na Nainstalovat.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Přeskočit tuto verzi</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Počítač</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Obraz</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Aplikace</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Nápověda</value></data>
 </root>

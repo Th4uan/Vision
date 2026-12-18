@@ -17,6 +17,7 @@ public sealed class FrameReceiver : IDisposable
     private readonly CancellationTokenSource _cts = new();
     private TcpListener? _listener;
     private CancellationTokenSource? _session;
+    private SecureChannel? _channel;
 
     public FrameReceiver(IReadOnlyList<int> ports, ServerIdentity identity, IServerAuthenticator authenticator)
     {
@@ -29,6 +30,7 @@ public sealed class FrameReceiver : IDisposable
 
     public event Action<byte[], int>? FrameReceived;
     public event Action<PhoneStatus>? PhoneStatusReceived;
+    public event Action<RemoteCommand>? RemoteCommandReceived;
     public event Action<ClientHello>? Connected;
     public event Action<ClientHello, byte[]>? Paired;
     public event Action<string>? Rejected;
@@ -46,6 +48,22 @@ public sealed class FrameReceiver : IDisposable
         catch (ObjectDisposedException)
         {
         }
+    }
+
+    public void SendRemoteState(RemoteState state)
+    {
+        if (Volatile.Read(ref _channel) is not { } channel) return;
+        var token = Volatile.Read(ref _session)?.Token ?? CancellationToken.None;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await channel.SendAsync(MessageType.RemoteState, Messages.EncodeRemoteState(state), token);
+            }
+            catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or OperationCanceledException or InvalidOperationException)
+            {
+            }
+        });
     }
 
     public void Start()
@@ -127,6 +145,7 @@ public sealed class FrameReceiver : IDisposable
             if (session.PairingKey is { } key)
                 Paired?.Invoke(session.Hello, key);
 
+            Volatile.Write(ref _channel, session.Channel);
             Connected?.Invoke(session.Hello);
             try
             {
@@ -137,6 +156,7 @@ public sealed class FrameReceiver : IDisposable
             }
             finally
             {
+                Volatile.Write(ref _channel, null);
                 Volatile.Write(ref _session, null);
                 Disconnected?.Invoke();
             }
@@ -160,6 +180,10 @@ public sealed class FrameReceiver : IDisposable
 
                 case MessageType.PhoneStatus when Messages.DecodeStatus(message.Payload) is { } status:
                     PhoneStatusReceived?.Invoke(status);
+                    break;
+
+                case MessageType.RemoteCommand when Messages.DecodeRemoteCommand(message.Payload) is { } command:
+                    RemoteCommandReceived?.Invoke(command);
                     break;
             }
         }

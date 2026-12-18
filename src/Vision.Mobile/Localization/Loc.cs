@@ -9,6 +9,7 @@ public static class Loc
 {
     private const string English = "en";
     private const string Chinese = "zh-Hans";
+    private const string TraditionalChinese = "zh-Hant";
 
     public static IReadOnlyList<LanguageInfo> Languages { get; } =
     [
@@ -23,6 +24,15 @@ public static class Loc
         new("tr", "Türkçe"),
         new("ja", "日本語"),
         new(Chinese, "简体中文"),
+        new(TraditionalChinese, "繁體中文"),
+        new("ko", "한국어"),
+        new("nl", "Nederlands"),
+        new("sk", "Slovenčina"),
+        new("hu", "Magyar"),
+        new("ro", "Română"),
+        new("id", "Bahasa Indonesia"),
+        new("vi", "Tiếng Việt"),
+        new("hi", "हिन्दी"),
     ];
 
     private static readonly ResourceManager Resources = new("Vision.Mobile.Localization.Strings", typeof(Loc).Assembly);
@@ -64,8 +74,14 @@ public static class Loc
 
         var system = SystemCulture.TwoLetterISOLanguageName;
         if (system == "zh")
-            return Chinese;
+            return IsTraditional(SystemCulture.Name) ? TraditionalChinese : Chinese;
 
         return Languages.Any(l => l.Code == system) ? system : English;
     }
+
+    private static bool IsTraditional(string name) =>
+        name.Contains("Hant", StringComparison.OrdinalIgnoreCase)
+        || name.EndsWith("-TW", StringComparison.OrdinalIgnoreCase)
+        || name.EndsWith("-HK", StringComparison.OrdinalIgnoreCase)
+        || name.EndsWith("-MO", StringComparison.OrdinalIgnoreCase);
 }

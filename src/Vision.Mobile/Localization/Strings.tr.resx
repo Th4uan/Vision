@@ -79,4 +79,29 @@
   <data name="Theme_System" xml:space="preserve"><value>Sistemle aynı</value></data>
   <data name="Theme_Light" xml:space="preserve"><value>Açık</value></data>
   <data name="Theme_Dark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Efekt</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Rastgele efekt</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Kaybol</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Görün</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Yakınlaştırma</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>Telefon ısındı ({0} °C). Soğuması için kaliteyi düşür.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Pil zayıf (%{0}). Şarj aletini tak veya kaliteyi düşür.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Kaliteyi düşür</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Güncellemeler</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Güncellemeleri otomatik denetle</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Güncellemeler denetleniyor…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>En son sürüme sahipsin.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Güncellemeler denetlenemedi. İnternet bağlantını kontrol et.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} kullanılabilir</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>İndir</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>İndiriliyor… %{0}</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} indirildi</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Yükle</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Vision’ın uygulama yüklemesine izin ver, sonra tekrar Yükle’ye dokun.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Bu sürümü atla</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Bilgisayar</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Görüntü</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Uygulama</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Yardım</value></data>
 </root>

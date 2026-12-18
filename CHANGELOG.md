@@ -2,7 +2,7 @@
 
 ## 3.2.0
 
-Only the computer app changes in this release. The phone app stays at 3.1.0 and works with Vision 3.2 on the computer, so there is nothing to update on the phone.
+Phone and computer are both at 3.2.0 again. The connection did not change, so any 3.1 or 3.2 app works with any 3.1 or 3.2 app on the other side; the phone remote needs 3.2 on both.
 
 ### Backgrounds and OBS (Windows, Linux and macOS)
 
@@ -37,10 +37,33 @@ There are now 20 teleport effects.
 - **Kawarimi no Jutsu: realistic log** - the log now stands upright and rises from the ground in the smoke. It has rough bark with deep fissures, knots, lichen and moss at the base, a sawn top with growth rings, heartwood and drying cracks, and a soft shadow on the ground.
 - **New Ranger Teleport colors** - purple, cyan, orange, black, gold, silver and rainbow (the beam cycles through all colors while it flies), 13 colors in total.
 
+### Phone (Android)
+
+- **Remote control** - when the phone is connected, a remote panel appears under the preview: pick the teleport effect, turn the random effect on or off and press *Vanish* / *Appear* to teleport on the computer. It needs Vision 3.2 on the computer and shows up only while a custom background is turned on there. It takes a single slim row above the controls.
+- **Updates in the app** - the phone checks GitHub for a new Vision version (at most once a day, can be turned off in Settings → Updates). A bar shows the new version; *Download* fetches the APK with progress and opens the Android installer. Settings also has *Check now* and *Skip this version*.
+- **Zoom** - pinch the preview or use the slider above the controls.
+- **Rotation** - turning the phone keeps the picture sent to the computer upright, including turning it upside down, and in landscape the controls move to a narrow column at the right edge, so your face in the middle of the preview stays uncovered.
+- **One connection label** - the pill next to Settings now says who you are connected to (and whether over USB), in both orientations, instead of a separate label over the preview.
+- **Heat and battery warning** - when the phone gets hot or the battery runs low while streaming, a warning appears with a *Lower quality* button that steps down the frame rate or the resolution.
+
+### Computer: remote control from the phone
+
+- **Phone remote** - Vision on the computer accepts commands from the phone remote (teleport, effect choice, random effect) and keeps the phone up to date with the current effect and state. Older phone apps simply don't show the remote.
+
+### Languages (computer and phone)
+
+- **9 new languages** - Korean, Indonesian, Vietnamese, Dutch, Slovak, Hungarian, Romanian, Traditional Chinese and Hindi, 20 languages in total. Traditional Chinese is chosen automatically on systems set to Taiwan, Hong Kong or Macau. The Windows installer is now also available in Korean, Dutch, Slovak and Hungarian.
+- **Portuguese** - the newest texts were brought in line with Brazilian Portuguese, which the rest of the app already used.
+
 ### Special effects panel
 
 - **Animated effect previews** - every effect tile now shows a small looping animation of the effect instead of an icon.
 - **Random effect** - a new checkbox in the Special effects panel picks a different random effect every time you vanish; you come back with the same effect you left with. While it is on, the effect tiles are locked.
+
+### Security and settings
+
+- **Pairing keys in the system's secure storage** - the keys of paired phones are no longer kept in `settings.json`. On Windows they are encrypted with your Windows account (DPAPI), on macOS they go to the Keychain, on Linux to the system keyring (`secret-tool`; without it, to a file only your user can read), and on the phone to Android's secure storage, which is also left out of cloud backups. Existing pairings move over automatically on the first start, so there is nothing to pair again.
+- **Settings that survive a crash** - `settings.json` is now written to a temporary file and swapped in one step, with a backup of the previous version (`settings.json.bak`). If the file gets damaged, Vision starts from the backup instead of losing all settings and pairings. The file also carries a schema version for future upgrades.
 
 ### Fixes
 

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>연결되지 않음</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>컴퓨터를 찾는 중...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>컴퓨터를 찾지 못했습니다. PC에서 Vision이 실행 중이고 두 기기가 같은 Wi-Fi 네트워크에 있는지 확인하거나 USB 케이블로 휴대폰을 연결하세요.</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>{0}에 연결하는 중...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>{0}에 연결됨</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>카메라 권한이 거부되었습니다</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>연결할 수 없습니다: {0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>연결이 끊어졌습니다: {0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>연결 끊김</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>연결됨</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} 프레임 · JPEG {1:F0} ms · 누락 {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>연결되면 미리보기가 나타납니다</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>컴퓨터에 연결</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>연결 끊기</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>전면/후면 카메라 전환</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>해상도</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>품질</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>설정</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>언어</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>자동 (시스템)</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>연결 방법</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>컴퓨터에서 Vision을 실행하세요.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>휴대폰과 컴퓨터가 같은 Wi-Fi 네트워크에 있거나 USB 케이블로 연결되어 있어야 합니다.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>“컴퓨터에 연결”을 누르세요. 처음에는 휴대폰을 페어링하세요: 컴퓨터의 Vision 휴대폰 패널에 있는 QR 코드를 스캔하거나 PIN을 입력하세요.</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>닫기</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>GitHub 프로젝트</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>다시 연결 중</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>컴퓨터를 선택하세요</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>컴퓨터가 연결을 거부했습니다: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>컴퓨터가 응답하지 않았습니다</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>USB로 {0}에 연결됨</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>연결이 끊어짐 – 다시 연결하는 중…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>컴퓨터 선택</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>이 네트워크에서 Vision이 실행 중인 컴퓨터를 찾지 못했습니다. Vision이 실행 중이고 두 기기가 같은 Wi-Fi에 있는지 확인하거나 컴퓨터의 Vision에 표시된 QR 코드를 스캔하세요.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>페어링됨</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>페어링 준비됨</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>페어링 안 됨</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>QR 코드 스캔</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>다시 검색</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>{0}와(과) 페어링</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>컴퓨터의 Vision에서 휴대폰 패널을 열고 “새 휴대폰 페어링”을 클릭한 뒤 표시된 PIN을 입력하세요.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>페어링</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>컴퓨터의 Vision에 표시된 QR 코드에 카메라를 맞추세요</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Vision 페어링 코드가 아닙니다</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>이 휴대폰은 더 이상 페어링되어 있지 않습니다 – 다시 페어링하세요</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>먼저 컴퓨터의 휴대폰 패널에서 “새 휴대폰 페어링”을 클릭하세요</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>잘못된 PIN 또는 코드</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>컴퓨터의 Vision을 업데이트하세요</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>선택한 컴퓨터가 아닙니다</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>컴퓨터의 응답이 올바르지 않습니다</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>연결</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>페어링된 컴퓨터에 자동으로 연결</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>컴퓨터 선택</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>페어링된 컴퓨터</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>페어링된 컴퓨터가 없습니다.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>삭제</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>초당 프레임 수</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps는 지원하는 휴대폰에서만 작동하며 휴대폰에 더 많은 부하를 줍니다.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>화면 어둡게</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision은 계속 영상을 보내고 있습니다. 화면을 깨우려면 탭하세요.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Teams, Zoom 또는 브라우저에서 Vision 카메라를 선택하세요 – Windows에서는 “DirectShow Softcam”이라는 이름입니다.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB 케이블</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. 개발자 옵션 켜기: 설정 → 휴대전화 정보에서 “빌드 번호”를 7번 탭하세요.
+2. 개발자 옵션에서 “USB 디버깅”을 켜세요.
+3. Vision이 실행 중인 컴퓨터에 케이블로 휴대폰을 연결하고 디버깅을 허용하세요. 그러면 휴대폰이 자동으로 연결됩니다.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>USB 디버깅이 켜져 있습니다</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>USB 디버깅이 꺼져 있습니다</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>개발자 옵션 열기</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>“휴대전화 정보” 열기</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>컴퓨터의 Vision에서 USB 연결이 꺼져 있습니다</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>테마</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>시스템과 동일</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>라이트</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>다크</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>효과</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>무작위 효과</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>사라지기</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>나타나기</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>확대/축소</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>휴대폰이 뜨겁습니다 ({0} °C). 식히려면 품질을 낮추세요.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>배터리 부족 ({0}%). 충전기를 연결하거나 품질을 낮추세요.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>품질 낮추기</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>업데이트</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>자동으로 업데이트 확인</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>지금 확인</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>업데이트 확인 중…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>최신 버전입니다.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>업데이트를 확인할 수 없습니다. 인터넷 연결을 확인하세요.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0}을(를) 사용할 수 있습니다</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>다운로드</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>다운로드 중… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} 다운로드 완료</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>설치</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Vision의 앱 설치를 허용한 다음 설치를 다시 누르세요.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>이 버전 건너뛰기</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>컴퓨터</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>영상</value></data>
+  <data name="Section_App" xml:space="preserve"><value>앱</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>도움말</value></data>
+</root>
