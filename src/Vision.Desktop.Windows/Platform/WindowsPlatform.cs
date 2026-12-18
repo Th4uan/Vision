@@ -39,6 +39,10 @@ public sealed class WindowsPlatform : IDesktopPlatform
 
     public IVirtualCamera CreateVirtualCamera() => new SoftcamCamera();
 
+    public bool SupportsSpout => true;
+
+    public IFrameSender CreateSpoutSender() => new SpoutSender("Vision");
+
     public string DescribeVirtualCameraError(Exception error) => error is DllNotFoundException
         ? Loc.T("VirtualCam.Missing")
         : Loc.T("VirtualCam.Error", error.Message);

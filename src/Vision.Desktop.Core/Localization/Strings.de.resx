@@ -212,4 +212,46 @@
   <data name="Usb.Hint" xml:space="preserve"><value>Aktivieren Sie auf dem Telefon einmalig USB-Debugging in den Entwickleroptionen – die Vision-App zeigt in ihren Einstellungen, wie das geht. Wenn der Computer das Telefon nicht sieht, installieren Sie den USB-Treiber des Herstellers.</value></data>
   <data name="Reject.UsbDisabled" xml:space="preserve"><value>die USB-Verbindung ist im Panel „Telefon“ ausgeschaltet</value></data>
   <data name="Ui.ToggleTheme" xml:space="preserve"><value>Helles/dunkles Design umschalten</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>Einfarbig</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>Hintergrund: einfarbig – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>Hintergrundfarbe</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>Nur du bleibst im Bild. Füge in OBS der Kamera einen „Chroma Key“-Filter mit dieser Farbe hinzu. Für einen wirklich transparenten Hintergrund aktiviere Spout2 in den Einstellungen.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>Nur du bleibst im Bild. Füge in OBS der Kamera einen „Chroma Key“-Filter mit dieser Farbe hinzu.</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>Kantenglättung</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>Grün</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>Blau</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>Magenta</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>Streaming (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Video über Spout2 senden</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>Installiere in OBS das Spout2-Plugin und füge eine „Spout2 Capture“-Quelle mit dem Sender Vision hinzu. Mit dem Hintergrund „Einfarbig“ bist nur du sichtbar – der Rest ist transparent.</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: Sender „Vision“ aktiv</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 funktioniert nicht: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Nur du bleibst im Bild. Füge in OBS der Kamera einen „Chroma Key“-Filter mit dieser Farbe hinzu.</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Silhouette füllen</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>Silber</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>Regenbogen</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>Lila</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>Cyan</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>Orange</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>Schwarz</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>Rauchfarbe</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Blick durchs Portal</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Berge</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Wüste</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>Meer</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Stadt bei Nacht</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Weltraum</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>Hologramm</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>Quantenstrahl</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>Klone</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>Eigenes Bild</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Bild auswählen…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Bild für das Portal</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>Zufälliger Effekt bei jedem Verschwinden</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>Bilder</value></data>
 </root>

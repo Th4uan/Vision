@@ -13,10 +13,20 @@ using Vision.Desktop.Core.Localization;
 
 namespace Vision.Desktop.Core.ViewModels;
 
+public sealed class KeyColorItem(KeyColor color, object brush) : LocalizedText(() => color.Name)
+{
+    public KeyColor Color => color;
+    public object Brush => brush;
+}
+
 public sealed partial class BackgroundsViewModel(
-    FramePipeline pipeline, AppSettings settings, IFilePickerService filePicker) : ObservableObject, IDisposable
+    FramePipeline pipeline,
+    AppSettings settings,
+    IFilePickerService filePicker,
+    Func<byte, byte, byte, object> createBrush) : ObservableObject, IDisposable
 {
     private const string BlurKey = "blur";
+    private const string ColorKey = "color";
 
     private readonly SemaphoreSlim _applyLock = new(1, 1);
     private BackgroundCompositor? _compositor;
@@ -34,14 +44,67 @@ public sealed partial class BackgroundsViewModel(
             if (!SetProperty(ref field, value)) return;
 
             OnPropertyChanged(nameof(IsBlurSelected));
+            OnPropertyChanged(nameof(IsColorSelected));
+            OnPropertyChanged(nameof(IsMaskSelected));
             if (!_suppressApply)
                 _ = ApplyAsync(value ?? BackgroundItem.None);
         }
     }
 
-    public bool IsActive => _compositor is not null && SelectedItem is { IsImage: true };
+    public bool IsActive => _compositor is not null && SelectedItem is { IsImage: true } or { IsColor: true };
 
     public bool IsBlurSelected => SelectedItem is { IsBlur: true };
+
+    public bool IsColorSelected => SelectedItem is { IsColor: true };
+
+    public bool IsMaskSelected => SelectedItem is { IsNone: false };
+
+    public IReadOnlyList<KeyColorItem> KeyColors { get; } =
+        KeyColor.All.Select(c => new KeyColorItem(c, createBrush(c.Red, c.Green, c.Blue))).ToList();
+
+    public KeyColorItem? SelectedKeyColor
+    {
+        get => KeyColors.FirstOrDefault(c => c.Color.Id == KeyColor.Find(settings.KeyColor).Id);
+        set
+        {
+            if (value is null || settings.KeyColor == value.Color.Id) return;
+            settings.KeyColor = value.Color.Id;
+            settings.Save();
+            if (_compositor is not null && IsColorSelected)
+                _compositor.ReplaceBackground(new SolidColorBackground(value.Color))?.Dispose();
+            OnPropertyChanged();
+        }
+    }
+
+    public int MaskFill
+    {
+        get => settings.MaskFill;
+        set
+        {
+            value = Math.Clamp(value, 0, 100);
+            if (settings.MaskFill == value) return;
+            settings.MaskFill = value;
+            settings.Save();
+            if (_compositor is not null)
+                _compositor.MaskFill = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public int EdgeSmoothing
+    {
+        get => settings.EdgeSmoothing;
+        set
+        {
+            value = Math.Clamp(value, 0, 100);
+            if (settings.EdgeSmoothing == value) return;
+            settings.EdgeSmoothing = value;
+            settings.Save();
+            if (_compositor is not null)
+                _compositor.EdgeSmoothing = value;
+            OnPropertyChanged();
+        }
+    }
 
     public int BlurStrength
     {
@@ -63,8 +126,8 @@ public sealed partial class BackgroundsViewModel(
         foreach (var item in BackgroundLibrary.Load())
             Items.Add(item);
 
-        var last = settings.LastBackground == BlurKey
-            ? BackgroundItem.Blur
+        var last = settings.LastBackground == BlurKey ? BackgroundItem.Blur
+            : settings.LastBackground == ColorKey ? BackgroundItem.Color
             : Items.FirstOrDefault(i => i.IsImage &&
                 string.Equals(i.FilePath, settings.LastBackground, StringComparison.OrdinalIgnoreCase));
 
@@ -78,6 +141,8 @@ public sealed partial class BackgroundsViewModel(
     {
         SelectWithoutApplying(BackgroundItem.None);
         OnPropertyChanged(nameof(IsActive));
+        OnPropertyChanged(nameof(IsColorSelected));
+        OnPropertyChanged(nameof(IsMaskSelected));
     }
 
     [RelayCommand]
@@ -116,7 +181,8 @@ public sealed partial class BackgroundsViewModel(
 
             if (item.IsBlur)
             {
-                _compositor!.ReplaceBackground(null)?.Dispose();
+                _compositor!.ProduceAlpha = false;
+                _compositor.ReplaceBackground(null)?.Dispose();
                 _compositor.BlurStrength = settings.BlurStrength;
                 pipeline.Teleport.Reset();
                 pipeline.SetBackgroundCompositor(_compositor);
@@ -125,11 +191,24 @@ public sealed partial class BackgroundsViewModel(
                 return;
             }
 
+            if (item.IsColor)
+            {
+                var color = KeyColor.Find(settings.KeyColor);
+                _compositor!.BlurStrength = 0;
+                _compositor.ProduceAlpha = true;
+                _compositor.ReplaceBackground(new SolidColorBackground(color))?.Dispose();
+                pipeline.SetBackgroundCompositor(_compositor);
+                Save(ColorKey);
+                StatusChanged?.Invoke(Loc.T("Backgrounds.ColorActive", color.Name, _compositor.Provider));
+                return;
+            }
+
             IBackgroundSource source = await Task.Run<IBackgroundSource>(() => item.IsVideo
                 ? new VideoBackground(item.FilePath!)
                 : new StaticBackground(item.FilePath!));
 
             _compositor!.BlurStrength = 0;
+            _compositor.ProduceAlpha = false;
             _compositor.ReplaceBackground(source)?.Dispose();
             pipeline.SetBackgroundCompositor(_compositor);
 
@@ -194,7 +273,7 @@ public sealed partial class BackgroundsViewModel(
 
         StatusChanged?.Invoke(Loc.T("Backgrounds.LoadingModel"));
         var matter = await Task.Run(() => new BackgroundMatter(AppPaths.MattingModel, settings.UseGpu));
-        _compositor = new BackgroundCompositor(matter);
+        _compositor = new BackgroundCompositor(matter) { EdgeSmoothing = settings.EdgeSmoothing, MaskFill = settings.MaskFill };
         StatusChanged?.Invoke(Loc.T("Backgrounds.ModelReady", _compositor.Provider));
     }
 }

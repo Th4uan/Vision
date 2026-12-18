@@ -32,6 +32,10 @@ public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpd
 
     public IVirtualCamera CreateVirtualCamera() => new ObsVirtualCamera();
 
+    public bool SupportsSpout => false;
+
+    public IFrameSender CreateSpoutSender() => throw new PlatformNotSupportedException();
+
     public string DescribeVirtualCameraError(Exception error) => error switch
     {
         VirtualCameraException { Error: VirtualCameraError.MissingDevice } => Loc.T("VirtualCam.Missing"),

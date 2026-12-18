@@ -11,6 +11,12 @@ public sealed class AppSettings
 
     public string? TeleportColor { get; set; }
 
+    public Dictionary<string, string> TeleportColors { get; set; } = new();
+
+    public bool TeleportRandom { get; set; }
+
+    public string? PortalImage { get; set; }
+
     public bool GestureTeleportEnabled { get; set; }
 
     public int TeleportGesture { get; set; }
@@ -36,6 +42,14 @@ public sealed class AppSettings
     public string? LastRunVersion { get; set; }
 
     public int BlurStrength { get; set; } = 60;
+
+    public string KeyColor { get; set; } = "green";
+
+    public int EdgeSmoothing { get; set; }
+
+    public int MaskFill { get; set; } = 50;
+
+    public bool SpoutEnabled { get; set; }
 
     public bool AutoAdjust { get; set; }
 

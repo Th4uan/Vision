@@ -12,6 +12,7 @@ public static class TeleportStyleCatalog
         new LightBeamTeleportStyle(),
         new SubstitutionTeleportStyle(),
         new VortexTeleportStyle(),
+        new WindUpTeleportStyle(),
         new SmokeBurstTeleportStyle(),
         new FlashTeleportStyle(),
         new PortalTeleportStyle(),
@@ -20,5 +21,11 @@ public static class TeleportStyleCatalog
         new LightningTeleportStyle(),
         new SpeedTeleportStyle(),
         new DigitalRainTeleportStyle(),
+        new SnapTeleportStyle(),
+        new SandTeleportStyle(),
+        new GlitchTeleportStyle(),
+        new HologramTeleportStyle(),
+        new QuantumBeamTeleportStyle(),
+        new ClonesTeleportStyle(),
     ];
 }
