@@ -247,4 +247,5 @@
   <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
   <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
   <data name="Style.Hologram" xml:space="preserve"><value>Hologramme</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>Faisceau quantique</value></data>
 </root>
