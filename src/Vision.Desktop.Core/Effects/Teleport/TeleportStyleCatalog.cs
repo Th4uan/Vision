@@ -21,5 +21,6 @@ public static class TeleportStyleCatalog
         new LightningTeleportStyle(),
         new SpeedTeleportStyle(),
         new DigitalRainTeleportStyle(),
+        new SnapTeleportStyle(),
     ];
 }

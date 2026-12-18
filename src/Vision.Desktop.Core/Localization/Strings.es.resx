@@ -243,4 +243,5 @@
   <data name="Scene.City" xml:space="preserve"><value>Ciudad de noche</value></data>
   <data name="Scene.Space" xml:space="preserve"><value>Espacio</value></data>
   <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
 </root>

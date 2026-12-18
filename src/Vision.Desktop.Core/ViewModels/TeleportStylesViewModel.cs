@@ -25,6 +25,7 @@ public sealed class TeleportStyleItem(ITeleportStyle style) : LocalizedText(() =
         ["lightning"] = "Thor",
         ["speed"] = "The Flash",
         ["rain"] = "The Matrix",
+        ["snap"] = "Avengers: Infinity War",
     };
 
     public string Id => style.Id;

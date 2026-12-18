@@ -8,7 +8,7 @@
 
 [English](README.md) | **Polski**
 
-Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows, Linuksem lub Makiem (Linux i macOS eksperymentalnie), z własnym tłem i 14 efektami teleportacji.
+Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows, Linuksem lub Makiem (Linux i macOS eksperymentalnie), z własnym tłem i 15 efektami teleportacji.
 
 Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam” na Windows, kamera „Vision” z `v4l2loopback` na Linuksie, „OBS Virtual Camera” na macOS) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
 
@@ -23,7 +23,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow (Windows) albo `v4l2loopback` (Linux). Na Windows aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła. Wycinanie osoby działa na karcie graficznej (DirectML na Windows, opcjonalnie CUDA na Linuksie) albo na procesorze.
 - **Tylko Ty na streamie** - tło „Kolor jednolity” zostawia w obrazie tylko Ciebie, gotowego do filtra Chroma Key w OBS. Na Windows wyjście Spout2 wysyła Cię z naprawdę przezroczystym tłem (zobacz [Vision w OBS](#vision-w-obs)).
-- **Teleportacja** - znikanie i pojawianie się z jednym z 14 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
+- **Teleportacja** - znikanie i pojawianie się z jednym z 15 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
 - **Motyw jasny i ciemny** - na komputerze i telefonie, zgodnie z systemem albo do wyboru.
@@ -47,6 +47,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Mjölnir | Thor |
 | Speed Force | The Flash |
 | Jack Out | The Matrix |
+| Snap | Avengers: Infinity War |
 
 ## Wymagania
 
@@ -156,7 +157,7 @@ Aplikacja na Linuksa to pełnoprawna aplikacja Avalonia UI, która dzieli przeno
 Czym różni się od Windows:
 
 - **Interfejs**: Avalonia 11 (`src/Vision.Desktop.Avalonia`) zamiast WPF; własny pasek tytułu zamiast `WindowChrome`; dołączona czcionka Inter z Noto Color Emoji jako zapasową oraz wektorowe ikony SVG zamiast Segoe Fluent Icons/MDL2 i Segoe UI Emoji; okno wyboru plików Avalonii (`StorageProvider`) zamiast `OpenFileDialog`. Działa na X11 oraz na pulpitach Wayland przez XWayland.
-- **Wspólny rdzeń**: `src/Vision.Desktop.Core` (`net10.0`) zawiera odbiór i wykrywanie, potok klatek JPEG/ORB, tła, wszystkie 14 efektów teleportacji, gesty dłoni, wycinanie osoby, lokalizację, ustawienia i wspólny model widoku. Projekt WPF (`src/Vision.Desktop.Windows`) buduje aplikację na Windows z DirectShow i DirectML.
+- **Wspólny rdzeń**: `src/Vision.Desktop.Core` (`net10.0`) zawiera odbiór i wykrywanie, potok klatek JPEG/ORB, tła, wszystkie 15 efektów teleportacji, gesty dłoni, wycinanie osoby, lokalizację, ustawienia i wspólny model widoku. Projekt WPF (`src/Vision.Desktop.Windows`) buduje aplikację na Windows z DirectShow i DirectML.
 - **Kamera wirtualna**: urządzenie `v4l2loopback` `/dev/videoN` z `card_label="Vision"`, do którego obraz trafia jako YUYV (1280x720, 30 kl./s) z klatek BGR24 przez V4L2 `S_FMT` + `write(2)`. Brak urządzenia albo urządzenie, które nie jest loopbackiem lub ma złe uprawnienia, jest wyraźnie zgłaszane w pigułce statusu w prawym górnym rogu. `VISION_V4L2_DEVICE=/dev/videoN` zastępuje automatyczne wyszukiwanie. Wskaźnik użycia kamery z Windows (`scIsConnected`) na Linuksie nie występuje, bo `v4l2loopback` nie podaje wiarygodnej liczby odbiorców.
 - **Kamery lokalne**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` z listą urządzeń z `/sys/class/video4linux`, z pominięciem wirtualnego urządzenia „Vision”, węzłów Softcama i węzłów metadanych (`index != 0`). OpenCV zwraca BGR24, które potok przyjmuje przez `FramePipeline.SubmitBgr`.
 - **Wycinanie osoby GPU/CPU**: domyślny pakiet na Linuksa to ONNX Runtime na procesor. Ustawienie **Karta graficzna** próbuje użyć CUDA (build z `Microsoft.ML.OnnxRuntime.Gpu` przez `-p:UseOnnxCuda=true`) i przechodzi na procesor, gdy CUDA jest niedostępna; pasek stanu pokazuje aktywnego dostawcę (`CUDA` albo `CPU`, na Windows `DirectML`).
