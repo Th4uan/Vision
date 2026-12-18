@@ -90,7 +90,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
                 OnBackgroundActiveChanged();
         };
 
-        TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings, platform.CreateColorBrush);
+        TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings, platform.CreateColorBrush, platform.FilePicker, platform.Post);
 
         _gestures.IsEnabled = _settings.GestureTeleportEnabled;
         _gestures.TargetGesture = ParseGesture(_settings.TeleportGesture);
@@ -188,6 +188,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
             OnPropertyChanged(nameof(IsBackgroundsPanel));
             OnPropertyChanged(nameof(IsImagePanel));
             OnPropertyChanged(nameof(IsTeleportPanel));
+            if (TeleportStyles is not null)
+                TeleportStyles.PreviewsVisible = IsTeleportPanel;
             OnPropertyChanged(nameof(IsHelpPanel));
             OnPropertyChanged(nameof(IsSettingsPanel));
             OnPropertyChanged(nameof(IsPhonePanel));
@@ -501,6 +503,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _statsTimer.Change(StatsInterval, StatsInterval);
         Backgrounds.Load();
         TeleportStyles.Load();
+        TeleportStyles.PreviewsVisible = IsTeleportPanel;
         _ = Sources.LoadAsync();
     }
 
@@ -941,6 +944,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _gestures.Dispose();
         Backgrounds.Dispose();
         _pipeline.Dispose();
+        TeleportStyles.Dispose();
         _platform.Preview.Dispose();
         GC.SuppressFinalize(this);
     }

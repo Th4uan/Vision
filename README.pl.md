@@ -8,7 +8,7 @@
 
 [English](README.md) | **Polski**
 
-Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows, Linuksem lub Makiem (Linux i macOS eksperymentalnie), z własnym tłem i 19 efektami teleportacji.
+Telefon z Androidem - albo dowolna kamerka - jako sprytniejsza kamera dla komputera z Windows, Linuksem lub Makiem (Linux i macOS eksperymentalnie), z własnym tłem i 20 efektami teleportacji.
 
 Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie jest widoczny jako zwykła kamera („DirectShow Softcam” na Windows, kamera „Vision” z `v4l2loopback` na Linuksie, „OBS Virtual Camera” na macOS) w Teams, Zoomie, Discordzie, OBS czy przeglądarce.
 
@@ -23,7 +23,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Kamera wirtualna** - obraz trafia do każdej aplikacji obsługującej kamery DirectShow (Windows) albo `v4l2loopback` (Linux). Na Windows aplikacja pokazuje, czy Teams, Zoom lub inna aplikacja właśnie jej używa; na Linuksie status pokazuje, czy urządzenie kamery wirtualnej jest gotowe, brakuje go albo wystąpił błąd.
 - **Własne tło** - zdjęcie albo pętla wideo zamiast prawdziwego tła. Wycinanie osoby działa na karcie graficznej (DirectML na Windows, opcjonalnie CUDA na Linuksie) albo na procesorze.
 - **Tylko Ty na streamie** - tło „Kolor jednolity” zostawia w obrazie tylko Ciebie, gotowego do filtra Chroma Key w OBS. Na Windows wyjście Spout2 wysyła Cię z naprawdę przezroczystym tłem (zobacz [Vision w OBS](#vision-w-obs)).
-- **Teleportacja** - znikanie i pojawianie się z jednym z 19 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
+- **Teleportacja** - znikanie i pojawianie się z jednym z 20 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu.
 - **Motyw jasny i ciemny** - na komputerze i telefonie, zgodnie z systemem albo do wyboru.
@@ -41,7 +41,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Kamui 2 | Naruto |
 | BAMF! (6 kolorów dymu) | X-Men |
 | Hiraishin no Jutsu | Naruto |
-| Sling Ring (5 miejsc widocznych w portalu) | Doctor Strange |
+| Sling Ring (5 miejsc widocznych w portalu albo własny obraz) | Doctor Strange |
 | Shunshin no Jutsu | Naruto |
 | Apparition | Harry Potter |
 | Mjölnir | Thor |
@@ -52,6 +52,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Glitch | - |
 | Hologram | - |
 | Wiązka kwantowa | - |
+| Klony | - |
 
 ## Wymagania
 
@@ -63,7 +64,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 | Telefon | Android 6.0 lub nowszy, z aparatem |
 | Sieć | telefon i komputer w tej samej sieci lokalnej (Wi-Fi lub kabel + Wi-Fi) albo kabel USB |
 | Połączenie USB | włączone debugowanie USB w opcjach programisty telefonu; na Windows niektóre telefony potrzebują sterownika USB producenta, na Linuksie reguł udev dla Androida (np. pakiet `android-sdk-platform-tools-common`) |
-| Wersje | telefon i komputer w tej samej wersji (3.1 z 3.1) |
+| Wersje | telefon 3.1 z komputerem 3.1 lub nowszym |
 | Własne tło (Windows) | zalecana karta graficzna z obsługą DirectX 12 |
 | Własne tło (Linux) | domyślnie procesor; opcjonalnie build z CUDA albo środowisko NVIDIA CUDA dla karty graficznej |
 | Własne tło (macOS) | karta graficzna przez CoreML, z automatycznym przejściem na procesor |
@@ -109,7 +110,7 @@ AppImage zawiera .NET i wszystkie biblioteki, więc nie trzeba niczego doinstalo
 1. Pobierz `Vision-<wersja>.apk` z zakładki [Releases](https://github.com/adamosmanski/Vision/releases) bezpośrednio na telefon.
 2. Otwórz plik i zezwól na instalację z tego źródła, gdy Android o to poprosi.
 
-Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i odwrotnie), więc zaktualizuj obie aplikacje.
+Vision 3.1 na telefonie działa tylko z Vision 3.1 lub nowszym na komputerze (i odwrotnie). Aplikacja na komputer 3.2 działa z aplikacją na telefon 3.1, która nadal jest aktualna.
 
 ## Użycie
 
@@ -124,7 +125,7 @@ Po stronie komputera:
 
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds` na Windows, `~/.config/Vision/Backgrounds` na Linuksie albo `~/Library/Application Support/Vision/Backgrounds` na macOS. **Kolor jednolity** zastępuje tło zielonym, niebieskim lub purpurowym dla OBS, **Wygładzanie krawędzi** zmiękcza krawędzie sylwetki, a **Wypełnienie sylwetki** sprawia, że ciemne ubranie nie robi się półprzezroczyste.
-- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport kolor dymu dla BAMF! albo miejsce widoczne w portalu Sling Ring). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest.
+- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport kolor dymu dla BAMF! albo miejsce widoczne w portalu Sling Ring). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest albo **Losowy efekt przy każdym zniknięciu** (pojawiasz się tym samym efektem). Każdy kafelek pokazuje krótki animowany podgląd swojego efektu.
 - **Telefon** - parowanie (kod QR i PIN), sparowane telefony, połączenie USB oraz bateria i temperatura telefonu.
 - **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje (Windows).
 - Przycisk **słońce / księżyc** na lewym pasku przełącza motyw jasny i ciemny. Dopóki go nie użyjesz, Vision korzysta z motywu systemu.
@@ -161,7 +162,7 @@ Aplikacja na Linuksa to pełnoprawna aplikacja Avalonia UI, która dzieli przeno
 Czym różni się od Windows:
 
 - **Interfejs**: Avalonia 11 (`src/Vision.Desktop.Avalonia`) zamiast WPF; własny pasek tytułu zamiast `WindowChrome`; dołączona czcionka Inter z Noto Color Emoji jako zapasową oraz wektorowe ikony SVG zamiast Segoe Fluent Icons/MDL2 i Segoe UI Emoji; okno wyboru plików Avalonii (`StorageProvider`) zamiast `OpenFileDialog`. Działa na X11 oraz na pulpitach Wayland przez XWayland.
-- **Wspólny rdzeń**: `src/Vision.Desktop.Core` (`net10.0`) zawiera odbiór i wykrywanie, potok klatek JPEG/ORB, tła, wszystkie 19 efektów teleportacji, gesty dłoni, wycinanie osoby, lokalizację, ustawienia i wspólny model widoku. Projekt WPF (`src/Vision.Desktop.Windows`) buduje aplikację na Windows z DirectShow i DirectML.
+- **Wspólny rdzeń**: `src/Vision.Desktop.Core` (`net10.0`) zawiera odbiór i wykrywanie, potok klatek JPEG/ORB, tła, wszystkie 20 efektów teleportacji, gesty dłoni, wycinanie osoby, lokalizację, ustawienia i wspólny model widoku. Projekt WPF (`src/Vision.Desktop.Windows`) buduje aplikację na Windows z DirectShow i DirectML.
 - **Kamera wirtualna**: urządzenie `v4l2loopback` `/dev/videoN` z `card_label="Vision"`, do którego obraz trafia jako YUYV (1280x720, 30 kl./s) z klatek BGR24 przez V4L2 `S_FMT` + `write(2)`. Brak urządzenia albo urządzenie, które nie jest loopbackiem lub ma złe uprawnienia, jest wyraźnie zgłaszane w pigułce statusu w prawym górnym rogu. `VISION_V4L2_DEVICE=/dev/videoN` zastępuje automatyczne wyszukiwanie. Wskaźnik użycia kamery z Windows (`scIsConnected`) na Linuksie nie występuje, bo `v4l2loopback` nie podaje wiarygodnej liczby odbiorców.
 - **Kamery lokalne**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` z listą urządzeń z `/sys/class/video4linux`, z pominięciem wirtualnego urządzenia „Vision”, węzłów Softcama i węzłów metadanych (`index != 0`). OpenCV zwraca BGR24, które potok przyjmuje przez `FramePipeline.SubmitBgr`.
 - **Wycinanie osoby GPU/CPU**: domyślny pakiet na Linuksa to ONNX Runtime na procesor. Ustawienie **Karta graficzna** próbuje użyć CUDA (build z `Microsoft.ML.OnnxRuntime.Gpu` przez `-p:UseOnnxCuda=true`) i przechodzi na procesor, gdy CUDA jest niedostępna; pasek stanu pokazuje aktywnego dostawcę (`CUDA` albo `CPU`, na Windows `DirectML`).

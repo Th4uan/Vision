@@ -248,4 +248,10 @@
   <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
   <data name="Style.Hologram" xml:space="preserve"><value>Holograma</value></data>
   <data name="Style.QuantumBeam" xml:space="preserve"><value>Haz cuántico</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>Clones</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>Tu imagen</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Elegir imagen…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagen para el portal</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>Efecto aleatorio cada vez que desapareces</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>Imágenes</value></data>
 </root>

@@ -8,7 +8,7 @@
 
 **English** | [Polski](README.pl.md)
 
-Turn your Android phone - or any webcam - into a smarter camera for your Windows, Linux or Mac (Linux and macOS support is experimental), with custom backgrounds and 19 teleport effects.
+Turn your Android phone - or any webcam - into a smarter camera for your Windows, Linux or Mac (Linux and macOS support is experimental), with custom backgrounds and 20 teleport effects.
 
 Vision streams video from your phone's camera over Wi-Fi to your computer, where it appears as a regular webcam ("DirectShow Softcam" on Windows, a `v4l2loopback` camera named "Vision" on Linux, "OBS Virtual Camera" on macOS) in Teams, Zoom, Discord, OBS, or any browser.
 
@@ -23,7 +23,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Virtual camera** - video is available to any application that supports DirectShow cameras (Windows) or `v4l2loopback` (Linux). On Windows the app shows whether Teams, Zoom or another app is currently using it; on Linux the status shows whether the virtual camera device is ready, missing or failed.
 - **Custom backgrounds** - use an image or a looping video instead of your real background. Person segmentation runs on the GPU (DirectML on Windows, optional CUDA on Linux) or on the CPU.
 - **Only you on stream** - the Solid color background leaves only you in the picture, ready for a Chroma Key filter in OBS. On Windows, the Spout2 output sends you with a truly transparent background (see [Vision in OBS](#vision-in-obs)).
-- **Teleportation** - disappear and reappear with one of 19 effects inspired by anime, comics and films (press **T**).
+- **Teleportation** - disappear and reappear with one of 20 effects inspired by anime, comics and films (press **T**).
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it.
 - **Light and dark theme** - on the computer and on the phone, following the system or chosen manually.
@@ -41,7 +41,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Kamui 2 | Naruto |
 | BAMF! (6 smoke colors) | X-Men |
 | Hiraishin no Jutsu | Naruto |
-| Sling Ring (5 places to see through the portal) | Doctor Strange |
+| Sling Ring (5 places to see through the portal, or your own image) | Doctor Strange |
 | Shunshin no Jutsu | Naruto |
 | Apparition | Harry Potter |
 | Mjölnir | Thor |
@@ -52,6 +52,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Glitch | - |
 | Hologram | - |
 | Quantum Beam | - |
+| Clones | - |
 
 ## Requirements
 
@@ -63,7 +64,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 | Phone | Android 6.0 or later, with a camera |
 | Network | Phone and computer on the same local network (Wi-Fi or Ethernet + Wi-Fi), or a USB cable |
 | USB connection | USB debugging turned on in the phone's developer options; on Windows some phones need the manufacturer's USB driver; on Linux the Android udev rules (for example the `android-sdk-platform-tools-common` package) |
-| Versions | Phone and computer on the same version (3.1 with 3.1) |
+| Versions | Phone 3.1 with computer 3.1 or newer |
 | Custom backgrounds (Windows) | A graphics card supporting DirectX 12 is recommended |
 | Custom backgrounds (Linux) | CPU by default; optional CUDA build or NVIDIA CUDA runtime for GPU inference |
 | Custom backgrounds (macOS) | GPU through CoreML, with automatic fallback to the CPU |
@@ -109,7 +110,7 @@ The AppImage includes .NET and all libraries, so nothing else needs to be instal
 1. Download `Vision-<version>.apk` from the [Releases](https://github.com/adamosmanski/Vision/releases) page directly to your phone.
 2. Open the file and allow installation from this source when prompted by Android.
 
-Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round), so update both.
+Vision 3.1 on the phone works only with Vision 3.1 or newer on the computer (and the other way round). The computer app 3.2 works with the phone app 3.1, which is still current.
 
 ## Usage
 
@@ -124,7 +125,7 @@ On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS. **Solid color** replaces the background with green, blue or magenta for OBS, **Edge smoothing** softens the edges of the person and **Fill the silhouette** stops dark clothes from turning see-through.
-- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport the smoke color for BAMF! or the place seen through the Sling Ring portal). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture.
+- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport the smoke color for BAMF! or the place seen through the Sling Ring portal). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture, or **Random effect each time you vanish** (you come back with the same effect). Every tile shows a short animated preview of its effect.
 - **Phone** - pairing (QR code and PIN), paired phones, the USB connection and the phone's battery and temperature.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
 - The **sun / moon** button on the left bar switches between the light and dark theme. Until you use it, Vision follows the system theme.
@@ -161,7 +162,7 @@ The Linux desktop host is a first-class Avalonia UI application sharing the port
 What differs from Windows:
 
 - **UI shell**: Avalonia 11 (`src/Vision.Desktop.Avalonia`) instead of WPF; custom title bar instead of `WindowChrome`; bundled Inter font with Noto Color Emoji fallback and vector SVG icons instead of Segoe Fluent Icons/MDL2 and Segoe UI Emoji; Avalonia `StorageProvider` file picker instead of `OpenFileDialog`. The shell runs on X11 and on Wayland desktops through XWayland.
-- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 19 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
+- **Shared core**: `src/Vision.Desktop.Core` (`net10.0`) contains the wire receiver/discovery, JPEG/ORB frame pipeline, backgrounds, all 20 teleport styles, hand gestures, matting, localization, settings and the shared view model. The WPF project (`src/Vision.Desktop.Windows`) builds the Windows host with DirectShow and DirectML.
 - **Virtual camera**: `v4l2loopback` `/dev/videoN` device with `card_label="Vision"`, written as YUYV (1280x720, 30 fps) from BGR24 frames using V4L2 `S_FMT` + `write(2)`. A missing device or a non-loopback/wrong-permission device is reported clearly in the top-right status pill. `VISION_V4L2_DEVICE=/dev/videoN` overrides auto-discovery. The Windows `scIsConnected` in-use indicator is removed on Linux because `v4l2loopback` does not expose a reliable client count.
 - **Local cameras**: OpenCV `VideoCapture(index, VideoCaptureAPIs.V4L2)` with enumeration from `/sys/class/video4linux`, excluding the virtual "Vision" device and Softcam nodes as well as metadata nodes (`index != 0`). OpenCV returns BGR24, which the pipeline consumes through `FramePipeline.SubmitBgr`.
 - **Matting GPU/CPU**: ONNX Runtime CPU is the default Linux package. The **Graphics card** setting tries the CUDA execution provider (`Microsoft.ML.OnnxRuntime.Gpu` build with `-p:UseOnnxCuda=true`) and falls back to CPU when CUDA is not present; the status line reports the active provider (`CUDA` or `CPU`, `DirectML` on Windows).

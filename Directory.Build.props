@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
 
     <Product>Vision</Product>
-    <Version>3.1.0</Version>
+    <Version>3.2.0</Version>
     <Authors>Adam Osmański</Authors>
     <Copyright>Copyright © 2026 Adam Osmański</Copyright>
   </PropertyGroup>

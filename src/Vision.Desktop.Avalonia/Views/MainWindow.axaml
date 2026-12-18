@@ -357,6 +357,8 @@
                                 <TextBlock Grid.Row="1" Text="{loc:T Ui.TeleportInfo}" Classes="panelText"
                                            Margin="4,0,4,8" />
                                 <StackPanel Grid.Row="2" Margin="0,0,0,8">
+                                    <CheckBox Classes="panel" Content="{loc:T Teleport.Random}"
+                                              IsChecked="{Binding TeleportStyles.RandomMode, Mode=TwoWay}" />
                                     <CheckBox Classes="panel" Content="{loc:T Gesture.Enable}"
                                               IsChecked="{Binding GestureTeleportEnabled, Mode=TwoWay}" />
                                     <ComboBox Classes="dark" Margin="4,2,4,0"
@@ -373,6 +375,9 @@
                                 <ListBox Grid.Row="3" Classes="tiles"
                                          ItemsSource="{Binding TeleportStyles.Items}"
                                          SelectedItem="{Binding TeleportStyles.SelectedItem, Mode=TwoWay}"
+                                         IsHitTestVisible="{Binding TeleportStyles.CanPickStyle}"
+                                         Focusable="{Binding TeleportStyles.CanPickStyle}"
+                                         Opacity="{Binding TeleportStyles.StylesOpacity}"
                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                     <ListBox.ItemsPanel>
                                         <ItemsPanelTemplate>
@@ -386,6 +391,7 @@
                                                     <PathIcon Data="{Binding Id, Converter={StaticResource StyleIcon}}"
                                                               Width="26" Height="26" Foreground="{DynamicResource TextBrush}"
                                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    <Image Source="{Binding Preview, Converter={StaticResource ImageBytes}}" Stretch="UniformToFill" />
                                                 </Grid>
                                                 <StackPanel Margin="2,4,2,0" ToolTip.Tip="{Binding Tooltip}">
                                                     <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="11"
@@ -428,6 +434,9 @@
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
                                     </ListBox>
+                                    <Button Content="{loc:T Teleport.PickPortalImage}" Classes="accent" Margin="4,6,4,0"
+                                            Command="{Binding TeleportStyles.PickPortalImageCommand}"
+                                            IsVisible="{Binding TeleportStyles.IsPortal}" />
                                 </StackPanel>
                             </Grid>
 

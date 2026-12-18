@@ -13,8 +13,7 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
 {
     private const double Duration = 2.8;
     private const float OpenLength = 0.4f;
-    private const float FadeFrom = 0.42f;
-    private const float FadeLength = 0.25f;
+    private const float ClipLength = 0.04f;
     private const float CloseFrom = 0.72f;
     private const float CloseLength = 0.25f;
     private const float AppearOpenLength = 0.45f;
@@ -35,6 +34,8 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
     private const int GlowScale = 4;
     private const int MaskScale = 4;
 
+    public const string CustomId = "custom";
+
     private static readonly Scalar SparkColor = new(40, 150, 255);
     private static readonly Scalar RingColor = new(60, 170, 255);
 
@@ -45,6 +46,7 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
         new("ocean", "Scene.Ocean", new Scalar(150, 100, 60)),
         new("city", "Scene.City", new Scalar(90, 40, 20)),
         new("space", "Scene.Space", new Scalar(120, 40, 90)),
+        new(CustomId, "Scene.Custom", new Scalar(128, 128, 128)),
     ];
 
     private readonly ConcurrentDictionary<string, Lazy<Mat>> _scenes = new();
@@ -61,6 +63,7 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
     private readonly Spark[] _particles = new Spark[SparkCount];
 
     private volatile BeamColor _scene = Palette[0];
+    private volatile string? _customImage;
     private volatile bool _needsMeasure = true;
     private bool _ready;
     private bool _hasPerson;
@@ -98,6 +101,19 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
         }
     }
 
+    public string? CustomImage
+    {
+        get => _customImage;
+        set
+        {
+            _customImage = value;
+            if (_scenes.TryRemove(CustomId, out var old) && old.IsValueCreated)
+                old.Value.Dispose();
+            if (_scene.Id == CustomId)
+                Task.Run(() => SceneFor(CustomId));
+        }
+    }
+
     public void Begin(bool appearing)
     {
         _needsMeasure = true;
@@ -127,8 +143,11 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
             return;
         }
 
-        if (phase.PersonFade > 0)
-            Cv2.Multiply(weights, Scalar.All(1 - phase.PersonFade), weights);
+        if (phase.Clip > 0)
+        {
+            Cv2.Max(_mask, 1f - phase.Clip, _blend);
+            Cv2.Multiply(weights, _blend, weights);
+        }
 
         Cv2.Threshold(weights, _person, 0.5, 255, ThresholdTypes.Binary);
         _person.ConvertTo(_person, MatType.CV_8UC1);
@@ -208,7 +227,7 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
 
         float p = frame.Progress;
         float size = EaseOut(p / OpenLength) * (1f - Smooth((p - CloseFrom) / CloseLength));
-        return new PortalPhase(size, Smooth((p - FadeFrom) / FadeLength), 0f);
+        return new PortalPhase(size, Smooth((p - CloseFrom) / ClipLength), 0f);
     }
 
     private (Point2f Center, float RadiusX, float RadiusY) Ellipse(float size)
@@ -232,7 +251,21 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
         Cv2.Resize(_maskSmall, _mask, new Size(W, H), 0, 0, InterpolationFlags.Linear);
     }
 
-    private Mat SceneFor(string id) => _scenes.GetOrAdd(id, key => new Lazy<Mat>(() => PortalScenes.Render(key))).Value;
+    private Mat SceneFor(string id) => _scenes.GetOrAdd(id, key => new Lazy<Mat>(() => key == CustomId ? LoadCustom() : PortalScenes.Render(key))).Value;
+
+    private Mat LoadCustom()
+    {
+        var path = _customImage;
+        using var image = string.IsNullOrEmpty(path) || !File.Exists(path) ? new Mat() : Cv2.ImRead(path, ImreadModes.Color);
+        if (image.Empty())
+            return PortalScenes.Render(Palette[0].Id);
+
+        double scale = Math.Max((double)W / image.Width, (double)H / image.Height);
+        using var resized = new Mat();
+        Cv2.Resize(image, resized, new Size((int)Math.Ceiling(image.Width * scale), (int)Math.Ceiling(image.Height * scale)), 0, 0, InterpolationFlags.Area);
+        var crop = new Rect((resized.Width - W) / 2, (resized.Height - H) / 2, W, H);
+        return new Mat(resized, crop).Clone();
+    }
 
     private static Point2f Normalize(Point2f v)
     {
@@ -270,7 +303,7 @@ public sealed class PortalTeleportStyle : IColoredTeleportStyle
                 scene.Value.Dispose();
     }
 
-    private readonly record struct PortalPhase(float Size, float PersonFade, float Settle);
+    private readonly record struct PortalPhase(float Size, float Clip, float Settle);
 
     private readonly record struct Spark(float Angle, float Phase, float Rate, float Length, float Outward, float Jitter);
 }

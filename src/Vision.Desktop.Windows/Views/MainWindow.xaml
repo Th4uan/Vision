@@ -367,6 +367,8 @@
                                    Text="{loc:T Ui.TeleportInfo}" />
 
                         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                            <CheckBox Content="{loc:T Teleport.Random}" Style="{StaticResource PanelCheckBox}"
+                                      IsChecked="{Binding TeleportStyles.RandomMode}" />
                             <CheckBox Content="{loc:T Gesture.Enable}" Style="{StaticResource PanelCheckBox}"
                                       IsChecked="{Binding GestureTeleportEnabled}" />
                             <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,0"
@@ -408,10 +410,16 @@
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
+                            <Button Content="{loc:T Teleport.PickPortalImage}" Style="{StaticResource AccentButton}" Margin="4,6,4,0"
+                                    Command="{Binding TeleportStyles.PickPortalImageCommand}"
+                                    Visibility="{Binding TeleportStyles.IsPortal, Converter={StaticResource BoolToVisibility}}" />
                         </StackPanel>
 
                         <ListBox ItemsSource="{Binding TeleportStyles.Items}"
                                  SelectedItem="{Binding TeleportStyles.SelectedItem}"
+                                 IsHitTestVisible="{Binding TeleportStyles.CanPickStyle}"
+                                 Focusable="{Binding TeleportStyles.CanPickStyle}"
+                                 Opacity="{Binding TeleportStyles.StylesOpacity}"
                                  Background="Transparent" BorderThickness="0"
                                  ItemContainerStyle="{StaticResource BackgroundTile}"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -427,6 +435,7 @@
                                             <TextBlock Text="{Binding Glyph}" Foreground="{DynamicResource TextBrush}" FontSize="24"
                                                        FontFamily="Segoe UI Emoji"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Image Source="{Binding Preview, Converter={StaticResource ImageBytes}}" Stretch="UniformToFill" />
                                         </Grid>
                                         <StackPanel Margin="2,4,2,0" ToolTip="{Binding Tooltip}" Background="Transparent">
                                             <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="11"

@@ -13,6 +13,10 @@ public sealed class AppSettings
 
     public Dictionary<string, string> TeleportColors { get; set; } = new();
 
+    public bool TeleportRandom { get; set; }
+
+    public string? PortalImage { get; set; }
+
     public bool GestureTeleportEnabled { get; set; }
 
     public int TeleportGesture { get; set; }

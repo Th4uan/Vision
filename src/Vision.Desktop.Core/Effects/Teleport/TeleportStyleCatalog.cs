@@ -26,5 +26,6 @@ public static class TeleportStyleCatalog
         new GlitchTeleportStyle(),
         new HologramTeleportStyle(),
         new QuantumBeamTeleportStyle(),
+        new ClonesTeleportStyle(),
     ];
 }
