@@ -246,4 +246,5 @@
   <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
   <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
   <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>ホログラム</value></data>
 </root>
