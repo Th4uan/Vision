@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>Nincs csatlakozva</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>A számítógép keresése...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Nem található számítógép. Ellenőrizd, hogy fut-e a Vision a PC-n, és hogy a két eszköz ugyanazon a Wi-Fi-hálózaton van-e – vagy csatlakoztasd a telefont USB-kábellel.</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>Csatlakozás ehhez: {0}...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>Csatlakozva: {0}</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>Kamera-engedély megtagadva</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>Nem sikerült csatlakozni: {0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>A kapcsolat megszakadt: {0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>Kapcsolat bontva</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>Csatlakozva</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} képkocka · JPEG {1:F0} ms · eldobva {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>Az előnézet csatlakozás után jelenik meg</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>Csatlakozás a számítógéphez</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>Kapcsolat bontása</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>Váltás az elülső és a hátsó kamera között</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>Felbontás</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>Minőség</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>Automatikus (rendszer)</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Hogyan csatlakozz</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Indítsd el a Visiont a számítógépen.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>A telefonnak és a számítógépnek ugyanazon a Wi-Fi-hálózaton kell lennie – vagy USB-kábellel kell összekötni őket.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Koppints a „Csatlakozás a számítógéphez” gombra. Első alkalommal párosítsd a telefont: olvasd be a QR-kódot, vagy írd be a PIN-t a számítógépen futó Vision Telefon paneljéről.</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Bezárás</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>Projekt a GitHubon</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Újracsatlakozás</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Válaszd ki a számítógéped</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>A számítógép elutasította a kapcsolatot: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>a számítógép nem válaszolt</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Csatlakozva USB-n: {0}</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>A kapcsolat megszakadt – újracsatlakozás…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Válassz számítógépet</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>Ezen a hálózaton nem található Visiont futtató számítógép. Ellenőrizd, hogy fut-e a Vision, és a két eszköz ugyanazon a Wi-Fi-n van-e – vagy olvasd be a számítógépen a Vision által mutatott QR-kódot.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Párosítva</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Párosításra kész</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Nincs párosítva</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>QR-kód beolvasása</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Keresés újra</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Párosítás: {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>A számítógépen nyisd meg a Vision Telefon paneljét, kattints az „Új telefon párosítása” gombra, és írd be az ott látható PIN-t.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Párosítás</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Irányítsd a kamerát a Vision által a számítógépen mutatott QR-kódra</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Ez nem Vision párosítókód</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>ez a telefon már nincs párosítva – párosítsd újra</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>először kattints az „Új telefon párosítása” gombra a számítógép Telefon paneljén</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>hibás PIN vagy kód</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>frissítsd a Visiont a számítógépen</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>ez nem a kiválasztott számítógép</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>érvénytelen válasz a számítógéptől</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Kapcsolat</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Automatikus csatlakozás párosított számítógéphez</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Számítógép kiválasztása</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Párosított számítógépek</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Nincs párosított számítógép.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Elfelejtés</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Képkocka másodpercenként</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>A 60 fps csak az ezt támogató telefonokon működik, és jobban terheli a telefont.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Képernyő elsötétítése</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>A Vision továbbra is küldi a videót. Koppints a képernyő felébresztéséhez.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>A Teamsben, a Zoomban vagy a böngészőben válaszd a Vision kamerát – Windowson a neve „DirectShow Softcam”.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB-kábel</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Kapcsold be a fejlesztői beállításokat: a Beállítások → A telefonról menüben koppints 7-szer a „Buildszám” elemre.
+2. A fejlesztői beállításokban kapcsold be az „USB-hibakeresés” opciót.
+3. Csatlakoztasd a telefont kábellel egy Visiont futtató számítógéphez, és engedélyezd a hibakeresést. A telefon ezután magától csatlakozik.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>Az USB-hibakeresés be van kapcsolva</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>Az USB-hibakeresés ki van kapcsolva</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Fejlesztői beállítások megnyitása</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>„A telefonról” megnyitása</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>Az USB-kapcsolat ki van kapcsolva a számítógépen futó Visionben</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Téma</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Mint a rendszer</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Világos</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Sötét</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Effekt</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Véletlen effekt</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Eltűnés</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Megjelenés</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Nagyítás</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>A telefon forró ({0} °C). Csökkentsd a minőséget, hogy lehűljön.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Alacsony töltöttség ({0}%). Csatlakoztasd a töltőt, vagy csökkentsd a minőséget.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Minőség csökkentése</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Frissítések</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Frissítések automatikus keresése</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Ellenőrzés most</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Frissítések keresése…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>A legújabb verziót használod.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Nem sikerült frissítést keresni. Ellenőrizd az internetkapcsolatot.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Elérhető a Vision {0}</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Letöltés</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Letöltés… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>A Vision {0} letöltve</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Engedélyezd a Visionnek az alkalmazások telepítését, majd koppints újra a Telepítés gombra.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Verzió kihagyása</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Számítógép</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Kép</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Alkalmazás</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Súgó</value></data>
+</root>

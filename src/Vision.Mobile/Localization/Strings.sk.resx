@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>Nepripojené</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>Hľadá sa tvoj počítač...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Nenašiel sa žiadny počítač. Skontroluj, či je na PC spustený Vision a či sú obe zariadenia v rovnakej sieti Wi-Fi – alebo pripoj telefón USB káblom.</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>Pripája sa k {0}...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>Pripojené k {0}</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>Prístup ku kamere bol zamietnutý</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>Nepodarilo sa pripojiť: {0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>Spojenie sa stratilo: {0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>Odpojené</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>Pripojené</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} snímok · JPEG {1:F0} ms · zahodené {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>Náhľad sa zobrazí po pripojení</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>Pripojiť k počítaču</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>Odpojiť</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>Prepnúť prednú a zadnú kameru</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>Rozlíšenie</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>Kvalita</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>Nastavenia</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>Automaticky (systém)</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Ako sa pripojiť</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Spusti Vision v počítači.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>Telefón a počítač musia byť v rovnakej sieti Wi-Fi – alebo prepojené USB káblom.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Ťukni na „Pripojiť k počítaču“. Pri prvom pripojení telefón spáruj: naskenuj QR kód alebo zadaj PIN z panela Telefón vo Vision v počítači.</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Zavrieť</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>Projekt na GitHube</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Opätovné pripájanie</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Zrušiť</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Vyber svoj počítač</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>Počítač odmietol pripojenie: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>počítač neodpovedal</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Pripojené k {0} cez USB</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Spojenie sa stratilo – pripája sa znova…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Vyber počítač</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>V tejto sieti sa nenašiel žiadny počítač s Vision. Skontroluj, či Vision beží a obe zariadenia sú v rovnakej Wi-Fi – alebo naskenuj QR kód, ktorý ukazuje Vision v počítači.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Spárovaný</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Pripravený na spárovanie</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Nespárovaný</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>Naskenovať QR kód</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Hľadať znova</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Spárovať s {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>V počítači otvor vo Vision panel Telefón, klikni na „Spárovať nový telefón“ a zadaj zobrazený PIN.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Spárovať</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Namier kameru na QR kód, ktorý ukazuje Vision v počítači</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Toto nie je párovací kód Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>tento telefón už nie je spárovaný – spáruj ho znova</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>najprv klikni v počítači v paneli Telefón na „Spárovať nový telefón“</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>nesprávny PIN alebo kód</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>aktualizuj Vision v počítači</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>toto nie je vybraný počítač</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>neplatná odpoveď počítača</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Pripojenie</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Automaticky sa pripojiť k spárovanému počítaču</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Vybrať počítač</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Spárované počítače</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Žiadne spárované počítače.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Zabudnúť</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Snímky za sekundu</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps funguje len na telefónoch, ktoré to podporujú, a telefón viac zaťažuje.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Stmaviť obrazovku</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision stále posiela video. Ťuknutím obrazovku prebudíš.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>V Teams, Zoome alebo prehliadači vyber kameru Vision – vo Windows sa volá „DirectShow Softcam“.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB kábel</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Zapni možnosti pre vývojárov: v Nastaveniach → Informácie o telefóne ťukni 7-krát na „Číslo zostavy“.
+2. V možnostiach pre vývojárov zapni „Ladenie cez USB“.
+3. Pripoj telefón káblom k počítaču so spusteným Vision a povoľ ladenie. Telefón sa potom pripojí sám.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>Ladenie cez USB je zapnuté</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>Ladenie cez USB je vypnuté</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Otvoriť možnosti pre vývojárov</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>Otvoriť „Informácie o telefóne“</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>Pripojenie cez USB je vypnuté vo Vision v počítači</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Motív</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Podľa systému</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Svetlý</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Efekt</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Náhodný efekt</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Zmiznúť</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Objaviť sa</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Priblíženie</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>Telefón je horúci ({0} °C). Zníž kvalitu, aby vychladol.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Slabá batéria ({0} %). Pripoj nabíjačku alebo zníž kvalitu.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Znížiť kvalitu</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Aktualizácie</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Automaticky kontrolovať aktualizácie</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Skontrolovať teraz</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Hľadajú sa aktualizácie…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Máš najnovšiu verziu.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Aktualizácie sa nepodarilo skontrolovať. Skontroluj pripojenie na internet.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Je dostupný Vision {0}</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Stiahnuť</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Sťahuje sa… {0} %</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} je stiahnutý</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Nainštalovať</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Povoľ aplikácii Vision inštalovať aplikácie a potom znova ťukni na Nainštalovať.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Preskočiť túto verziu</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Počítač</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Obraz</value></data>
+  <data name="Section_App" xml:space="preserve"><value>Aplikácia</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Pomocník</value></data>
+</root>

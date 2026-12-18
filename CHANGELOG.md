@@ -1,5 +1,74 @@
 # Changelog
 
+## 3.2.0
+
+Phone and computer are both at 3.2.0 again. The connection did not change, so any 3.1 or 3.2 app works with any 3.1 or 3.2 app on the other side; the phone remote needs 3.2 on both.
+
+### Backgrounds and OBS (Windows, Linux and macOS)
+
+- **Solid color background** - a new background tile that leaves only you in the picture on a green, blue or magenta background. In OBS, add a Chroma Key filter to the camera and you appear over your game or scene.
+- **Edge smoothing** - a slider in the Background panel that softens the edges of the person mask and reduces flicker.
+- **Fill the silhouette** - fills holes in the person mask, so dark clothes or a poorly lit body no longer turn see-through (on by default, adjustable in the Background panel).
+
+### Backgrounds and OBS (Windows)
+
+- **Spout2 output for OBS** - Settings → Streaming (OBS) sends the picture through Spout2. With the Solid color background the background is truly transparent (alpha channel), so there is no green fringe in the hair: Spout gets your real colors, not the ones mixed with the key color. Teleport effects stay visible. Requires the OBS Spout2 plugin.
+
+### New teleport effects
+
+- **New effect: Snap** - you crumble into dust like after Thanos's snap: the disintegration sweeps across you unevenly from one side, your body greys into ash just before it goes, and thousands of flakes in your own colors drift away on the wind. When you come back, the dust flies back in and you put yourself together again.
+- **New effect: Suna Shunshin** - sand swirls up from the ground and covers you from the feet up with an uneven, wavy edge until you stand there as a sand statue. Then the statue crumbles from the top down and pours into a small pile at your feet, which sinks into the ground. When you come back, it all plays in reverse.
+- **New effect: Kamui 2** - a straight horizontal line moves up from your feet to the top of your head and you disappear below it, with no rings, smoke or other extras. You come back the same way: the line rises from your feet and reveals you from the bottom up. Your size never changes.
+- **New effect: Glitch** - you break up like a corrupted video signal: horizontal slices of you jump sideways, blocks of your picture go missing, get copied to the wrong place or turn into flat cyan, magenta or green squares, the colors split into red and blue copies and bright tear lines flash across. It keeps getting worse in jolts, you flicker and then you are gone. When you come back, the signal recovers the same way.
+- **New effect: Hologram** - you turn into a see-through blue hologram with scrolling scan lines and a glowing outline, a bright scan bar runs down your body, the projection starts to flicker and jump, and then it falls apart line by line. When you come back, the hologram builds up line by line and turns back into you.
+- **New effect: Quantum Beam** - glowing rings scan down your body, leaving a shimmer of violet sparks behind them, you brighten into pale light and then dissolve grain by grain until only a fading glow is left. When you come back, it plays in reverse.
+- **New effect: Clones** - four copies of you slide out to the sides, wobble for a moment and pop one by one in random order in a flash of light, and then you pop too. When you come back, the clones appear first and merge back into you.
+
+There are now 20 teleport effects.
+
+### Reworked teleport effects
+
+- **Jack Out, redone** - green code takes you over patch by patch, generally from head to toe but unevenly, so one side of you can already be code while the other is still real. The code is built from your own picture (your face and clothes show in the brightness of the characters). Once you are fully covered, it falls apart into dense digital rain. When you come back, the rain forms your code figure and you "render" back the same uneven way, from the top down.
+- **Karasu Bunshin, reworked** - you are split into about 180 pieces and every crow carries one of them away: a piece darkens, turns into a crow and vanishes exactly when that crow takes off, starting from your outline and ending in the middle. Feathers fall from the places that just disappeared. When you come back, each piece reappears the moment its crow lands.
+- **BAMF!, redone** - you darken and shrink for a split second, then burst into a cloud of thick, billowing smoke with a short glow inside. The smoke swirls, drifts up and breaks apart into wisps instead of just fading. New smoke colors: purple (classic), red, black, blue, green and white.
+- **Sling Ring, redone** - when you leave, a portal slowly opens behind you and shows another place: mountains, desert, sea, a city at night or space (pick one in the Special effects panel). The portal closes around you: as it shrinks, everything outside the circle is gone, so you vanish together with the portal. When you come back, you appear inside the portal as it grows, standing in that other place, and then the portal dissolves around you.
+- **Sling Ring: your own image** - pick any picture of yours to show inside the portal (*Choose image…* under the portal views).
+- **Shunshin no Jutsu, redone** - four times as many leaves swirl around you, in front of you and behind you, and close in until they really cover you. You vanish piece by piece exactly where the leaves have covered you, then the whirl scatters. When you come back, you show up only as the leaves fly away.
+- **Kawarimi no Jutsu: realistic log** - the log now stands upright and rises from the ground in the smoke. It has rough bark with deep fissures, knots, lichen and moss at the base, a sawn top with growth rings, heartwood and drying cracks, and a soft shadow on the ground.
+- **New Ranger Teleport colors** - purple, cyan, orange, black, gold, silver and rainbow (the beam cycles through all colors while it flies), 13 colors in total.
+
+### Phone (Android)
+
+- **Remote control** - when the phone is connected, a remote panel appears under the preview: pick the teleport effect, turn the random effect on or off and press *Vanish* / *Appear* to teleport on the computer. It needs Vision 3.2 on the computer and shows up only while a custom background is turned on there. It takes a single slim row above the controls.
+- **Updates in the app** - the phone checks GitHub for a new Vision version (at most once a day, can be turned off in Settings → Updates). A bar shows the new version; *Download* fetches the APK with progress and opens the Android installer. Settings also has *Check now* and *Skip this version*.
+- **Zoom** - pinch the preview or use the slider above the controls.
+- **Rotation** - turning the phone keeps the picture sent to the computer upright, including turning it upside down, and in landscape the controls move to a narrow column at the right edge, so your face in the middle of the preview stays uncovered.
+- **One connection label** - the pill next to Settings now says who you are connected to (and whether over USB), in both orientations, instead of a separate label over the preview.
+- **Heat and battery warning** - when the phone gets hot or the battery runs low while streaming, a warning appears with a *Lower quality* button that steps down the frame rate or the resolution.
+
+### Computer: remote control from the phone
+
+- **Phone remote** - Vision on the computer accepts commands from the phone remote (teleport, effect choice, random effect) and keeps the phone up to date with the current effect and state. Older phone apps simply don't show the remote.
+
+### Languages (computer and phone)
+
+- **9 new languages** - Korean, Indonesian, Vietnamese, Dutch, Slovak, Hungarian, Romanian, Traditional Chinese and Hindi, 20 languages in total. Traditional Chinese is chosen automatically on systems set to Taiwan, Hong Kong or Macau. The Windows installer is now also available in Korean, Dutch, Slovak and Hungarian.
+- **Portuguese** - the newest texts were brought in line with Brazilian Portuguese, which the rest of the app already used.
+
+### Special effects panel
+
+- **Animated effect previews** - every effect tile now shows a small looping animation of the effect instead of an icon.
+- **Random effect** - a new checkbox in the Special effects panel picks a different random effect every time you vanish; you come back with the same effect you left with. While it is on, the effect tiles are locked.
+
+### Security and settings
+
+- **Pairing keys in the system's secure storage** - the keys of paired phones are no longer kept in `settings.json`. On Windows they are encrypted with your Windows account (DPAPI), on macOS they go to the Keychain, on Linux to the system keyring (`secret-tool`; without it, to a file only your user can read), and on the phone to Android's secure storage, which is also left out of cloud backups. Existing pairings move over automatically on the first start, so there is nothing to pair again.
+- **Settings that survive a crash** - `settings.json` is now written to a temporary file and swapped in one step, with a backup of the previous version (`settings.json.bak`). If the file gets damaged, Vision starts from the backup instead of losing all settings and pairings. The file also carries a schema version for future upgrades.
+
+### Fixes
+
+- **Kamui: no second silhouette** - your mirrored copy no longer shows up in one of the swirl's spiral arms; you disappear only into the vortex.
+
 ## 3.1.0
 
 Desktop and phone now share the version number. **Update both apps** – Vision 3.1 on the phone works only with Vision 3.1 on the computer, because the connection is new and encrypted.

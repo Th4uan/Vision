@@ -62,7 +62,7 @@ public class HeadlessPipelineTests : IDisposable
     }
 
     [Fact]
-    public void Localization_AllElevenLanguagesContainNewLinuxKeys()
+    public void Localization_AllLanguagesContainNewLinuxKeys()
     {
         string? original = Loc.Culture.Name;
         string[] keys =
@@ -75,7 +75,7 @@ public class HeadlessPipelineTests : IDisposable
 
         try
         {
-            Assert.Equal(11, Loc.Languages.Count);
+            Assert.Equal(20, Loc.Languages.Count);
             foreach (var language in Loc.Languages)
             {
                 Loc.SetLanguage(language.Code);

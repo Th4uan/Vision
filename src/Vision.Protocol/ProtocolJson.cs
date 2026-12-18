@@ -10,4 +10,6 @@ namespace Vision.Protocol;
 [JsonSerializable(typeof(ServerHello))]
 [JsonSerializable(typeof(AuthMessage))]
 [JsonSerializable(typeof(PhoneStatus))]
+[JsonSerializable(typeof(RemoteState))]
+[JsonSerializable(typeof(RemoteCommand))]
 public sealed partial class ProtocolJson : JsonSerializerContext;

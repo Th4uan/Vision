@@ -9,20 +9,24 @@ public sealed class PairingService : IServerAuthenticator
     private const int MaxPinAttempts = 5;
 
     private readonly AppSettings _settings;
+    private readonly ISecretStore _secrets;
+    private readonly Dictionary<string, byte[]> _keys = [];
     private readonly Lock _lock = new();
     private string? _pin;
     private byte[]? _secret;
     private DateTime _expiresAt;
     private int _failures;
 
-    public PairingService(AppSettings settings)
+    public PairingService(AppSettings settings, ISecretStore secrets)
     {
         _settings = settings;
+        _secrets = secrets;
         if (string.IsNullOrEmpty(settings.DeviceId))
         {
             settings.DeviceId = Guid.NewGuid().ToString("N");
             settings.Save();
         }
+        MoveKeysToSecretStore();
         Identity = new ServerIdentity(settings.DeviceId, Environment.MachineName);
     }
 
@@ -109,7 +113,7 @@ public sealed class PairingService : IServerAuthenticator
 
                 case HandshakeMode.Paired:
                     var phone = _settings.PairedPhones.FirstOrDefault(p => p.Id == hello.PhoneId);
-                    return phone is not null && TryDecodeKey(phone.Key) is { } key
+                    return phone is not null && KeyFor(phone) is { } key
                         ? AuthLookup.Accept(key)
                         : AuthLookup.Reject(HandshakeException.UnknownPhone);
 
@@ -147,11 +151,12 @@ public sealed class PairingService : IServerAuthenticator
         lock (_lock)
         {
             _settings.PairedPhones.RemoveAll(p => p.Id == hello.PhoneId);
+            _keys[hello.PhoneId] = key;
             _settings.PairedPhones.Add(new PairedPhone
             {
                 Id = hello.PhoneId,
                 Name = string.IsNullOrWhiteSpace(hello.PhoneName) ? hello.PhoneId : hello.PhoneName,
-                Key = Convert.ToBase64String(key),
+                Key = _secrets.Write(SecretName(hello.PhoneId), key) ? null : Convert.ToBase64String(key),
                 PairedAt = DateTime.UtcNow,
             });
             _settings.Save();
@@ -165,14 +170,44 @@ public sealed class PairingService : IServerAuthenticator
     {
         lock (_lock)
         {
+            _keys.Remove(phoneId);
+            _secrets.Delete(SecretName(phoneId));
             if (_settings.PairedPhones.RemoveAll(p => p.Id == phoneId) == 0) return;
             _settings.Save();
         }
         Changed?.Invoke();
     }
 
-    private static byte[]? TryDecodeKey(string text)
+    private void MoveKeysToSecretStore()
     {
+        bool moved = false;
+        foreach (var phone in _settings.PairedPhones)
+        {
+            if (TryDecodeKey(phone.Key) is not { } key) continue;
+            if (!_secrets.Write(SecretName(phone.Id), key)) continue;
+            _keys[phone.Id] = key;
+            phone.Key = null;
+            moved = true;
+        }
+        if (moved)
+            _settings.SaveClean();
+    }
+
+    private byte[]? KeyFor(PairedPhone phone)
+    {
+        if (_keys.TryGetValue(phone.Id, out var cached)) return cached;
+
+        var key = TryDecodeKey(phone.Key) ?? _secrets.Read(SecretName(phone.Id));
+        if (key is not { Length: PairingSecrets.KeySize }) return null;
+        _keys[phone.Id] = key;
+        return key;
+    }
+
+    private static string SecretName(string phoneId) => "phone-" + phoneId;
+
+    private static byte[]? TryDecodeKey(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return null;
         try
         {
             var key = Convert.FromBase64String(text);

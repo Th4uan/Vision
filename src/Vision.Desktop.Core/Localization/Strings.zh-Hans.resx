@@ -212,4 +212,46 @@
   <data name="Usb.Hint" xml:space="preserve"><value>请在手机的开发者选项中开启一次 USB 调试，Vision 应用的设置中有操作说明。如果电脑无法识别手机，请安装手机厂商的 USB 驱动程序。</value></data>
   <data name="Reject.UsbDisabled" xml:space="preserve"><value>USB 连接已在“手机”面板中关闭</value></data>
   <data name="Ui.ToggleTheme" xml:space="preserve"><value>切换浅色/深色主题</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>纯色</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>背景：纯色 – {0}（{1}）</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>背景颜色</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>画面中只保留你。在 OBS 中为摄像头添加使用此颜色的“色度键”滤镜。若要真正透明的背景，请在设置中开启 Spout2。</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>画面中只保留你。在 OBS 中为摄像头添加使用此颜色的“色度键”滤镜。</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>边缘平滑</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>绿色</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>蓝色</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>品红</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>直播（OBS）</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>通过 Spout2 发送画面</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>在 OBS 中安装 Spout2 插件，并添加发送端为 Vision 的“Spout2 Capture”来源。使用“纯色”背景时只显示你，其余部分是透明的。</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2：发送端“Vision”已开启</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 无法工作：{0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>画面中只保留你。在 OBS 中为摄像头添加使用此颜色的“色度键”滤镜。</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>填充人物轮廓</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>金色</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>银色</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>彩虹</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>紫色</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>青色</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>橙色</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>黑色</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>烟雾颜色</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>传送门景色</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>山脉</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>沙漠</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>大海</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>夜城</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>太空</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>全息影像</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>量子光束</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>分身</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>自定义图片</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>选择图片…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>传送门图片</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>每次消失时随机效果</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>图片</value></data>
 </root>

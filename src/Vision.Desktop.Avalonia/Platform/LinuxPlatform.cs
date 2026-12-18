@@ -8,6 +8,7 @@ using Vision.Desktop.Avalonia.Services;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.VirtualCam;
 using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Core.Settings;
 using Vision.Protocol;
 
 namespace Vision.Desktop.Avalonia.Platform;
@@ -33,6 +34,12 @@ public sealed class LinuxPlatform(IFilePickerService filePicker, Action previewU
     public ICameraSource CreateCamera() => new LinuxLocalCamera();
 
     public IVirtualCamera CreateVirtualCamera() => new V4L2VirtualCamera();
+
+    public ISecretStore Secrets { get; } = new CommandSecretStore();
+
+    public bool SupportsSpout => false;
+
+    public IFrameSender CreateSpoutSender() => throw new PlatformNotSupportedException();
 
     public string DescribeVirtualCameraError(Exception error) =>
         error is VirtualCameraException { Error: VirtualCameraError.MissingDevice }

@@ -13,5 +13,11 @@ public interface ITeleportStyle : IDisposable
 
     void Transform(Mat person, Mat weights, in TeleportFrame frame);
 
+    bool WarpsBackground => false;
+
+    void TransformBackground(Mat background, in TeleportFrame frame)
+    {
+    }
+
     void Overlay(Mat output, in TeleportFrame frame);
 }

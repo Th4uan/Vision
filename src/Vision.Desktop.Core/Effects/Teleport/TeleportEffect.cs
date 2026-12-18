@@ -9,6 +9,7 @@ public sealed class TeleportEffect(IReadOnlyList<ITeleportStyle> styles) : IDisp
     public enum State { Visible, Vanishing, Gone, Appearing }
 
     private readonly Lock _lock = new();
+    private readonly Random _random = new();
     private ITeleportStyle _selected = styles[0];
     private ITeleportStyle _active = styles[0];
     private State _state = State.Visible;
@@ -16,6 +17,8 @@ public sealed class TeleportEffect(IReadOnlyList<ITeleportStyle> styles) : IDisp
     private long _lastTick = Stopwatch.GetTimestamp();
 
     public IReadOnlyList<ITeleportStyle> Styles => styles;
+
+    public bool RandomMode { get; set; }
 
     public ITeleportStyle Style
     {
@@ -35,11 +38,23 @@ public sealed class TeleportEffect(IReadOnlyList<ITeleportStyle> styles) : IDisp
             if (_state is not (State.Visible or State.Gone)) return;
 
             bool appearing = _state == State.Gone;
-            _active = _selected;
+            if (!RandomMode)
+                _active = _selected;
+            else if (!appearing)
+                _active = PickRandom();
             _active.Begin(appearing);
             _state = appearing ? State.Appearing : State.Vanishing;
             _progress = 0;
         }
+    }
+
+    private ITeleportStyle PickRandom()
+    {
+        if (styles.Count < 2) return styles[0];
+        ITeleportStyle next;
+        do next = styles[_random.Next(styles.Count)];
+        while (ReferenceEquals(next, _active));
+        return next;
     }
 
     public void Reset()
@@ -78,6 +93,10 @@ public sealed class TeleportEffect(IReadOnlyList<ITeleportStyle> styles) : IDisp
     public void Transform(Mat person, Mat weights, in TeleportFrame frame) => ActiveStyle.Transform(person, weights, frame);
 
     public void Overlay(Mat output, in TeleportFrame frame) => ActiveStyle.Overlay(output, frame);
+
+    public bool WarpsBackground => ActiveStyle.WarpsBackground;
+
+    public void TransformBackground(Mat background, in TeleportFrame frame) => ActiveStyle.TransformBackground(background, frame);
 
     private ITeleportStyle ActiveStyle
     {

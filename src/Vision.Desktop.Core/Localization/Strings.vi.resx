@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App.Starting" xml:space="preserve"><value>Đang khởi động...</value></data>
+  <data name="Teleport.HintReady" xml:space="preserve"><value>Dịch chuyển với kiểu đã chọn (T)</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Hãy chọn nền tùy chỉnh để dùng dịch chuyển</value></data>
+  <data name="Startup.Failed" xml:space="preserve"><value>Không thể thay đổi cài đặt khởi động: {0}</value></data>
+  <data name="Matting.Gpu" xml:space="preserve"><value>Card đồ họa (khuyên dùng)</value></data>
+  <data name="Matting.Cpu" xml:space="preserve"><value>Bộ xử lý (CPU)</value></data>
+  <data name="VirtualCam.Active" xml:space="preserve"><value>Camera ảo đã sẵn sàng</value></data>
+  <data name="VirtualCam.InUse" xml:space="preserve"><value>Camera ảo đang được dùng</value></data>
+  <data name="VirtualCam.Missing" xml:space="preserve"><value>Thiếu camera ảo (softcam.dll)</value></data>
+  <data name="VirtualCam.Error" xml:space="preserve"><value>Camera ảo: {0}</value></data>
+  <data name="VirtualCam.CreateFailed" xml:space="preserve"><value>Softcam không thể tạo camera. Có ứng dụng khác đang dùng nó không?</value></data>
+  <data name="Phone.Waiting" xml:space="preserve"><value>Đang chờ điện thoại</value></data>
+  <data name="Phone.WaitingPort" xml:space="preserve"><value>Đang chờ điện thoại (cổng {0})</value></data>
+  <data name="Phone.Connected" xml:space="preserve"><value>Đã kết nối với {0}</value></data>
+  <data name="Phone.Disconnected" xml:space="preserve"><value>Đã ngắt kết nối, đang chờ điện thoại</value></data>
+  <data name="Phone.Error" xml:space="preserve"><value>Lỗi kết nối: {0}</value></data>
+  <data name="Camera.Starting" xml:space="preserve"><value>Đang khởi động camera: {0}...</value></data>
+  <data name="Camera.Stopped" xml:space="preserve"><value>Camera đã ngừng hoạt động: {0}</value></data>
+  <data name="Camera.Active" xml:space="preserve"><value>Camera: {0}</value></data>
+  <data name="Camera.StartFailed" xml:space="preserve"><value>Không thể khởi động camera: {0}</value></data>
+  <data name="Camera.Unavailable" xml:space="preserve"><value>camera không khả dụng</value></data>
+  <data name="Camera.OpenFailed" xml:space="preserve"><value>không thể mở camera</value></data>
+  <data name="Camera.NoColor" xml:space="preserve"><value>camera không cung cấp hình ảnh màu</value></data>
+  <data name="Camera.ReaderFailed" xml:space="preserve"><value>không thể khởi động camera ({0})</value></data>
+  <data name="Camera.AccessDenied" xml:space="preserve"><value>không có quyền truy cập camera – kiểm tra Cài đặt → Quyền riêng tư → Camera</value></data>
+  <data name="Camera.InUse" xml:space="preserve"><value>một ứng dụng khác (ví dụ Teams) đang dùng camera – hãy tắt nó ở đó và chọn camera “DirectShow Softcam” trong ứng dụng đó</value></data>
+  <data name="Camera.Disconnected" xml:space="preserve"><value>camera đã bị ngắt kết nối</value></data>
+  <data name="Stats.Format" xml:space="preserve"><value>{0} FPS{1} · xử lý {2:F0} ms · nền {3:F0} ms</value></data>
+  <data name="Source.Phone" xml:space="preserve"><value>Điện thoại (Wi-Fi)</value></data>
+  <data name="Sources.SearchFailed" xml:space="preserve"><value>Không thể tìm camera: {0}</value></data>
+  <data name="Sources.None" xml:space="preserve"><value>Không tìm thấy camera nào trên máy tính này</value></data>
+  <data name="Sources.One" xml:space="preserve"><value>Tìm thấy 1 camera</value></data>
+  <data name="Sources.Many" xml:space="preserve"><value>Số camera tìm thấy: {0}</value></data>
+  <data name="Backgrounds.PickTitle" xml:space="preserve"><value>Chọn nền</value></data>
+  <data name="Backgrounds.AddFailed" xml:space="preserve"><value>Không thể thêm nền: {0}</value></data>
+  <data name="Backgrounds.Off" xml:space="preserve"><value>Tắt nền</value></data>
+  <data name="Backgrounds.Active" xml:space="preserve"><value>Nền: {0} ({1})</value></data>
+  <data name="Backgrounds.SetFailed" xml:space="preserve"><value>Không thể đặt nền: {0}</value></data>
+  <data name="Backgrounds.LoadingModel" xml:space="preserve"><value>Đang tải mô hình xóa nền...</value></data>
+  <data name="Backgrounds.ModelReady" xml:space="preserve"><value>Mô hình đã sẵn sàng ({0})</value></data>
+  <data name="Backgrounds.None" xml:space="preserve"><value>Không có nền</value></data>
+  <data name="Backgrounds.Filter" xml:space="preserve"><value>Ảnh và video</value></data>
+  <data name="Backgrounds.VideoOpenFailed" xml:space="preserve"><value>Không thể mở video: {0}</value></data>
+  <data name="Backgrounds.ImageReadFailed" xml:space="preserve"><value>Không thể đọc ảnh: {0}</value></data>
+  <data name="Pipeline.BackgroundFailed" xml:space="preserve"><value>Thay nền đã dừng: {0}</value></data>
+  <data name="Style.Blink" xml:space="preserve"><value>Instant Transmission</value></data>
+  <data name="Style.Crows" xml:space="preserve"><value>Karasu Bunshin</value></data>
+  <data name="Style.Beam" xml:space="preserve"><value>Ranger Teleport</value></data>
+  <data name="Style.Substitution" xml:space="preserve"><value>Kawarimi no Jutsu</value></data>
+  <data name="Style.Vortex" xml:space="preserve"><value>Kamui</value></data>
+  <data name="Style.SmokeBurst" xml:space="preserve"><value>BAMF!</value></data>
+  <data name="Style.Flash" xml:space="preserve"><value>Hiraishin no Jutsu</value></data>
+  <data name="Style.Portal" xml:space="preserve"><value>Sling Ring</value></data>
+  <data name="Style.Leaves" xml:space="preserve"><value>Shunshin no Jutsu</value></data>
+  <data name="Style.Apparition" xml:space="preserve"><value>Apparition</value></data>
+  <data name="Style.Lightning" xml:space="preserve"><value>Mjölnir</value></data>
+  <data name="Style.Speed" xml:space="preserve"><value>Speed Force</value></data>
+  <data name="Style.Rain" xml:space="preserve"><value>Jack Out</value></data>
+  <data name="Color.Red" xml:space="preserve"><value>Đỏ</value></data>
+  <data name="Color.Blue" xml:space="preserve"><value>Xanh dương</value></data>
+  <data name="Color.Green" xml:space="preserve"><value>Xanh lá</value></data>
+  <data name="Color.Yellow" xml:space="preserve"><value>Vàng</value></data>
+  <data name="Color.Pink" xml:space="preserve"><value>Hồng</value></data>
+  <data name="Color.White" xml:space="preserve"><value>Trắng</value></data>
+  <data name="Ui.Source" xml:space="preserve"><value>Nguồn video</value></data>
+  <data name="Ui.RefreshCameras" xml:space="preserve"><value>Làm mới danh sách camera</value></data>
+  <data name="Ui.Help" xml:space="preserve"><value>Trợ giúp</value></data>
+  <data name="Ui.Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Ui.Background" xml:space="preserve"><value>Nền</value></data>
+  <data name="Ui.Teleport" xml:space="preserve"><value>Hiệu ứng đặc biệt</value></data>
+  <data name="Ui.RotateLeft" xml:space="preserve"><value>Xoay trái</value></data>
+  <data name="Ui.RotateRight" xml:space="preserve"><value>Xoay phải</value></data>
+  <data name="Ui.Mirror" xml:space="preserve"><value>Lật gương</value></data>
+  <data name="Ui.ResetImage" xml:space="preserve"><value>Đặt lại hình ảnh</value></data>
+  <data name="Ui.TeleportButton" xml:space="preserve"><value>Dịch chuyển (T)</value></data>
+  <data name="Ui.AddBackground" xml:space="preserve"><value>Thêm nền...</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Hoạt động với nền tùy chỉnh. Phím tắt: T.</value></data>
+  <data name="Ui.InspiredBy" xml:space="preserve"><value>Lấy cảm hứng từ {0}</value></data>
+  <data name="Ui.BeamColor" xml:space="preserve"><value>Màu tia sáng</value></data>
+  <data name="Ui.GitHub" xml:space="preserve"><value>Dự án trên GitHub</value></data>
+  <data name="Ui.Support" xml:space="preserve"><value>☕ Mời tôi một ly cà phê</value></data>
+  <data name="Ui.SupportHint" xml:space="preserve"><value>Vision miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ dự án.</value></data>
+  <data name="Help.VirtualCam" xml:space="preserve"><value>Camera ảo</value></data>
+  <data name="Help.VirtualCamPick" xml:space="preserve"><value>Trong Teams, Zoom hoặc Discord, hãy chọn camera “DirectShow Softcam”.</value></data>
+  <data name="Help.VirtualCamOrder" xml:space="preserve"><value>Mở Vision trước, sau đó mới mở ứng dụng gọi.</value></data>
+  <data name="Help.LocalCamera" xml:space="preserve"><value>Camera máy tính</value></data>
+  <data name="Help.LocalCameraOne" xml:space="preserve"><value>Mỗi lúc chỉ một ứng dụng có thể dùng camera – đừng chọn nó trong Teams nữa.</value></data>
+  <data name="Help.LocalCameraPrivacy" xml:space="preserve"><value>Không có hình? Cho phép ứng dụng máy tính truy cập camera trong cài đặt quyền riêng tư của Windows.</value></data>
+  <data name="Help.Phone" xml:space="preserve"><value>Điện thoại</value></data>
+  <data name="Help.PhoneWifi" xml:space="preserve"><value>Máy tính và điện thoại phải cùng một mạng Wi-Fi.</value></data>
+  <data name="Help.PhonePorts" xml:space="preserve"><value>Cổng: 5000 (TCP, video), 5001 (UDP, tìm kiếm).</value></data>
+  <data name="Help.Shortcuts" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Help.ShortcutTeleport" xml:space="preserve"><value>T – dịch chuyển</value></data>
+  <data name="Settings.MirrorTitle" xml:space="preserve"><value>Lật gương khi chọn nguồn</value></data>
+  <data name="Settings.MirrorCameras" xml:space="preserve"><value>Camera máy tính</value></data>
+  <data name="Settings.MirrorPhone" xml:space="preserve"><value>Điện thoại</value></data>
+  <data name="Settings.Startup" xml:space="preserve"><value>Khởi động</value></data>
+  <data name="Settings.StartWithWindows" xml:space="preserve"><value>Khởi động cùng Windows</value></data>
+  <data name="Settings.StartMinimized" xml:space="preserve"><value>Khởi động ở dạng thu nhỏ</value></data>
+  <data name="Settings.Remember" xml:space="preserve"><value>Nhớ nền và nguồn gần nhất</value></data>
+  <data name="Settings.Output" xml:space="preserve"><value>Đầu ra</value></data>
+  <data name="Settings.Matting" xml:space="preserve"><value>Xóa nền</value></data>
+  <data name="Settings.OutputInfo" xml:space="preserve"><value>Camera ảo: 1280 × 720, 30 fps</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Language.Auto" xml:space="preserve"><value>Tự động (hệ thống)</value></data>
+  <data name="Window.Minimize" xml:space="preserve"><value>Thu nhỏ</value></data>
+  <data name="Window.Maximize" xml:space="preserve"><value>Phóng to</value></data>
+  <data name="Window.Restore" xml:space="preserve"><value>Khôi phục kích thước</value></data>
+  <data name="Window.Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>Đã có phiên bản Vision mới: {0}.</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>Đang tải phiên bản {0}… {1}%</value></data>
+  <data name="Update.ReadyOnExit" xml:space="preserve"><value>Phiên bản {0} đã sẵn sàng. Sẽ được cài khi bạn đóng Vision.</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Update.InstallNow" xml:space="preserve"><value>Cài ngay</value></data>
+  <data name="Update.Download" xml:space="preserve"><value>Tải về</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>Có gì mới</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>Bỏ qua phiên bản này</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>Ẩn</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Đang kiểm tra cập nhật…</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>Bạn đang dùng phiên bản mới nhất ({0}).</value></data>
+  <data name="Update.Failed" xml:space="preserve"><value>Không thể kiểm tra cập nhật: {0}</value></data>
+  <data name="Update.DownloadFailed" xml:space="preserve"><value>Không thể tải bản cập nhật: {0}</value></data>
+  <data name="Update.InvalidFile" xml:space="preserve"><value>Tệp tải về bị hỏng hoặc không khớp – đã dừng cập nhật.</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>Đã hủy cập nhật.</value></data>
+  <data name="Update.ModeAutomatic" xml:space="preserve"><value>Tự động tải và cài đặt</value></data>
+  <data name="Update.ModeNotify" xml:space="preserve"><value>Chỉ thông báo cho tôi</value></data>
+  <data name="Update.ModeOff" xml:space="preserve"><value>Không kiểm tra cập nhật</value></data>
+  <data name="Settings.Updates" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>Kiểm tra ngay</value></data>
+  <data name="VirtualCam.Missing.Linux" xml:space="preserve"><value>Thiếu camera ảo — hãy nạp v4l2loopback với card_label="Vision" (xem README)</value></data>
+  <data name="Settings.StartWithSystem" xml:space="preserve"><value>Khởi động cùng hệ thống</value></data>
+  <data name="Help.VirtualCamPick.Linux" xml:space="preserve"><value>Trong Teams, Zoom, Discord hoặc OBS, hãy chọn camera ảo “Vision” (v4l2loopback).</value></data>
+  <data name="Help.LocalCameraPrivacy.Linux" xml:space="preserve"><value>Không có hình? Hãy chắc chắn người dùng của bạn thuộc nhóm video và không có ứng dụng khác đang dùng camera.</value></data>
+  <data name="Gesture.Enable" xml:space="preserve"><value>Kích hoạt bằng cử chỉ tay (giữ ~0,5 giây)</value></data>
+  <data name="Gesture.Peace" xml:space="preserve"><value>Dấu hiệu chữ V (✌️)</value></data>
+  <data name="Gesture.OpenPalm" xml:space="preserve"><value>Bàn tay mở (🖐️)</value></data>
+  <data name="Gesture.ThumbsUp" xml:space="preserve"><value>Giơ ngón cái (👍)</value></data>
+  <data name="Gesture.LoadFailed" xml:space="preserve"><value>Không thể tải tính năng nhận diện cử chỉ tay: {0}</value></data>
+  <data name="Help.GestureTeleport" xml:space="preserve"><value>✌️ 🖐️ 👍 – giữ cử chỉ tay khoảng nửa giây để dịch chuyển (bật trong bảng Hiệu ứng đặc biệt)</value></data>
+  <data name="Ui.Image" xml:space="preserve"><value>Hình ảnh</value></data>
+  <data name="Image.Adjust" xml:space="preserve"><value>Chỉnh hình ảnh</value></data>
+  <data name="Image.Auto" xml:space="preserve"><value>Tự động chỉnh</value></data>
+  <data name="Image.Brightness" xml:space="preserve"><value>Độ sáng</value></data>
+  <data name="Image.Contrast" xml:space="preserve"><value>Độ tương phản</value></data>
+  <data name="Image.WhiteBalance" xml:space="preserve"><value>Cân bằng trắng (lạnh – ấm)</value></data>
+  <data name="Image.Framing" xml:space="preserve"><value>Khung hình</value></data>
+  <data name="Image.AutoFrame" xml:space="preserve"><value>Tự động căn khung</value></data>
+  <data name="Image.AutoFrameHint" xml:space="preserve"><value>Khung hình đi theo bạn. Lần đầu sẽ tải mô hình (vài giây).</value></data>
+  <data name="Image.Zoom" xml:space="preserve"><value>Thu phóng</value></data>
+  <data name="Image.PanX" xml:space="preserve"><value>Vị trí ngang</value></data>
+  <data name="Image.PanY" xml:space="preserve"><value>Vị trí dọc</value></data>
+  <data name="Image.Reset" xml:space="preserve"><value>Đặt lại</value></data>
+  <data name="Image.TrackerFailed" xml:space="preserve"><value>Không thể bật tự động căn khung: {0}</value></data>
+  <data name="Pipeline.ImageFailed" xml:space="preserve"><value>Xử lý hình ảnh thất bại: {0}</value></data>
+  <data name="Backgrounds.Blur" xml:space="preserve"><value>Làm mờ</value></data>
+  <data name="Backgrounds.BlurStrength" xml:space="preserve"><value>Độ mờ</value></data>
+  <data name="Backgrounds.BlurActive" xml:space="preserve"><value>Đã bật làm mờ nền ({0})</value></data>
+  <data name="Tray.Show" xml:space="preserve"><value>Hiện Vision</value></data>
+  <data name="Tray.Exit" xml:space="preserve"><value>Thoát</value></data>
+  <data name="Settings.Tray" xml:space="preserve"><value>Khay hệ thống và phím tắt</value></data>
+  <data name="Settings.MinimizeToTray" xml:space="preserve"><value>Thu nhỏ xuống khay hệ thống</value></data>
+  <data name="Settings.GlobalTeleport" xml:space="preserve"><value>Phím tắt dịch chuyển toàn cục ({0})</value></data>
+  <data name="Hotkey.Failed" xml:space="preserve"><value>Không thể đặt phím tắt {0} – ứng dụng khác đang dùng nó.</value></data>
+  <data name="Update.NotifyTitle" xml:space="preserve"><value>Phiên bản Vision mới</value></data>
+  <data name="Help.GlobalTeleport" xml:space="preserve"><value>{0} – dịch chuyển từ bất kỳ ứng dụng nào</value></data>
+  <data name="Update.Updated" xml:space="preserve"><value>Vision đã được cập nhật lên phiên bản {0}.</value></data>
+  <data name="VirtualCam.Missing.Mac" xml:space="preserve"><value>Chưa thiết lập camera ảo (OBS)</value></data>
+  <data name="VirtualCam.CreateFailed.Mac" xml:space="preserve"><value>không thể khởi động camera ảo OBS. OBS có đang dùng nó không?</value></data>
+  <data name="Camera.AccessDenied.Mac" xml:space="preserve"><value>không có quyền truy cập camera – kiểm tra Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Camera</value></data>
+  <data name="Help.VirtualCamSetup.Mac" xml:space="preserve"><value>Thiết lập một lần: cài OBS Studio, mở nó, bấm “Start Virtual Camera”, cho phép tiện ích mở rộng trong Cài đặt hệ thống rồi thoát OBS. Sau đó mở lại Vision.</value></data>
+  <data name="Help.VirtualCamPick.Mac" xml:space="preserve"><value>Trong Teams, Zoom hoặc Discord, hãy chọn camera “OBS Virtual Camera”.</value></data>
+  <data name="Help.LocalCameraPrivacy.Mac" xml:space="preserve"><value>Không có hình? Hãy cho phép Vision trong Cài đặt hệ thống → Quyền riêng tư &amp; Bảo mật → Camera.</value></data>
+  <data name="Help.PhonePorts.Mac" xml:space="preserve"><value>Cổng: 5002 (TCP, video), 5001 (UDP, tìm kiếm).</value></data>
+  <data name="Ui.Phone" xml:space="preserve"><value>Điện thoại</value></data>
+  <data name="Phone.ConnectedUsb" xml:space="preserve"><value>Đã kết nối với {0} qua USB</value></data>
+  <data name="Phone.Rejected" xml:space="preserve"><value>Kết nối điện thoại bị từ chối: {0}</value></data>
+  <data name="Reject.UnknownPhone" xml:space="preserve"><value>điện thoại này chưa được ghép đôi – hãy ghép đôi lại</value></data>
+  <data name="Reject.PairingClosed" xml:space="preserve"><value>chưa bật ghép đôi</value></data>
+  <data name="Reject.WrongSecret" xml:space="preserve"><value>sai mã PIN hoặc mã</value></data>
+  <data name="Reject.NotLocal" xml:space="preserve"><value>kết nối USB phải đến từ máy tính này</value></data>
+  <data name="Reject.Version" xml:space="preserve"><value>hãy cập nhật ứng dụng Vision trên điện thoại</value></data>
+  <data name="Reject.Other" xml:space="preserve"><value>dữ liệu kết nối không hợp lệ</value></data>
+  <data name="Phone.PairedAt" xml:space="preserve"><value>Đã ghép đôi vào {0}</value></data>
+  <data name="Phone.PairingExpires" xml:space="preserve"><value>Mã hết hạn sau {0}</value></data>
+  <data name="Phone.Battery" xml:space="preserve"><value>Pin {0}%</value></data>
+  <data name="Phone.BatteryCharging" xml:space="preserve"><value>Pin {0}% (đang sạc)</value></data>
+  <data name="Phone.Temperature" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="Phone.Hot" xml:space="preserve"><value>điện thoại đang nóng lên</value></data>
+  <data name="Phone.LowBattery" xml:space="preserve"><value>pin yếu</value></data>
+  <data name="Phone.StatusTitle" xml:space="preserve"><value>Trạng thái điện thoại</value></data>
+  <data name="Phone.PairingTitle" xml:space="preserve"><value>Ghép đôi</value></data>
+  <data name="Phone.PairingHint" xml:space="preserve"><value>Ghép đôi điện thoại để chỉ nó có thể kết nối với máy tính này. Sau đó điện thoại đã ghép đôi sẽ tự kết nối.</value></data>
+  <data name="Phone.Pair" xml:space="preserve"><value>Ghép đôi điện thoại mới</value></data>
+  <data name="Phone.PairingSteps" xml:space="preserve"><value>Trong ứng dụng Vision trên điện thoại, hãy quét mã QR, hoặc chọn máy tính này và nhập mã PIN.</value></data>
+  <data name="Phone.Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Phone.PairedTitle" xml:space="preserve"><value>Điện thoại đã ghép đôi</value></data>
+  <data name="Phone.NoPaired" xml:space="preserve"><value>Chưa có điện thoại nào được ghép đôi.</value></data>
+  <data name="Phone.Forget" xml:space="preserve"><value>Xóa ghép đôi</value></data>
+  <data name="Phone.UsbTitle" xml:space="preserve"><value>Cáp USB</value></data>
+  <data name="Usb.Enable" xml:space="preserve"><value>Kết nối điện thoại qua cáp USB</value></data>
+  <data name="Usb.NoAdb" xml:space="preserve"><value>Thiếu công cụ adb – không thể kết nối USB</value></data>
+  <data name="Usb.NoDevice" xml:space="preserve"><value>Kết nối điện thoại bằng cáp USB (đã bật gỡ lỗi USB)</value></data>
+  <data name="Usb.Unauthorized" xml:space="preserve"><value>Hãy cho phép gỡ lỗi USB trên màn hình điện thoại</value></data>
+  <data name="Usb.Ready" xml:space="preserve"><value>{0} đã kết nối qua USB – hãy chạm Kết nối trong ứng dụng Vision</value></data>
+  <data name="Usb.Off" xml:space="preserve"><value>Đã tắt kết nối USB</value></data>
+  <data name="Usb.Hint" xml:space="preserve"><value>Trên điện thoại, bật gỡ lỗi USB một lần trong tùy chọn nhà phát triển – ứng dụng Vision chỉ cách trong phần cài đặt. Nếu máy tính không nhận ra điện thoại, hãy cài trình điều khiển USB của nhà sản xuất.</value></data>
+  <data name="Reject.UsbDisabled" xml:space="preserve"><value>Kết nối USB đã bị tắt trong bảng Điện thoại</value></data>
+  <data name="Ui.ToggleTheme" xml:space="preserve"><value>Chuyển giao diện sáng/tối</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>Màu đơn</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>Nền: màu đơn – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>Màu nền</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>Chỉ còn mình bạn trong khung hình. Trong OBS, hãy thêm bộ lọc Chroma Key với màu này vào camera. Để nền thật sự trong suốt, hãy bật Spout2 trong Cài đặt.</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>Chỉ còn mình bạn trong khung hình. Trong OBS, hãy thêm bộ lọc Chroma Key với màu này vào camera.</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>Làm mượt viền</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>Xanh lá</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>Xanh dương</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>Hồng tím</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>Phát trực tiếp (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Gửi video qua Spout2</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>Trong OBS, cài plugin Spout2 và thêm nguồn Spout2 Capture với bên gửi là Vision. Với nền màu đơn chỉ có bạn hiển thị – phần còn lại trong suốt.</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: bên gửi "Vision" đang bật</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 không hoạt động: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>Chỉ còn mình bạn trong khung hình. Trong OBS, hãy thêm bộ lọc Chroma Key với màu này vào camera.</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>Lấp đầy hình bóng</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>Vàng kim</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>Bạc</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>Cầu vồng</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>Tím</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>Lục lam</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>Cam</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>Đen</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>Màu khói</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>Cảnh trong cổng</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>Núi</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>Sa mạc</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>Biển</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>Thành phố đêm</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>Vũ trụ</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>Hình ba chiều</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>Tia lượng tử</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>Phân thân</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>Ảnh của bạn</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Chọn ảnh…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Ảnh cho cổng</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>Hiệu ứng ngẫu nhiên mỗi lần biến mất</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>Ảnh</value></data>
+</root>

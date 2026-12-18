@@ -105,21 +105,31 @@ public sealed class VortexTeleportStyle : ITeleportStyle
         _warpedWeights.CopyTo(weights);
     }
 
+    public bool WarpsBackground => true;
+
+    public void TransformBackground(Mat background, in TeleportFrame frame)
+    {
+        if (!_hasMeasure) return;
+
+        float strength = Strength(frame.Progress);
+        if (strength < 0.001f) return;
+
+        BuildMaps(_falloff, BackgroundTwist * strength, 1f, BackgroundPinch * strength);
+        Cv2.Remap(background, _warped, _mapXFull, _mapYFull, InterpolationFlags.Linear, BorderTypes.Reflect);
+        _warped.CopyTo(background);
+
+        _darkness.ConvertTo(_darknessNow, MatType.CV_32F, Darken * strength);
+        _darknessNow.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
+        Cv2.BlendLinear(_shadow, background, _darknessNow, _inverse, background);
+    }
+
     public void Overlay(Mat output, in TeleportFrame frame)
     {
         if (frame.IsHidden || !_hasMeasure) return;
 
         float p = frame.Progress;
-        float strength = MathF.Sin(MathF.PI * Math.Clamp((p - 0.02f) / 0.96f, 0f, 1f));
+        float strength = Strength(p);
         if (strength < 0.001f) return;
-
-        BuildMaps(_falloff, BackgroundTwist * strength, 1f, BackgroundPinch * strength);
-        Cv2.Remap(output, _warped, _mapXFull, _mapYFull, InterpolationFlags.Linear, BorderTypes.Reflect);
-        _warped.CopyTo(output);
-
-        _darkness.ConvertTo(_darknessNow, MatType.CV_32F, Darken * strength);
-        _darknessNow.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
-        Cv2.BlendLinear(_shadow, output, _darknessNow, _inverse, output);
 
         float hole = Math.Max(3f, MaxHole * MathF.Pow(strength, 1.5f));
         DrawSpirals(output, hole, p, LineOpacity * strength);
@@ -216,6 +226,8 @@ public sealed class VortexTeleportStyle : ITeleportStyle
         if (squared)
             Cv2.Multiply(result, result, result);
     }
+
+    private static float Strength(float progress) => MathF.Sin(MathF.PI * Math.Clamp((progress - 0.02f) / 0.96f, 0f, 1f));
 
     private static float Smooth(float t)
     {

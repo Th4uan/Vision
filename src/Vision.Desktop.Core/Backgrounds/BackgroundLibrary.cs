@@ -20,7 +20,7 @@ public static class BackgroundLibrary
 
     public static List<BackgroundItem> Load()
     {
-        var items = new List<BackgroundItem> { BackgroundItem.None, BackgroundItem.Blur };
+        var items = new List<BackgroundItem> { BackgroundItem.None, BackgroundItem.Blur, BackgroundItem.Color };
         items.AddRange(FromFolder(AppPaths.BuiltInBackgrounds, userAdded: false));
         items.AddRange(FromFolder(AppPaths.UserBackgrounds, userAdded: true));
         return items;

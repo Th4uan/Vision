@@ -10,6 +10,8 @@ public sealed class BackgroundItem : ObservableObject
 
     public static BackgroundItem Blur { get; } = new() { Name = string.Empty, IsBlur = true };
 
+    public static BackgroundItem Color { get; } = new() { Name = string.Empty, IsColor = true };
+
     private string _name = string.Empty;
 
     static BackgroundItem()
@@ -18,12 +20,13 @@ public sealed class BackgroundItem : ObservableObject
         {
             None.OnPropertyChanged(nameof(Name));
             Blur.OnPropertyChanged(nameof(Name));
+            Color.OnPropertyChanged(nameof(Name));
         };
     }
 
     public required string Name
     {
-        get => IsBlur ? Loc.T("Backgrounds.Blur") : IsNone ? Loc.T("Backgrounds.None") : _name;
+        get => IsBlur ? Loc.T("Backgrounds.Blur") : IsColor ? Loc.T("Backgrounds.Color") : IsNone ? Loc.T("Backgrounds.None") : _name;
         init => _name = value;
     }
 
@@ -35,7 +38,9 @@ public sealed class BackgroundItem : ObservableObject
 
     public bool IsBlur { get; init; }
 
-    public bool IsNone => FilePath is null && !IsBlur;
+    public bool IsColor { get; init; }
+
+    public bool IsNone => FilePath is null && !IsBlur && !IsColor;
 
     public bool IsImage => FilePath is not null;
 }

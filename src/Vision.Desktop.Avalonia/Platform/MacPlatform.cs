@@ -4,6 +4,7 @@ using Avalonia.Threading;
 using Vision.Desktop.Avalonia.Mac;
 using Vision.Desktop.Core.Localization;
 using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Core.Settings;
 using Vision.Desktop.Core.Services;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.VirtualCam;
@@ -31,6 +32,12 @@ public sealed class MacPlatform(IFilePickerService filePicker, Action previewUpd
     public ICameraSource CreateCamera() => new MacCamera();
 
     public IVirtualCamera CreateVirtualCamera() => new ObsVirtualCamera();
+
+    public ISecretStore Secrets { get; } = new CommandSecretStore();
+
+    public bool SupportsSpout => false;
+
+    public IFrameSender CreateSpoutSender() => throw new PlatformNotSupportedException();
 
     public string DescribeVirtualCameraError(Exception error) => error switch
     {

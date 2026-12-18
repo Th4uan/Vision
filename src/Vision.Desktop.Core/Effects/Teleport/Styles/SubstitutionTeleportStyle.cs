@@ -14,8 +14,9 @@ public sealed class SubstitutionTeleportStyle : ITeleportStyle
     private const float PuffShrinkFrom = 0.42f;
     private const float PuffShrinkLength = 0.25f;
     private const float WispFrom = 0.35f;
-    private const float LogDrop = 0.3f;
-    private const float LogAngle = 25f;
+    private const float LogRise = 0.3f;
+    private const float LogRiseDepth = 0.35f;
+    private const float LogTilt = 6f;
     private const int PuffCount = 28;
     private const int WispCount = 10;
 
@@ -87,8 +88,8 @@ public sealed class SubstitutionTeleportStyle : ITeleportStyle
 
         if (logVisible)
         {
-            float drop = frame.IsAppearing || frame.IsHidden ? 1f : EaseOut((t - SwapAt) / LogDrop);
-            DrawLog(output, drop);
+            float rise = frame.IsAppearing || frame.IsHidden ? 1f : EaseOut((t - SwapAt) / LogRise);
+            DrawLog(output, rise);
         }
 
         if (!frame.IsHidden)
@@ -97,13 +98,21 @@ public sealed class SubstitutionTeleportStyle : ITeleportStyle
 
     private void DrawLog(Mat output, float settle)
     {
-        float height = _bottom - _top;
-        float width = Math.Max(200f, _width * 1.15f);
-        float logHeight = width * _log.Alpha.Rows / _log.Alpha.Cols;
-        float y = Math.Min(_top + height * 0.62f, H - logHeight * 0.6f) - 60f * (1f - settle);
-        float angle = LogAngle - 20f * (1f - settle);
+        float height = Math.Max(120f, _bottom - _top);
+        float top = _top + height * 0.06f;
+        float ground = _bottom >= H - 8 ? H + 40f : _bottom;
+        float scale = (ground - top) / (LogSprite.Base - LogSprite.CapTop);
+        float trunk = LogSprite.TrunkWidth * scale;
+        float maxTrunk = Math.Max(140f, _width * 0.9f);
+        if (trunk > maxTrunk)
+            scale *= maxTrunk / trunk;
 
-        SpriteBlender.Draw(output, _log.Color, _log.Alpha, new Point2f(_centerX, y), width, angle, 1f);
+        float logHeight = _log.Alpha.Rows * scale;
+        float sink = logHeight * LogRiseDepth * (1f - settle);
+        float y = ground - (LogSprite.Base - _log.Alpha.Rows / 2f) * scale + sink;
+        float angle = LogTilt * (1f - settle);
+
+        SpriteBlender.Draw(output, _log.Color, _log.Alpha, new Point2f(_centerX, y), _log.Alpha.Cols * scale, angle, 1f);
     }
 
     private void DrawSmoke(Mat output, float t)

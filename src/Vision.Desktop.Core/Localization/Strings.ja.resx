@@ -212,4 +212,46 @@
   <data name="Usb.Hint" xml:space="preserve"><value>スマートフォンの開発者向けオプションで USB デバッグを一度だけ有効にしてください。手順は Vision アプリの設定に表示されます。コンピューターがスマートフォンを認識しない場合は、メーカーの USB ドライバーをインストールしてください。</value></data>
   <data name="Reject.UsbDisabled" xml:space="preserve"><value>USB 接続は「スマートフォン」パネルでオフになっています</value></data>
   <data name="Ui.ToggleTheme" xml:space="preserve"><value>ライト/ダーク テーマを切り替え</value></data>
+  <data name="Backgrounds.Color" xml:space="preserve"><value>単色</value></data>
+  <data name="Backgrounds.ColorActive" xml:space="preserve"><value>背景: 単色 – {0} ({1})</value></data>
+  <data name="Backgrounds.KeyColor" xml:space="preserve"><value>背景色</value></data>
+  <data name="Backgrounds.ColorHint" xml:space="preserve"><value>映像にはあなただけが残ります。OBS でカメラにこの色の「クロマキー」フィルターを追加してください。背景を完全に透明にするには、設定で Spout2 をオンにします。</value></data>
+  <data name="Backgrounds.ColorHint.Linux" xml:space="preserve"><value>映像にはあなただけが残ります。OBS でカメラにこの色の「クロマキー」フィルターを追加してください。</value></data>
+  <data name="Backgrounds.EdgeSmoothing" xml:space="preserve"><value>エッジのスムージング</value></data>
+  <data name="KeyColor.Green" xml:space="preserve"><value>緑</value></data>
+  <data name="KeyColor.Blue" xml:space="preserve"><value>青</value></data>
+  <data name="KeyColor.Magenta" xml:space="preserve"><value>マゼンタ</value></data>
+  <data name="Settings.Streaming" xml:space="preserve"><value>配信 (OBS)</value></data>
+  <data name="Settings.Spout" xml:space="preserve"><value>Spout2 で映像を送信</value></data>
+  <data name="Settings.SpoutInfo" xml:space="preserve"><value>OBS に Spout2 プラグインを入れ、送信元 Vision の「Spout2 Capture」ソースを追加します。背景を「単色」にすると映るのはあなただけで、残りは透明になります。</value></data>
+  <data name="Spout.Active" xml:space="preserve"><value>Spout2: 送信元「Vision」が動作中</value></data>
+  <data name="Spout.Failed" xml:space="preserve"><value>Spout2 が動作していません: {0}</value></data>
+  <data name="Backgrounds.ColorHint.Mac" xml:space="preserve"><value>映像にはあなただけが残ります。OBS でカメラにこの色の「クロマキー」フィルターを追加してください。</value></data>
+  <data name="Backgrounds.MaskFill" xml:space="preserve"><value>シルエットの塗りつぶし</value></data>
+  <data name="Color.Gold" xml:space="preserve"><value>ゴールド</value></data>
+  <data name="Color.Silver" xml:space="preserve"><value>シルバー</value></data>
+  <data name="Color.Rainbow" xml:space="preserve"><value>レインボー</value></data>
+  <data name="Color.Purple" xml:space="preserve"><value>パープル</value></data>
+  <data name="Color.Cyan" xml:space="preserve"><value>シアン</value></data>
+  <data name="Color.Orange" xml:space="preserve"><value>オレンジ</value></data>
+  <data name="Color.Black" xml:space="preserve"><value>ブラック</value></data>
+  <data name="Ui.SmokeColor" xml:space="preserve"><value>煙の色</value></data>
+  <data name="Ui.PortalScene" xml:space="preserve"><value>ポータルの景色</value></data>
+  <data name="Scene.Mountains" xml:space="preserve"><value>山</value></data>
+  <data name="Scene.Desert" xml:space="preserve"><value>砂漠</value></data>
+  <data name="Scene.Ocean" xml:space="preserve"><value>海</value></data>
+  <data name="Scene.City" xml:space="preserve"><value>夜の街</value></data>
+  <data name="Scene.Space" xml:space="preserve"><value>宇宙</value></data>
+  <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
+  <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
+  <data name="Style.Glitch" xml:space="preserve"><value>Glitch</value></data>
+  <data name="Style.Hologram" xml:space="preserve"><value>ホログラム</value></data>
+  <data name="Style.QuantumBeam" xml:space="preserve"><value>量子ビーム</value></data>
+  <data name="Style.Clones" xml:space="preserve"><value>分身</value></data>
+  <data name="Scene.Custom" xml:space="preserve"><value>自分の画像</value></data>
+  <data name="Teleport.PickPortalImage" xml:space="preserve"><value>画像を選択…</value></data>
+  <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>ポータルの画像</value></data>
+  <data name="Teleport.Random" xml:space="preserve"><value>消えるたびにランダムなエフェクト</value></data>
+  <data name="Teleport.ImageFilter" xml:space="preserve"><value>画像</value></data>
 </root>

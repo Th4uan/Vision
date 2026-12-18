@@ -1,4 +1,5 @@
 ﻿using Vision.Desktop.Core.Services;
+using Vision.Desktop.Core.Settings;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.VirtualCam;
 
@@ -9,6 +10,8 @@ public interface IDesktopPlatform
     IPreviewSurface Preview { get; }
 
     IFilePickerService FilePicker { get; }
+
+    ISecretStore Secrets { get; }
 
     bool IsStartupEnabled { get; }
 
@@ -25,6 +28,10 @@ public interface IDesktopPlatform
     ICameraSource CreateCamera();
 
     IVirtualCamera CreateVirtualCamera();
+
+    bool SupportsSpout { get; }
+
+    IFrameSender CreateSpoutSender();
 
     string DescribeVirtualCameraError(Exception error);
 

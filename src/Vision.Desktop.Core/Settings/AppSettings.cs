@@ -5,11 +5,23 @@ namespace Vision.Desktop.Core.Settings;
 
 public sealed class AppSettings
 {
+    public const int CurrentSchema = 2;
+    private static readonly Lock SaveLock = new();
+    private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
+
+    public int SchemaVersion { get; set; }
+
     public string? LastBackground { get; set; }
 
     public string? TeleportStyle { get; set; }
 
     public string? TeleportColor { get; set; }
+
+    public Dictionary<string, string> TeleportColors { get; set; } = new();
+
+    public bool TeleportRandom { get; set; }
+
+    public string? PortalImage { get; set; }
 
     public bool GestureTeleportEnabled { get; set; }
 
@@ -36,6 +48,14 @@ public sealed class AppSettings
     public string? LastRunVersion { get; set; }
 
     public int BlurStrength { get; set; } = 60;
+
+    public string KeyColor { get; set; } = "green";
+
+    public int EdgeSmoothing { get; set; }
+
+    public int MaskFill { get; set; } = 50;
+
+    public bool SpoutEnabled { get; set; }
 
     public bool AutoAdjust { get; set; }
 
@@ -73,27 +93,62 @@ public sealed class AppSettings
 
     public static AppSettings Load()
     {
+        var settings = Read(AppPaths.SettingsFile) ?? Read(BackupFile) ?? new AppSettings();
+        settings.Upgrade();
+        return settings;
+    }
+
+    private static string BackupFile => AppPaths.SettingsFile + ".bak";
+
+    private static string TemporaryFile => AppPaths.SettingsFile + ".tmp";
+
+    private static AppSettings? Read(string file)
+    {
         try
         {
-            return File.Exists(AppPaths.SettingsFile)
-                ? JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(AppPaths.SettingsFile)) ?? new()
-                : new();
+            if (!File.Exists(file)) return null;
+            return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(file));
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            return new();
+            return null;
         }
+    }
+
+    private void Upgrade()
+    {
+        TeleportColors ??= new();
+        PairedPhones ??= [];
+        SchemaVersion = CurrentSchema;
+    }
+
+    public void SaveClean()
+    {
+        Save();
+        Save();
     }
 
     public void Save()
     {
-        try
+        lock (SaveLock)
         {
-            Directory.CreateDirectory(AppPaths.UserData);
-            File.WriteAllText(AppPaths.SettingsFile, JsonSerializer.Serialize(this));
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
+            try
+            {
+                Directory.CreateDirectory(AppPaths.UserData);
+                using (var stream = new FileStream(TemporaryFile, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    JsonSerializer.Serialize(stream, this, Options);
+                    stream.Flush(flushToDisk: true);
+                }
+
+                if (File.Exists(AppPaths.SettingsFile))
+                    File.Replace(TemporaryFile, AppPaths.SettingsFile, BackupFile, ignoreMetadataErrors: true);
+                else
+                    File.Move(TemporaryFile, AppPaths.SettingsFile);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+            {
+            }
         }
     }
 }

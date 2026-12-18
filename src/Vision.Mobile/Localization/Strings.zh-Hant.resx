@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>未連線</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>正在尋找你的電腦...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>找不到電腦。請確認電腦上正在執行 Vision，且兩台裝置在同一個 Wi-Fi 網路中 – 或用 USB 傳輸線連接手機。</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>正在連線到 {0}...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>已連線到 {0}</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>相機權限遭拒</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>無法連線：{0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>連線中斷：{0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>已中斷連線</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>已連線</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} 幀 · JPEG {1:F0} ms · 丟棄 {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>連線後會顯示預覽</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>連線到電腦</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>中斷連線</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>切換前後鏡頭</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>解析度</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>品質</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>語言</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>自動（系統）</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>如何連線</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>在電腦上啟動 Vision。</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>手機和電腦必須在同一個 Wi-Fi 網路中 – 或以 USB 傳輸線連接。</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>點選「連線到電腦」。第一次需要配對手機：掃描 QR 碼，或輸入電腦上 Vision 手機面板中的 PIN。</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>關閉</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>GitHub 上的專案</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>正在重新連線</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>選擇你的電腦</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>電腦拒絕了連線：{0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>電腦沒有回應</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>已透過 USB 連線到 {0}</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>連線中斷 – 正在重新連線…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>選擇電腦</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>在此網路中找不到執行 Vision 的電腦。請確認 Vision 正在執行且兩台裝置在同一個 Wi-Fi 中 – 或掃描電腦上 Vision 顯示的 QR 碼。</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>已配對</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>可以配對</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>未配對</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>掃描 QR 碼</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>重新搜尋</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>與 {0} 配對</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>在電腦上開啟 Vision 的手機面板，點選「配對新手機」，然後輸入顯示的 PIN。</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>配對</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>將鏡頭對準電腦上 Vision 顯示的 QR 碼</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>這不是 Vision 的配對碼</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>這支手機已不再配對 – 請重新配對</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>請先在電腦的手機面板中點選「配對新手機」</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>PIN 或代碼錯誤</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>請更新電腦上的 Vision</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>這不是所選的電腦</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>電腦的回應無效</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>連線</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>自動連線到已配對的電腦</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>選擇電腦</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>已配對的電腦</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>沒有已配對的電腦。</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>忘記</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>每秒幀數</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps 只適用於支援的手機，且會增加手機負擔。</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>關閉螢幕亮度</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision 仍在傳送影像。點一下即可喚醒螢幕。</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>在 Teams、Zoom 或瀏覽器中選擇 Vision 攝影機 – 在 Windows 上名稱為「DirectShow Softcam」。</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB 傳輸線</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. 開啟開發人員選項：在 設定 → 關於手機 中點選「版本號碼」7 次。
+2. 在開發人員選項中開啟「USB 偵錯」。
+3. 用傳輸線將手機連接到執行 Vision 的電腦並允許偵錯。手機會自動連線。</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>USB 偵錯已開啟</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>USB 偵錯已關閉</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>開啟開發人員選項</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>開啟「關於手機」</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>電腦上的 Vision 已關閉 USB 連線</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>主題</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>跟隨系統</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>淺色</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>特效</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>隨機特效</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>消失</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>出現</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>縮放</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>手機過熱（{0} °C）。降低品質讓它降溫。</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>電量低（{0}%）。請接上充電器或降低品質。</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>降低品質</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>自動檢查更新</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>立即檢查</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>正在檢查更新…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>你已是最新版本。</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>無法檢查更新。請檢查網路連線。</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} 已推出</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>下載</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>正在下載… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} 已下載</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>安裝</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>請允許 Vision 安裝應用程式，然後再點一次「安裝」。</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>略過此版本</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>電腦</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>影像</value></data>
+  <data name="Section_App" xml:space="preserve"><value>應用程式</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>說明</value></data>
+</root>

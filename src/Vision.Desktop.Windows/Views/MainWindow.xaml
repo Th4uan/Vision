@@ -216,6 +216,47 @@
                                     Value="{Binding Backgrounds.BlurStrength, Delay=200}" />
                         </StackPanel>
 
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"
+                                    Visibility="{Binding Backgrounds.IsMaskSelected, Converter={StaticResource BoolToVisibility}}">
+                            <DockPanel Margin="4,0,4,0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.EdgeSmoothing}" Width="40" TextAlignment="Right"
+                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                <TextBlock Text="{loc:T Backgrounds.EdgeSmoothing}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                            </DockPanel>
+                            <Slider Margin="4,2,4,0" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                    Value="{Binding Backgrounds.EdgeSmoothing, Delay=200}" />
+                            <DockPanel Margin="4,6,4,0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Backgrounds.MaskFill}" Width="40" TextAlignment="Right"
+                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+                                <TextBlock Text="{loc:T Backgrounds.MaskFill}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                            </DockPanel>
+                            <Slider Margin="4,2,4,0" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+                                    Value="{Binding Backgrounds.MaskFill, Delay=200}" />
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"
+                                    Visibility="{Binding Backgrounds.IsColorSelected, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{loc:T Backgrounds.KeyColor}" Style="{StaticResource SectionTitle}" Margin="4,0,0,4" />
+                            <ListBox ItemsSource="{Binding Backgrounds.KeyColors}"
+                                     SelectedItem="{Binding Backgrounds.SelectedKeyColor}"
+                                     Background="Transparent" BorderThickness="0"
+                                     ItemContainerStyle="{StaticResource BackgroundTile}"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Ellipse Width="22" Height="22" Fill="{Binding Brush}" ToolTip="{Binding Name}" />
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                       Text="{loc:T Backgrounds.ColorHint}" />
+                        </StackPanel>
+
                         <ListBox ItemsSource="{Binding Backgrounds.Items}"
                                  SelectedItem="{Binding Backgrounds.SelectedItem}"
                                  Background="Transparent" BorderThickness="0"
@@ -237,6 +278,9 @@
                                             <TextBlock Text="≋" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="26"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding IsBlur, Converter={StaticResource BoolToVisibility}}" />
+                                            <Border Width="30" Height="30" CornerRadius="6" Background="#00FF00"
+                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                    Visibility="{Binding IsColor, Converter={StaticResource BoolToVisibility}}" />
                                             <Border Background="#99000000" CornerRadius="3" Padding="4,1" Margin="3"
                                                     HorizontalAlignment="Right" VerticalAlignment="Bottom"
                                                     Visibility="{Binding IsVideo, Converter={StaticResource BoolToVisibility}}">
@@ -323,6 +367,8 @@
                                    Text="{loc:T Ui.TeleportInfo}" />
 
                         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                            <CheckBox Content="{loc:T Teleport.Random}" Style="{StaticResource PanelCheckBox}"
+                                      IsChecked="{Binding TeleportStyles.RandomMode}" />
                             <CheckBox Content="{loc:T Gesture.Enable}" Style="{StaticResource PanelCheckBox}"
                                       IsChecked="{Binding GestureTeleportEnabled}" />
                             <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,0"
@@ -333,7 +379,7 @@
 
                         <StackPanel DockPanel.Dock="Bottom"
                                     Visibility="{Binding TeleportStyles.HasColors, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock Text="{loc:T Ui.BeamColor}" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{Binding TeleportStyles.ColorTitle}" Style="{StaticResource SectionTitle}" />
                             <ListBox ItemsSource="{Binding TeleportStyles.Colors}"
                                      SelectedItem="{Binding TeleportStyles.SelectedColor}"
                                      Background="Transparent" BorderThickness="0"
@@ -346,14 +392,34 @@
                                 </ListBox.ItemsPanel>
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Ellipse Width="22" Height="22" Fill="{Binding Brush}" ToolTip="{Binding Name}" />
+                                        <Grid ToolTip="{Binding Name}">
+                                            <Ellipse Width="22" Height="22" Fill="{Binding Brush}" />
+                                            <Ellipse Width="22" Height="22"
+                                                     Visibility="{Binding IsRainbow, Converter={StaticResource BoolToVisibility}}">
+                                                <Ellipse.Fill>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#FF2828" Offset="0" />
+                                                        <GradientStop Color="#FFD728" Offset="0.25" />
+                                                        <GradientStop Color="#28E650" Offset="0.5" />
+                                                        <GradientStop Color="#2878FF" Offset="0.75" />
+                                                        <GradientStop Color="#C828FF" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Ellipse.Fill>
+                                            </Ellipse>
+                                        </Grid>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
+                            <Button Content="{loc:T Teleport.PickPortalImage}" Style="{StaticResource AccentButton}" Margin="4,6,4,0"
+                                    Command="{Binding TeleportStyles.PickPortalImageCommand}"
+                                    Visibility="{Binding TeleportStyles.IsPortal, Converter={StaticResource BoolToVisibility}}" />
                         </StackPanel>
 
                         <ListBox ItemsSource="{Binding TeleportStyles.Items}"
                                  SelectedItem="{Binding TeleportStyles.SelectedItem}"
+                                 IsHitTestVisible="{Binding TeleportStyles.CanPickStyle}"
+                                 Focusable="{Binding TeleportStyles.CanPickStyle}"
+                                 Opacity="{Binding TeleportStyles.StylesOpacity}"
                                  Background="Transparent" BorderThickness="0"
                                  ItemContainerStyle="{StaticResource BackgroundTile}"
                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -369,6 +435,7 @@
                                             <TextBlock Text="{Binding Glyph}" Foreground="{DynamicResource TextBrush}" FontSize="24"
                                                        FontFamily="Segoe UI Emoji"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Image Source="{Binding Preview, Converter={StaticResource ImageBytes}}" Stretch="UniformToFill" />
                                         </Grid>
                                         <StackPanel Margin="2,4,2,0" ToolTip="{Binding Tooltip}" Background="Transparent">
                                             <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontSize="11"
@@ -561,6 +628,12 @@
                                           SelectedIndex="{Binding MattingDeviceIndex}" />
                                 <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
                                            Text="{loc:T Settings.OutputInfo}" />
+
+                                <TextBlock Text="{loc:T Settings.Streaming}" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="{loc:T Settings.Spout}" Style="{StaticResource PanelCheckBox}"
+                                          IsChecked="{Binding SpoutEnabled}" />
+                                <TextBlock Style="{StaticResource PanelText}" Foreground="{DynamicResource MutedTextBrush}"
+                                           Text="{loc:T Settings.SpoutInfo}" />
 
                                 <TextBlock Text="{loc:T Settings.Language}" Style="{StaticResource SectionTitle}" />
                                 <ComboBox Style="{StaticResource DarkComboBox}" Margin="4,2,4,8"

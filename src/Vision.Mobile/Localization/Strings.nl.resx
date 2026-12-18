@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_NotConnected" xml:space="preserve"><value>Niet verbonden</value></data>
+  <data name="Status_Searching" xml:space="preserve"><value>Je computer zoeken...</value></data>
+  <data name="Status_NotFound" xml:space="preserve"><value>Geen computer gevonden. Controleer of Vision op de pc draait en of beide apparaten op hetzelfde wifinetwerk zitten – of verbind de telefoon met een USB-kabel.</value></data>
+  <data name="Status_Connecting" xml:space="preserve"><value>Verbinden met {0}...</value></data>
+  <data name="Status_Connected" xml:space="preserve"><value>Verbonden met {0}</value></data>
+  <data name="Status_NoCamera" xml:space="preserve"><value>Cameratoestemming geweigerd</value></data>
+  <data name="Status_ConnectFailed" xml:space="preserve"><value>Kan geen verbinding maken: {0}</value></data>
+  <data name="Status_ConnectionLost" xml:space="preserve"><value>Verbinding verbroken: {0}</value></data>
+  <data name="Status_Disconnected" xml:space="preserve"><value>Verbinding verbroken</value></data>
+  <data name="Pill_Connected" xml:space="preserve"><value>Verbonden</value></data>
+  <data name="Stats_Format" xml:space="preserve"><value>{0} frames · JPEG {1:F0} ms · overgeslagen {2} · {3} KB</value></data>
+  <data name="Preview_Placeholder" xml:space="preserve"><value>Het voorbeeld verschijnt zodra je verbonden bent</value></data>
+  <data name="Button_Connect" xml:space="preserve"><value>Verbinden met computer</value></data>
+  <data name="Button_Disconnect" xml:space="preserve"><value>Verbinding verbreken</value></data>
+  <data name="Button_SwitchCamera" xml:space="preserve"><value>Wisselen tussen voor- en achtercamera</value></data>
+  <data name="Label_Resolution" xml:space="preserve"><value>Resolutie</value></data>
+  <data name="Label_Quality" xml:space="preserve"><value>Kwaliteit</value></data>
+  <data name="Label_Settings" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Label_Language" xml:space="preserve"><value>Taal</value></data>
+  <data name="Language_Auto" xml:space="preserve"><value>Automatisch (systeem)</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Zo maak je verbinding</value></data>
+  <data name="Help_Step1" xml:space="preserve"><value>Start Vision op je computer.</value></data>
+  <data name="Help_Step2" xml:space="preserve"><value>De telefoon en de computer moeten op hetzelfde wifinetwerk zitten – of met een USB-kabel verbonden zijn.</value></data>
+  <data name="Help_Step3" xml:space="preserve"><value>Tik op “Verbinden met computer”. Koppel de telefoon de eerste keer: scan de QR-code of voer de pincode in uit het paneel Telefoon in Vision op de computer.</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Button_GitHub" xml:space="preserve"><value>Project op GitHub</value></data>
+  <data name="Pill_Reconnecting" xml:space="preserve"><value>Opnieuw verbinden</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Status_ChooseComputer" xml:space="preserve"><value>Kies je computer</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>De computer heeft de verbinding geweigerd: {0}</value></data>
+  <data name="Status_Timeout" xml:space="preserve"><value>de computer reageerde niet</value></data>
+  <data name="Status_ConnectedUsb" xml:space="preserve"><value>Via USB verbonden met {0}</value></data>
+  <data name="Status_Reconnecting" xml:space="preserve"><value>Verbinding verbroken – opnieuw verbinden…</value></data>
+  <data name="Picker_Title" xml:space="preserve"><value>Kies een computer</value></data>
+  <data name="Picker_Empty" xml:space="preserve"><value>Geen computer met Vision gevonden op dit netwerk. Controleer of Vision draait en beide apparaten op hetzelfde wifi zitten – of scan de QR-code die Vision op de computer toont.</value></data>
+  <data name="Picker_Paired" xml:space="preserve"><value>Gekoppeld</value></data>
+  <data name="Picker_Ready" xml:space="preserve"><value>Klaar om te koppelen</value></data>
+  <data name="Picker_NeedsPairing" xml:space="preserve"><value>Niet gekoppeld</value></data>
+  <data name="Button_ScanQr" xml:space="preserve"><value>QR-code scannen</value></data>
+  <data name="Button_SearchAgain" xml:space="preserve"><value>Opnieuw zoeken</value></data>
+  <data name="Pin_Title" xml:space="preserve"><value>Koppelen met {0}</value></data>
+  <data name="Pin_Message" xml:space="preserve"><value>Open op de computer het paneel Telefoon in Vision, klik op “Nieuwe telefoon koppelen” en voer de pincode in die daar staat.</value></data>
+  <data name="Pin_Accept" xml:space="preserve"><value>Koppelen</value></data>
+  <data name="Scan_Hint" xml:space="preserve"><value>Richt de camera op de QR-code die Vision op je computer toont</value></data>
+  <data name="Scan_Invalid" xml:space="preserve"><value>Dit is geen koppelcode van Vision</value></data>
+  <data name="Reject_UnknownPhone" xml:space="preserve"><value>deze telefoon is niet meer gekoppeld – koppel hem opnieuw</value></data>
+  <data name="Reject_PairingClosed" xml:space="preserve"><value>klik eerst op “Nieuwe telefoon koppelen” in het paneel Telefoon op de computer</value></data>
+  <data name="Reject_WrongSecret" xml:space="preserve"><value>verkeerde pincode of code</value></data>
+  <data name="Reject_Version" xml:space="preserve"><value>werk Vision op de computer bij</value></data>
+  <data name="Reject_WrongComputer" xml:space="preserve"><value>dit is niet de gekozen computer</value></data>
+  <data name="Reject_Other" xml:space="preserve"><value>ongeldig antwoord van de computer</value></data>
+  <data name="Label_Connection" xml:space="preserve"><value>Verbinding</value></data>
+  <data name="Label_AutoConnect" xml:space="preserve"><value>Automatisch verbinden met een gekoppelde computer</value></data>
+  <data name="Button_ChooseComputer" xml:space="preserve"><value>Computer kiezen</value></data>
+  <data name="Label_PairedComputers" xml:space="preserve"><value>Gekoppelde computers</value></data>
+  <data name="Paired_None" xml:space="preserve"><value>Geen gekoppelde computers.</value></data>
+  <data name="Button_Forget" xml:space="preserve"><value>Vergeten</value></data>
+  <data name="Label_FrameRate" xml:space="preserve"><value>Beelden per seconde</value></data>
+  <data name="FrameRate_Hint" xml:space="preserve"><value>60 fps werkt alleen op telefoons die het ondersteunen en belast de telefoon meer.</value></data>
+  <data name="Button_BlackScreen" xml:space="preserve"><value>Scherm donker maken</value></data>
+  <data name="BlackScreen_Hint" xml:space="preserve"><value>Vision verstuurt nog steeds video. Tik om het scherm te wekken.</value></data>
+  <data name="Help_Step4" xml:space="preserve"><value>Kies in Teams, Zoom of je browser de camera van Vision – op Windows heet die “DirectShow Softcam”.</value></data>
+  <data name="Label_Usb" xml:space="preserve"><value>USB-kabel</value></data>
+  <data name="Usb_Steps" xml:space="preserve"><value>1. Zet de ontwikkelaarsopties aan: tik in Instellingen → Over de telefoon 7 keer op “Buildnummer”.
+2. Zet in de ontwikkelaarsopties “USB-foutopsporing” aan.
+3. Verbind de telefoon met een kabel met een computer waarop Vision draait en sta foutopsporing toe. De telefoon maakt dan vanzelf verbinding.</value></data>
+  <data name="Usb_DebugOn" xml:space="preserve"><value>USB-foutopsporing staat aan</value></data>
+  <data name="Usb_DebugOff" xml:space="preserve"><value>USB-foutopsporing staat uit</value></data>
+  <data name="Button_OpenDeveloperOptions" xml:space="preserve"><value>Ontwikkelaarsopties openen</value></data>
+  <data name="Button_OpenAboutPhone" xml:space="preserve"><value>“Over de telefoon” openen</value></data>
+  <data name="Reject_UsbDisabled" xml:space="preserve"><value>USB-verbinding staat uit in Vision op de computer</value></data>
+  <data name="Label_Theme" xml:space="preserve"><value>Thema</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Zoals het systeem</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Remote_Effect" xml:space="preserve"><value>Effect</value></data>
+  <data name="Remote_Random" xml:space="preserve"><value>Willekeurig effect</value></data>
+  <data name="Remote_Vanish" xml:space="preserve"><value>Verdwijnen</value></data>
+  <data name="Remote_Appear" xml:space="preserve"><value>Verschijnen</value></data>
+  <data name="Label_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Warning_Hot" xml:space="preserve"><value>De telefoon is heet ({0} °C). Verlaag de kwaliteit om hem af te koelen.</value></data>
+  <data name="Warning_Battery" xml:space="preserve"><value>Batterij bijna leeg ({0}%). Sluit de oplader aan of verlaag de kwaliteit.</value></data>
+  <data name="Warning_Lower" xml:space="preserve"><value>Kwaliteit verlagen</value></data>
+  <data name="Label_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Automatisch op updates controleren</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Nu controleren</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Controleren op updates…</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>Je hebt de nieuwste versie.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Kan niet op updates controleren. Controleer de internetverbinding.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>Vision {0} is beschikbaar</value></data>
+  <data name="Update_Download" xml:space="preserve"><value>Downloaden</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Downloaden… {0}%</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Vision {0} is gedownload</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Installeren</value></data>
+  <data name="Update_AllowInstall" xml:space="preserve"><value>Sta Vision toe apps te installeren en tik daarna opnieuw op Installeren.</value></data>
+  <data name="Update_Skip" xml:space="preserve"><value>Deze versie overslaan</value></data>
+  <data name="Section_Connection" xml:space="preserve"><value>Computer</value></data>
+  <data name="Section_Picture" xml:space="preserve"><value>Beeld</value></data>
+  <data name="Section_App" xml:space="preserve"><value>App</value></data>
+  <data name="Section_Help" xml:space="preserve"><value>Help</value></data>
+</root>
