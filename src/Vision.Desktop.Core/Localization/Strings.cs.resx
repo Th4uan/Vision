@@ -244,4 +244,5 @@
   <data name="Scene.Space" xml:space="preserve"><value>Vesmír</value></data>
   <data name="Style.WindUp" xml:space="preserve"><value>Kamui 2</value></data>
   <data name="Style.Snap" xml:space="preserve"><value>Snap</value></data>
+  <data name="Style.Sand" xml:space="preserve"><value>Suna Shunshin</value></data>
 </root>
