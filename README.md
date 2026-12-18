@@ -148,7 +148,7 @@ To appear over your game or scene without your room:
 2. In OBS, add a **Video Capture Device** source with the Vision camera (**DirectShow Softcam** on Windows, **Vision** on Linux).
 3. Right-click the source → **Filters** → add **Chroma Key** with the same color (*Key Color Type*: Green, Blue or Magenta). Adjust *Similarity* if a thin edge remains.
 
-**Spout2 (Windows) – transparent background without a filter:**
+**Spout2 (Windows) - transparent background without a filter:**
 
 1. Install the [OBS Spout2 plugin](https://github.com/Off-World-Live/obs-spout2-plugin).
 2. In Vision, turn on **Settings → Streaming (OBS) → Send video through Spout2** and choose the **Solid color** background.
@@ -331,11 +331,11 @@ sudo firewall-cmd --list-ports
 **Phone over USB is not detected**
 - Turn on USB debugging on the phone and allow debugging for this computer when the phone asks.
 - The Phone panel shows the USB state. If it says the phone is not connected although the cable is in, install the USB driver from the phone's manufacturer (for example Samsung USB Driver, or Google USB Driver for Pixel).
-- Use a data cable – some cables only charge.
+- Use a data cable - some cables only charge.
 
 **Phone says the computer refused the connection**
 - "Not paired": pair the phone again in the **Phone** panel (*Pair a new phone*).
-- "Wrong PIN or code": the PIN changes after 5 wrong attempts and expires after 5 minutes – use the one shown now.
+- "Wrong PIN or code": the PIN changes after 5 wrong attempts and expires after 5 minutes - use the one shown now.
 
 **Computer camera shows "used by another app"**
 - A camera can be used by only one application at a time. Turn it off in Teams/Zoom and choose **DirectShow Softcam** there instead.
@@ -440,7 +440,7 @@ Linux AppImage (on Linux or in WSL, with the .NET 10 SDK and `curl`):
 bash scripts/linux/build-appimage.sh <version>
 ```
 
-The AppImage is saved as `artifacts/Vision-<version>-x86_64.AppImage`, next to `Vision-<version>-x86_64.AppImage.zsync` – upload both to the release so that AppImage updaters work. The script downloads `appimagetool` and `adb` on first use and needs `python3` and `libatomic1`.
+The AppImage is saved as `artifacts/Vision-<version>-x86_64.AppImage`, next to `Vision-<version>-x86_64.AppImage.zsync` - upload both to the release so that AppImage updaters work. The script downloads `appimagetool` and `adb` on first use and needs `python3` and `libatomic1`.
 
 #### Building the AppImage in WSL (Windows)
 
@@ -502,7 +502,7 @@ Phone (CameraX) → JPEG → encrypted TCP :5000 (Wi-Fi or USB via adb) → Fram
                                                          └ BackgroundCompositor: person mask (RVM), background, teleportation
 ```
 
-The phone discovers computers by broadcasting a UDP request on port 5001; each computer answers with its ID, name, port and whether pairing is open. Every connection starts with a handshake: both sides exchange ECDH keys and prove that they know a shared secret with HMAC (the stored pairing key, the secret from the QR code, the PIN, or – only on the computer's loopback – the USB key). The session is then encrypted with AES-GCM. After pairing with a QR code, PIN or USB, the computer sends the phone a random 256-bit pairing key that both remember.
+The phone discovers computers by broadcasting a UDP request on port 5001; each computer answers with its ID, name, port and whether pairing is open. Every connection starts with a handshake: both sides exchange ECDH keys and prove that they know a shared secret with HMAC (the stored pairing key, the secret from the QR code, the PIN, or - only on the computer's loopback - the USB key). The session is then encrypted with AES-GCM. After pairing with a QR code, PIN or USB, the computer sends the phone a random 256-bit pairing key that both remember.
 
 ## Support
 
