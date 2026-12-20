@@ -25,7 +25,7 @@ Vision przesyła obraz z aparatu telefonu przez sieć Wi-Fi do komputera, gdzie 
 - **Tylko Ty na streamie** - tło „Kolor jednolity” zostawia w obrazie tylko Ciebie, gotowego do filtra Chroma Key w OBS. Na Windows wyjście Spout2 wysyła Cię z naprawdę przezroczystym tłem (zobacz [Vision w OBS](#vision-w-obs)).
 - **Teleportacja** - znikanie i pojawianie się z jednym z 20 efektów inspirowanych anime, komiksami i filmami (klawisz **T**).
 - **Wyzwalanie gestem** - opcjonalnie teleportacja gestem dłoni zamiast klawisza: znak pokoju ✌️, otwarta dłoń 🖐️ lub kciuk w górę 👍, przytrzymany przez około pół sekundy. Domyślnie wyłączone.
-- **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze jest włączone własne tło, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
+- **Pilot w telefonie** - gdy obie strony mają Vision 3.2, a na komputerze można się teleportować, telefon pokazuje wąski pilot: wybierzesz efekt teleportacji, włączysz losowy efekt i znikniesz albo pojawisz się prosto z telefonu.
 - **Automatyczne aktualizacje** - aplikacja na Windows pobiera nowe wersje w tle i instaluje je po zamknięciu. Aplikacja na telefon też sama sprawdza nowe wersje i pobiera je do instalatora Androida.
 - **Motyw jasny i ciemny** - na komputerze i telefonie, zgodnie z systemem albo do wyboru.
 - **20 języków** - polski, angielski, francuski, niemiecki, hiszpański, portugalski (brazylijski), włoski, czeski, słowacki, węgierski, rumuński, niderlandzki, turecki, japoński, koreański, chiński uproszczony i tradycyjny, indonezyjski, wietnamski i hindi; zmiana bez restartu.
@@ -128,7 +128,7 @@ Po stronie komputera:
 
 - Pływający pasek pod podglądem obraca (w lewo/w prawo), odbija lustrzanie i przywraca obraz wysyłany do kamery wirtualnej.
 - **Tło** otwiera bibliotekę teł. **Dodaj tło…** kopiuje zdjęcie lub film do `%AppData%\Vision\Backgrounds` na Windows, `~/.config/Vision/Backgrounds` na Linuksie albo `~/Library/Application Support/Vision/Backgrounds` na macOS. **Kolor jednolity** zastępuje tło zielonym, niebieskim lub purpurowym dla OBS, **Wygładzanie krawędzi** zmiękcza krawędzie sylwetki, a **Wypełnienie sylwetki** sprawia, że ciemne ubranie nie robi się półprzezroczyste.
-- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport kolor dymu dla BAMF! albo miejsce widoczne w portalu Sling Ring). Klawisz **T** go uruchamia; musi być włączone własne tło. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest albo **Losowy efekt przy każdym zniknięciu** (pojawiasz się tym samym efektem). Każdy kafelek pokazuje krótki animowany podgląd swojego efektu.
+- Panel **Efekty specjalne** pozwala wybrać efekt teleportacji (oraz kolor promienia dla Ranger Teleport kolor dymu dla BAMF! albo miejsce widoczne w portalu Sling Ring). Klawisz **T** go uruchamia przy własnym tle (obraz, wideo albo kolor jednolity). Przy opcji **Brak tła** albo **Rozmycie** kliknij tam najpierw **Uchwyć pusty pokój** i wyjdź z kadru podczas 3-sekundowego odliczania: Vision zapamięta to zdjęcie pokoju osobno dla każdego źródła wideo (w folderze `Rooms` obok ustawień) i pokaże je zamiast Ciebie, przy opcji **Rozmycie** rozmyte. Przy opcji **Brak tła** model wycinania osoby działa tylko w trakcie efektu. Po obróceniu albo odbiciu obrazu uchwyć pokój ponownie. Tam też włączysz **Wyzwól gestem dłoni** i wybierzesz gest albo **Losowy efekt przy każdym zniknięciu** (pojawiasz się tym samym efektem). Każdy kafelek pokazuje krótki animowany podgląd swojego efektu.
 - **Telefon** - parowanie (kod QR i PIN), sparowane telefony, połączenie USB oraz bateria i temperatura telefonu.
 - **Ustawienia** - domyślne odbicie lustrzane dla źródeł, uruchamianie z systemem, start zminimalizowany, zapamiętywanie ostatniego tła i źródła, karta graficzna/procesor do usuwania tła, język oraz aktualizacje (Windows).
 - Przycisk **słońce / księżyc** na lewym pasku przełącza motyw jasny i ciemny. Dopóki go nie użyjesz, Vision korzysta z motywu systemu.
@@ -228,13 +228,18 @@ dotnet build src/Vision.Desktop.Avalonia/Vision.Desktop.Avalonia.csproj -p:UseOn
 
 Jeśli CUDA nie jest dostępna w trakcie działania, Vision pokazuje na pasku stanu dostawcę `CPU` i działa dalej.
 
-Weryfikacja bez interfejsu nie wymaga okna, kamery ani sesji pulpitu. Otwiera prawdziwy odbiornik TCP na tymczasowym porcie loopback, łączy się jak telefon przez USB, wysyła JPEG przez tę samą szyfrowaną sesję co `tools/Vision.TestSender`, przepuszcza go przez dekodowanie JPEG → kadr 1280x720 → wycinanie osoby RVM → nałożenie tła → efekt teleportacji i zapisuje PNG 1280x720:
+Weryfikacja bez interfejsu nie wymaga okna, kamery ani sesji pulpitu. Otwiera prawdziwy odbiornik TCP na tymczasowym porcie loopback, łączy się jak telefon przez USB, wysyła JPEG przez tę samą szyfrowaną sesję co `tools/Vision.TestSender`, przepuszcza go przez dekodowanie JPEG → kadr 1280x720 → wycinanie osoby RVM → nałożenie tła → efekt teleportacji i zapisuje PNG 1280x720: podaną ścieżkę w połowie teleportacji oraz pliki `-idle` i `-hidden` sprzed niej i z chwili, gdy Cię nie ma. `--background none --room <obraz>` sprawdza **Brak tła** z tym obrazem jako uchwyconym pustym pokojem: klatki bez efektu przechodzą nietknięte (wynik podaje, czy wycinanie działało przed efektem), a teleportacja pokazuje pokój:
 
 ```bash
 # dowolny obraz testowy; --background jest opcjonalne (domyślnie wbudowane czarne tło)
 dotnet run --project src/Vision.Desktop.Avalonia -- \
   --headless-verify /tmp/test.jpg /tmp/vision-out.png \
   --background /tmp/background.png --teleport blink
+
+# Brak tła, teleportacja na tle zdjęcia pustego pokoju
+dotnet run --project src/Vision.Desktop.Avalonia -- \
+  --headless-verify /tmp/test.jpg /tmp/vision-none.png \
+  --background none --room /tmp/room.png
 ```
 
 Dodaj `--gpu`, żeby sprawdzić ścieżkę z kartą graficzną i przejściem na procesor. Syntetyczny JPEG i tło możesz utworzyć przez ffmpeg:

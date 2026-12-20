@@ -25,7 +25,7 @@ Vision streams video from your phone's camera over Wi-Fi to your computer, where
 - **Only you on stream** - the Solid color background leaves only you in the picture, ready for a Chroma Key filter in OBS. On Windows, the Spout2 output sends you with a truly transparent background (see [Vision in OBS](#vision-in-obs)).
 - **Teleportation** - disappear and reappear with one of 20 effects inspired by anime, comics and films (press **T**).
 - **Gesture trigger** - optionally teleport with a hand gesture instead of a key: peace sign ✌️, open palm 🖐️ or thumbs up 👍, held for about half a second. Off by default.
-- **Phone remote** - with Vision 3.2 on both sides, the phone shows a slim remote while a custom background is on: pick the teleport effect, switch the random effect and vanish or appear right from the phone.
+- **Phone remote** - with Vision 3.2 on both sides, the phone shows a slim remote while teleport is available: pick the teleport effect, switch the random effect and vanish or appear right from the phone.
 - **Automatic updates** - the Windows app downloads new versions in the background and installs them when you close it. The phone app checks for new versions too and downloads them for the Android installer.
 - **Light and dark theme** - on the computer and on the phone, following the system or chosen manually.
 - **20 languages** - Polish, English, French, German, Spanish, Portuguese (Brazil), Italian, Czech, Slovak, Hungarian, Romanian, Dutch, Turkish, Japanese, Korean, Simplified and Traditional Chinese, Indonesian, Vietnamese and Hindi, switchable without restarting.
@@ -128,7 +128,7 @@ On the computer:
 
 - The floating bar under the preview rotates (left/right), mirrors and resets the image sent to the virtual camera.
 - **Background** opens the background library. **Add background…** copies an image or video to `%AppData%\Vision\Backgrounds` on Windows or `~/.config/Vision/Backgrounds` on Linux or `~/Library/Application Support/Vision/Backgrounds` on macOS. **Solid color** replaces the background with green, blue or magenta for OBS, **Edge smoothing** softens the edges of the person and **Fill the silhouette** stops dark clothes from turning see-through.
-- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport the smoke color for BAMF! or the place seen through the Sling Ring portal). **T** triggers it; a custom background must be on. You can also turn on **Trigger with hand gesture** there and choose the gesture, or **Random effect each time you vanish** (you come back with the same effect). Every tile shows a short animated preview of its effect.
+- **Special effects** lets you pick the teleport effect (and the beam color for Ranger Teleport the smoke color for BAMF! or the place seen through the Sling Ring portal). **T** triggers it with a custom background (image, video or solid color). With **No background** or **Blur**, click **Capture empty room** there first and step out of the frame during the 3-second countdown: Vision keeps that picture of the room for each video source (in the `Rooms` folder next to the settings) and shows it where you were, blurred with **Blur**. With **No background** the background removal model only runs during the effect. Capture the room again after rotating or mirroring the picture. You can also turn on **Trigger with hand gesture** there and choose the gesture, or **Random effect each time you vanish** (you come back with the same effect). Every tile shows a short animated preview of its effect.
 - **Phone** - pairing (QR code and PIN), paired phones, the USB connection and the phone's battery and temperature.
 - **Settings** - default mirroring per source, start with the system, start minimized, remember the last background and source, GPU/CPU for background removal, the language and updates (Windows).
 - The **sun / moon** button on the left bar switches between the light and dark theme. Until you use it, Vision follows the system theme.
@@ -228,13 +228,18 @@ dotnet build src/Vision.Desktop.Avalonia/Vision.Desktop.Avalonia.csproj -p:UseOn
 
 If CUDA is unavailable at runtime, Vision logs the active provider as `CPU` in the status line and keeps working.
 
-Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, connects like a phone over USB through loopback, sends a JPEG through the same encrypted session as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes a 1280x720 PNG:
+Headless verification does not need a GUI, a camera or a desktop session. It opens the real TCP receiver on an ephemeral loopback port, connects like a phone over USB through loopback, sends a JPEG through the same encrypted session as `tools/Vision.TestSender`, runs JPEG decode -> 1280x720 compose -> RVM matting -> background composite -> teleport effect, and writes 1280x720 PNGs: the given path halfway through the teleport, plus `-idle` and `-hidden` siblings from before it and while you are gone. `--background none --room <image>` checks **No background** with that image as the captured empty room: idle frames pass through untouched (the output reports whether matting ran while idle) and the teleport shows the room:
 
 ```bash
 # any test image works; --background is optional (defaults to the built-in black background)
 dotnet run --project src/Vision.Desktop.Avalonia -- \
   --headless-verify /tmp/test.jpg /tmp/vision-out.png \
   --background /tmp/background.png --teleport blink
+
+# No background, teleporting over a picture of the empty room
+dotnet run --project src/Vision.Desktop.Avalonia -- \
+  --headless-verify /tmp/test.jpg /tmp/vision-none.png \
+  --background none --room /tmp/room.png
 ```
 
 Add `--gpu` to exercise the GPU/CPU fallback path. A synthetic JPEG and background can be created with ffmpeg:
