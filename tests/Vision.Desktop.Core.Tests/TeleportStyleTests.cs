@@ -27,7 +27,7 @@ public class TeleportStyleTests
     }
 
     public static TheoryData<string> VanishingStyleIds() =>
-        ["windup", "snap", "sand", "glitch", "hologram", "beamout", "clones", "portal", "leaves", "bamf"];
+        ["windup", "snap", "sand", "glitch", "hologram", "beamout", "clones", "portal", "leaves", "bamf", "rinnegan", "izanagi"];
 
     [Fact]
     public void Catalog_HasTwentyTwoStylesWithUniqueIdsAndNames()
