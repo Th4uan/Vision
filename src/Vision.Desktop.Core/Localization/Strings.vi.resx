@@ -249,6 +249,8 @@
   <data name="Style.Hologram" xml:space="preserve"><value>Hình ba chiều</value></data>
   <data name="Style.QuantumBeam" xml:space="preserve"><value>Tia lượng tử</value></data>
   <data name="Style.Clones" xml:space="preserve"><value>Phân thân</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Scene.Custom" xml:space="preserve"><value>Ảnh của bạn</value></data>
   <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Chọn ảnh…</value></data>
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Ảnh cho cổng</value></data>

@@ -249,6 +249,8 @@
   <data name="Style.Hologram" xml:space="preserve"><value>Hologramm</value></data>
   <data name="Style.QuantumBeam" xml:space="preserve"><value>Quantenstrahl</value></data>
   <data name="Style.Clones" xml:space="preserve"><value>Klone</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Scene.Custom" xml:space="preserve"><value>Eigenes Bild</value></data>
   <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Bild auswählen…</value></data>
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Bild für das Portal</value></data>

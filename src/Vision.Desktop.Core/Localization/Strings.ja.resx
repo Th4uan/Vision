@@ -249,6 +249,8 @@
   <data name="Style.Hologram" xml:space="preserve"><value>ホログラム</value></data>
   <data name="Style.QuantumBeam" xml:space="preserve"><value>量子ビーム</value></data>
   <data name="Style.Clones" xml:space="preserve"><value>分身</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>輪廻眼</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>イザナギ</value></data>
   <data name="Scene.Custom" xml:space="preserve"><value>自分の画像</value></data>
   <data name="Teleport.PickPortalImage" xml:space="preserve"><value>画像を選択…</value></data>
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>ポータルの画像</value></data>

@@ -249,6 +249,8 @@
   <data name="Style.Hologram" xml:space="preserve"><value>होलोग्राम</value></data>
   <data name="Style.QuantumBeam" xml:space="preserve"><value>क्वांटम किरण</value></data>
   <data name="Style.Clones" xml:space="preserve"><value>क्लोन</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Scene.Custom" xml:space="preserve"><value>आपकी छवि</value></data>
   <data name="Teleport.PickPortalImage" xml:space="preserve"><value>छवि चुनें…</value></data>
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>पोर्टल के लिए छवि</value></data>

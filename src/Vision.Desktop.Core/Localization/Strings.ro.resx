@@ -249,6 +249,8 @@
   <data name="Style.Hologram" xml:space="preserve"><value>Hologramă</value></data>
   <data name="Style.QuantumBeam" xml:space="preserve"><value>Rază cuantică</value></data>
   <data name="Style.Clones" xml:space="preserve"><value>Clone</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Scene.Custom" xml:space="preserve"><value>Imaginea ta</value></data>
   <data name="Teleport.PickPortalImage" xml:space="preserve"><value>Alege imaginea…</value></data>
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagine pentru portal</value></data>

@@ -249,6 +249,8 @@
   <data name="Style.Hologram" xml:space="preserve"><value>全像投影</value></data>
   <data name="Style.QuantumBeam" xml:space="preserve"><value>量子光束</value></data>
   <data name="Style.Clones" xml:space="preserve"><value>分身</value></data>
+  <data name="Style.Rinnegan" xml:space="preserve"><value>Rinnegan</value></data>
+  <data name="Style.Izanagi" xml:space="preserve"><value>Izanagi</value></data>
   <data name="Scene.Custom" xml:space="preserve"><value>你的圖片</value></data>
   <data name="Teleport.PickPortalImage" xml:space="preserve"><value>選擇圖片…</value></data>
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>傳送門圖片</value></data>

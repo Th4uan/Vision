@@ -27,5 +27,7 @@ public static class TeleportStyleCatalog
         new HologramTeleportStyle(),
         new QuantumBeamTeleportStyle(),
         new ClonesTeleportStyle(),
+        new RinneganTeleportStyle(() => EyeLocator.TryCreate(AppPaths.FaceModel)),
+        new IzanagiTeleportStyle(),
     ];
 }

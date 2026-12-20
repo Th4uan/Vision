@@ -29,6 +29,8 @@ public sealed class TeleportStyleItem(ITeleportStyle style) : LocalizedText(() =
         ["rain"] = "The Matrix",
         ["snap"] = "Avengers: Infinity War",
         ["sand"] = "Naruto",
+        ["rinnegan"] = "Naruto",
+        ["izanagi"] = "Naruto",
     };
 
     public string Id => style.Id;

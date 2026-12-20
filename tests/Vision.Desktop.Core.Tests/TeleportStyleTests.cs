@@ -30,12 +30,12 @@ public class TeleportStyleTests
         ["windup", "snap", "sand", "glitch", "hologram", "beamout", "clones", "portal", "leaves", "bamf"];
 
     [Fact]
-    public void Catalog_HasTwentyStylesWithUniqueIdsAndNames()
+    public void Catalog_HasTwentyTwoStylesWithUniqueIdsAndNames()
     {
         var styles = TeleportStyleCatalog.CreateAll();
         try
         {
-            Assert.Equal(20, styles.Count);
+            Assert.Equal(22, styles.Count);
             Assert.Equal(styles.Count, styles.Select(s => s.Id).Distinct().Count());
             foreach (var style in styles)
             {
