@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Başlatılıyor...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Seçilen stille ışınlan (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Işınlanmayı kullanmak için özel bir arka plan seçin</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Işınlanmayı kullanmak için özel bir arka plan seçin veya boş odayı yakalayın</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Boş oda yakalandıktan sonra görüntü değişti – odayı yeniden yakalayın</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Otomatik başlatma değiştirilemedi: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Ekran kartı (önerilen)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>İşlemci (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Görüntüyü sıfırla</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Işınlanma (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Arka plan ekle...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Özel bir arka planla çalışır. Kısayol: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Özel bir arka planla veya yakalanan boş odayla çalışır. Kısayol: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>İlham kaynağı: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Huzme rengi</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub'daki proje</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Portal için görsel</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Her kayboluşta rastgele efekt</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Görseller</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Boş odayı yakala</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Kadrajdan çıkın… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Boş oda yakalandı – artık arka plan olmadan da ışınlanabilirsiniz</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Boş oda yakalanamadı – video kaynağından görüntü gelmiyor</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Boş oda kaydedilemedi: {0}</value></data>
 </root>

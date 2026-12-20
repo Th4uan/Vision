@@ -3,6 +3,7 @@
 using OpenCvSharp;
 
 using Vision.Desktop.Core.Backgrounds;
+using Vision.Desktop.Core.Effects;
 using Vision.Desktop.Core.Effects.Teleport;
 using Vision.Desktop.Core.Segmentation;
 
@@ -36,6 +37,7 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
     private volatile int _maskFill = 50;
     private volatile bool _produceAlpha;
     private bool _hasPrevious;
+    private bool _matteSkipped;
 
     public string Provider => matter.Provider;
 
@@ -74,14 +76,18 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
     public IBackgroundSource? ReplaceBackground(IBackgroundSource? background) =>
         Interlocked.Exchange(ref _background, background);
 
-    public void Apply(byte[] frame, TeleportEffect teleport)
+    /// <param name="emptyRoom">
+    /// Gives the empty room lined up with <paramref name="frame"/> (a 1280x720 BGR frame), or <c>null</c> when there
+    /// is none. Without a background image, video or color, teleport shows it where the person was (blurred for
+    /// Blur) and can't run without it. It is only asked for while teleporting.
+    /// </param>
+    public void Apply(byte[] frame, TeleportEffect teleport, Func<byte[]?>? emptyRoom = null)
     {
         HasAlpha = false;
         var source = _background;
         if (source is null)
         {
-            if (_blurStrength > 0)
-                ApplyBlur(frame, _blurStrength);
+            ApplyWithoutBackground(frame, teleport, emptyRoom);
             return;
         }
 
@@ -89,10 +95,48 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
         if (backgroundFrame is null) return;
 
         var effect = teleport.Advance();
-        var produceAlpha = _produceAlpha;
 
         using var person = Mat.FromPixelData(H, W, MatType.CV_8UC3, frame);
         using var background = Mat.FromPixelData(H, W, MatType.CV_8UC3, backgroundFrame);
+        Composite(person, background, teleport, effect);
+    }
+
+    /// <summary>
+    /// No background or Blur. Without blur the frame passes through untouched and the model only runs while
+    /// teleporting; Blur mattes every frame as before. While teleporting, the empty room is the backdrop.
+    /// </summary>
+    private void ApplyWithoutBackground(byte[] frame, TeleportEffect teleport, Func<byte[]?>? emptyRoom)
+    {
+        var effect = teleport.Advance();
+        var room = effect.IsActive ? emptyRoom?.Invoke() : null;
+        if (effect.IsActive && room is null)
+        {
+            teleport.Reset();
+            effect = TeleportFrame.None;
+        }
+
+        int blur = _blurStrength;
+        if (!effect.IsActive && blur == 0)
+        {
+            _matteSkipped = true;
+            return;
+        }
+
+        using var person = Mat.FromPixelData(H, W, MatType.CV_8UC3, frame);
+        if (!effect.IsActive)
+        {
+            ComputePersonMask(person);
+            Blend(person, Blur(person, blur));
+            return;
+        }
+
+        using var backdrop = Mat.FromPixelData(H, W, MatType.CV_8UC3, room!);
+        Composite(person, blur > 0 ? Blur(backdrop, blur) : backdrop, teleport, effect);
+    }
+
+    private void Composite(Mat person, Mat background, TeleportEffect teleport, in TeleportFrame effect)
+    {
+        var produceAlpha = _produceAlpha;
 
         if (effect.IsHidden)
         {
@@ -119,9 +163,7 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
             backdrop = _backgroundWarped;
         }
 
-        _weights.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
-        Cv2.BlendLinear(person, backdrop, _weights, _inverse, _blended);
-        _blended.CopyTo(person);
+        Blend(person, backdrop);
 
         if (effect.IsActive)
             teleport.Overlay(person, effect);
@@ -162,23 +204,33 @@ public sealed class BackgroundCompositor(BackgroundMatter matter) : IDisposable
         HasAlpha = true;
     }
 
-    private void ApplyBlur(byte[] frame, int strength)
+    private void Blend(Mat person, Mat background)
     {
-        using var person = Mat.FromPixelData(H, W, MatType.CV_8UC3, frame);
-        ComputePersonMask(person);
+        _weights.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
+        Cv2.BlendLinear(person, background, _weights, _inverse, _blended);
+        _blended.CopyTo(person);
+    }
 
-        Cv2.Resize(person, _blurSmall, new Size(W / 4, H / 4), 0, 0, InterpolationFlags.Area);
+    private Mat Blur(Mat source, int strength)
+    {
+        Cv2.Resize(source, _blurSmall, new Size(W / 4, H / 4), 0, 0, InterpolationFlags.Area);
         double sigma = 1 + strength * 0.12;
         Cv2.GaussianBlur(_blurSmall, _blurSmall, new Size(0, 0), sigma);
         Cv2.Resize(_blurSmall, _blurred, new Size(W, H), 0, 0, InterpolationFlags.Linear);
-
-        _weights.ConvertTo(_inverse, MatType.CV_32F, -1.0, 1.0);
-        Cv2.BlendLinear(person, _blurred, _weights, _inverse, _blended);
-        _blended.CopyTo(person);
+        return _blurred;
     }
 
     private void ComputePersonMask(Mat person)
     {
+        if (_matteSkipped)
+        {
+            // The model and the edge smoothing remember earlier frames. After frames passed through without
+            // matting, that memory is of a scene that may have changed since, so start afresh.
+            matter.ResetState();
+            _hasPrevious = false;
+            _matteSkipped = false;
+        }
+
         Cv2.Resize(person, _small, new Size(BackgroundMatter.Width, BackgroundMatter.Height), 0, 0, InterpolationFlags.Area);
         Marshal.Copy(_small.Data, _smallBytes, 0, _smallBytes.Length);
         var alpha = matter.Process(_smallBytes);

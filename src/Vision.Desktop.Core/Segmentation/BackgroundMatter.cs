@@ -70,6 +70,13 @@ public sealed class BackgroundMatter : IDisposable
         return _alpha;
     }
 
+    /// <summary>
+    /// Forgets the earlier frames the model keeps in its recurrent state, so the next frame is matted as the first
+    /// one. After a pause that gives a cleaner mask than a memory of a scene that may have changed since.
+    /// </summary>
+    public void ResetState() =>
+        (_r1, _r2, _r3, _r4) = (EmptyState("r1i"), EmptyState("r2i"), EmptyState("r3i"), EmptyState("r4i"));
+
     private void WriteAlpha(Tensor<float> pha)
     {
         var values = pha.ToArray();

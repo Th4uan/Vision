@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Memulai...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportasi dengan gaya yang dipilih (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Pilih latar belakang khusus untuk memakai teleportasi</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Pilih latar belakang khusus atau ambil gambar ruangan kosong untuk memakai teleportasi</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Gambar berubah sejak ruangan kosong diambil – ambil ulang</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Tidak dapat mengubah pengaturan saat mulai: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Kartu grafis (disarankan)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Prosesor (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Atur ulang gambar</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportasi (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Tambah latar belakang...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Bekerja dengan latar belakang khusus. Pintasan: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Bekerja dengan latar belakang khusus atau gambar ruangan kosong yang sudah diambil. Pintasan: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Terinspirasi oleh {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Warna sinar</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Proyek di GitHub</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Gambar untuk portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Efek acak setiap kali Anda menghilang</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Ambil gambar ruangan kosong</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Keluar dari bingkai… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Gambar ruangan kosong diambil – kini Anda bisa teleportasi tanpa latar belakang</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Tidak dapat mengambil gambar ruangan kosong – sumber video tidak mengirim gambar</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Tidak dapat menyimpan gambar ruangan kosong: {0}</value></data>
 </root>

@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Iniciando...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teletransporte con el estilo elegido (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Elige un fondo personalizado para usar el teletransporte</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Elige un fondo personalizado o captura la habitación vacía para usar el teletransporte</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>La imagen cambió desde que se capturó la habitación vacía: vuelve a capturarla</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>No se pudo cambiar el inicio automático: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Tarjeta gráfica (recomendado)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesador (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Restablecer imagen</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teletransporte (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Añadir fondo...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funciona con un fondo personalizado. Atajo: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funciona con un fondo personalizado o con la habitación vacía capturada. Atajo: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirado en {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Color del rayo</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Proyecto en GitHub</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagen para el portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Efecto aleatorio cada vez que desapareces</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Imágenes</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Capturar la habitación vacía</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Sal del encuadre… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Habitación vacía capturada: ya puedes teletransportarte sin fondo</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>No se pudo capturar la habitación vacía: la fuente de vídeo no envía imagen</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>No se pudo guardar la habitación vacía: {0}</value></data>
 </root>

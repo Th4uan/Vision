@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Se pornește...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportare cu stilul ales (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Alege un fundal personalizat ca să folosești teleportarea</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Alege un fundal personalizat sau capturează încăperea goală ca să folosești teleportarea</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Imaginea s-a schimbat de când a fost capturată încăperea goală – captureaz-o din nou</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Nu s-a putut schimba setarea de pornire: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Placă video (recomandat)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Resetează imaginea</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportare (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Adaugă fundal...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funcționează cu un fundal personalizat. Scurtătură: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funcționează cu un fundal personalizat sau cu încăperea goală capturată. Scurtătură: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspirat de {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Culoarea razei</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Proiectul pe GitHub</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Imagine pentru portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Efect aleatoriu la fiecare dispariție</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Imagini</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Capturează încăperea goală</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Ieși din cadru… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Încăperea goală a fost capturată – acum te poți teleporta și fără fundal</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Încăperea goală nu a putut fi capturată – sursa video nu trimite imagine</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Încăperea goală nu a putut fi salvată: {0}</value></data>
 </root>

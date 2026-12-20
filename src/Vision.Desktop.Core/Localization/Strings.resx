@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Starting...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleport with the selected style (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Choose a custom background to use teleport</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Choose a custom background or capture the empty room to use teleport</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>The picture changed since the empty room was captured – capture it again</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Couldn't change the startup setting: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Graphics card (recommended)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processor (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Reset image</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleport (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Add background...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Works with a custom background. Shortcut: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Works with a custom background or a captured empty room. Shortcut: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inspired by {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Beam color</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Project on GitHub</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Image for the portal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Random effect each time you vanish</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Images</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Capture empty room</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Leave the frame… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Empty room captured – you can now teleport without a background</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Couldn't capture the empty room – no picture from the video source</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Couldn't save the empty room: {0}</value></data>
 </root>

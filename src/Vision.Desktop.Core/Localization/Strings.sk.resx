@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Spúšťa sa...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportovať zvoleným štýlom (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Na teleport si vyber vlastné pozadie</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Na teleport si vyber vlastné pozadie alebo zachyť prázdnu miestnosť</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Obraz sa od zachytenia prázdnej miestnosti zmenil – zachyť ju znova</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Nastavenie spustenia sa nepodarilo zmeniť: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Grafická karta (odporúčané)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Procesor (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Obnoviť obraz</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleport (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Pridať pozadie...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastným pozadím. Skratka: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Funguje s vlastným pozadím alebo so zachytenou prázdnou miestnosťou. Skratka: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Inšpirované: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Farba lúča</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt na GitHube</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Obrázok do portálu</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Náhodný efekt pri každom zmiznutí</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Obrázky</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Zachytiť prázdnu miestnosť</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Odíď zo záberu… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Prázdna miestnosť zachytená – teleport teraz funguje aj bez pozadia</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Prázdnu miestnosť sa nepodarilo zachytiť – zdroj videa neposiela obraz</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Prázdnu miestnosť sa nepodarilo uložiť: {0}</value></data>
 </root>

@@ -12,6 +12,7 @@ using Vision.Desktop.Core.Gestures;
 using Vision.Desktop.Core.Localization;
 using Vision.Desktop.Core.Networking;
 using Vision.Desktop.Core.Platform;
+using Vision.Desktop.Core.Rooms;
 using Vision.Desktop.Core.Settings;
 using Vision.Desktop.Core.Sources;
 using Vision.Desktop.Core.Video;
@@ -88,9 +89,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
         Backgrounds.StatusChanged += s => _platform.Post(() => Status = s);
         Backgrounds.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName == nameof(BackgroundsViewModel.IsActive))
-                OnBackgroundActiveChanged();
+            if (e.PropertyName == nameof(BackgroundsViewModel.TeleportAvailability))
+                OnTeleportAvailabilityChanged();
         };
+
+        Room = new RoomViewModel(_pipeline, new RoomSnapshotStore());
+        Room.StatusChanged += s => _platform.Post(() => Status = s);
+        _pipeline.RoomStateChanged += () => _platform.Post(() => _ = Backgrounds.ApplyRoomAsync());
 
         TeleportStyles = new TeleportStylesViewModel(_pipeline.Teleport, _settings, platform.CreateColorBrush, platform.FilePicker, platform.Post);
 
@@ -155,6 +160,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public BackgroundsViewModel Backgrounds { get; }
 
+    public RoomViewModel Room { get; }
+
     public TeleportStylesViewModel TeleportStyles { get; }
 
     public PhoneViewModel Phone { get; }
@@ -217,9 +224,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
 
     public bool IsPhoneInfoVisible => _source.IsPhone && _phoneConnected && Phone.HasInfo;
 
-    public string TeleportHint => CanTeleport()
-        ? Loc.T("Teleport.HintReady")
-        : Loc.T("Teleport.HintNeedsBackground");
+    public string TeleportHint => Loc.T(Backgrounds.TeleportAvailability switch
+    {
+        TeleportAvailability.Ready => "Teleport.HintReady",
+        TeleportAvailability.LoadingModel => "Backgrounds.LoadingModel",
+        TeleportAvailability.NeedsRoom => "Teleport.HintNeedsBackground",
+        _ => "Teleport.HintRecapture",
+    });
 
     public string VersionNumber { get; } = Assembly.GetEntryAssembly()?
         .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? string.Empty;
@@ -624,7 +635,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand(CanExecute = nameof(CanTeleport))]
     private void Teleport() => _pipeline.Teleport.Toggle();
 
-    private bool CanTeleport() => Backgrounds.IsActive;
+    private bool CanTeleport() => Backgrounds.TeleportAvailability == TeleportAvailability.Ready;
 
     private void CheckUpdated()
     {
@@ -707,14 +718,15 @@ public partial class MainViewModel : ObservableObject, IDisposable
             state == TeleportEffect.State.Gone));
     }
 
-    private void OnBackgroundActiveChanged()
+    private void OnTeleportAvailabilityChanged()
     {
         SendRemoteState();
         TeleportCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(TeleportHint));
 
-        _gestures.CanTrigger = Backgrounds.IsActive;
-        if (Backgrounds.IsActive)
+        bool canTeleport = CanTeleport();
+        _gestures.CanTrigger = canTeleport;
+        if (canTeleport)
             _ = _gestures.EnsureLoadedAsync();
         else
             _gestures.ResetTracking();
@@ -724,6 +736,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         VirtualCameraStatus = _virtualCameraText();
         OnPropertyChanged(nameof(TeleportHint));
+        Room.RefreshLanguage();
         OnPropertyChanged(nameof(GlobalTeleportHotkeyLabel));
         OnPropertyChanged(nameof(GlobalTeleportHelp));
         OnPropertyChanged(nameof(UpdatedText));
@@ -842,6 +855,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             ClearOutput();
             _pipeline.ResetRotation();
             _pipeline.SetMirror(DefaultMirror(item));
+            Room.Load(item.Id);
 
             if (item.IsPhone)
             {

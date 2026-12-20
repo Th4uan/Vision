@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Indítás...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleportálás a kiválasztott stílussal (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>A teleportáláshoz válassz egyéni hátteret</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>A teleportáláshoz válassz egyéni hátteret, vagy rögzítsd az üres szobát</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>A kép megváltozott az üres szoba rögzítése óta – rögzítsd újra</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Nem sikerült módosítani az indítási beállítást: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Videokártya (ajánlott)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processzor (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Kép visszaállítása</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleportálás (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Háttér hozzáadása...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Egyéni háttérrel működik. Billentyű: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Egyéni háttérrel vagy a rögzített üres szobával működik. Billentyű: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Ihlette: {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>A sugár színe</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Projekt a GitHubon</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Kép a portálhoz</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Véletlen effekt minden eltűnéskor</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Képek</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Üres szoba rögzítése</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Lépj ki a képből… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Üres szoba rögzítve – most már háttér nélkül is teleportálhatsz</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Nem sikerült rögzíteni az üres szobát – a videóforrás nem küld képet</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Nem sikerült menteni az üres szobát: {0}</value></data>
 </root>

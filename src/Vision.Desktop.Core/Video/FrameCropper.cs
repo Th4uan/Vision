@@ -14,6 +14,7 @@ public sealed class FrameCropper : IDisposable
     private volatile int _panY;
     private volatile bool _autoFrame;
     private double _x, _y, _width = OutputFormat.Width, _height = OutputFormat.Height;
+    private Rect? _crop;
 
     public event Action<string>? TrackerFailed
     {
@@ -64,6 +65,7 @@ public sealed class FrameCropper : IDisposable
         _width += (tw - _width) * k;
         _height += (th - _height) * k;
 
+        _crop = null;
         if (_width >= OutputFormat.Width - 1 && _height >= OutputFormat.Height - 1) return;
 
         var rect = new Rect(
@@ -75,9 +77,23 @@ public sealed class FrameCropper : IDisposable
         rect.Height = Math.Min(rect.Height, OutputFormat.Height - rect.Y);
         if (rect.Width < 16 || rect.Height < 16) return;
 
+        _crop = rect;
         using var roi = new Mat(frame, rect);
         Cv2.Resize(roi, _scaled, new Size(OutputFormat.Width, OutputFormat.Height), 0, 0, InterpolationFlags.Linear);
         _scaled.CopyTo(frame);
+    }
+
+    /// <summary>Frames <paramref name="source"/> into <paramref name="target"/> the way the last frame was framed.</summary>
+    public void Repeat(Mat source, Mat target)
+    {
+        if (_crop is not { } rect)
+        {
+            source.CopyTo(target);
+            return;
+        }
+
+        using var roi = new Mat(source, rect);
+        Cv2.Resize(roi, target, new Size(OutputFormat.Width, OutputFormat.Height), 0, 0, InterpolationFlags.Linear);
     }
 
     private (double X, double Y, double Width, double Height) ManualTarget()

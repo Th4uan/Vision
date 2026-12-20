@@ -18,6 +18,7 @@ public sealed class ImageAdjuster : IDisposable
     private volatile int _contrast;
     private volatile int _whiteBalance;
     private volatile bool _auto;
+    private bool _adjusted;
     private int _frame;
     private double _autoBlue = 1, _autoGreen = 1, _autoRed = 1, _autoScale = 1, _autoOffset;
 
@@ -55,7 +56,8 @@ public sealed class ImageAdjuster : IDisposable
     {
         bool auto = _auto;
         int brightness = _brightness, contrast = _contrast, whiteBalance = _whiteBalance;
-        if (!auto && brightness == 0 && contrast == 0 && whiteBalance == 0) return;
+        _adjusted = auto || brightness != 0 || contrast != 0 || whiteBalance != 0;
+        if (!_adjusted) return;
 
         if (auto && _frame++ % AutoInterval == 0)
             MeasureAuto(frame);
@@ -85,6 +87,13 @@ public sealed class ImageAdjuster : IDisposable
             x = (x - 128) * contrastFactor + 128 + brightnessShift;
             return (byte)Math.Clamp(Math.Round(x), 0, 255);
         }
+    }
+
+    /// <summary>Adjusts <paramref name="frame"/> exactly like the last frame, without measuring it.</summary>
+    public void Repeat(Mat frame)
+    {
+        if (_adjusted)
+            Cv2.LUT(frame, _lut, frame);
     }
 
     private void MeasureAuto(Mat frame)

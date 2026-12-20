@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>Bezig met starten...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>Teleporteren met de gekozen stijl (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Kies een eigen achtergrond om te teleporteren</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>Kies een eigen achtergrond of leg de lege kamer vast om te teleporteren</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>Het beeld is veranderd sinds de lege kamer is vastgelegd – leg hem opnieuw vast</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>Kan de opstartinstelling niet wijzigen: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>Videokaart (aanbevolen)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>Processor (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>Beeld herstellen</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>Teleporteren (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>Achtergrond toevoegen...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Werkt met een eigen achtergrond. Sneltoets: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>Werkt met een eigen achtergrond of een vastgelegde lege kamer. Sneltoets: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>Geïnspireerd door {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>Kleur van de straal</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>Project op GitHub</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>Afbeelding voor het portaal</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>Willekeurig effect bij elke verdwijning</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>Afbeeldingen</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>Lege kamer vastleggen</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>Stap uit beeld… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>Lege kamer vastgelegd – je kunt nu ook zonder achtergrond teleporteren</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>Kan de lege kamer niet vastleggen – de videobron stuurt geen beeld</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>Kan de lege kamer niet opslaan: {0}</value></data>
 </root>

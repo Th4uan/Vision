@@ -367,6 +367,8 @@
                                    Text="{loc:T Ui.TeleportInfo}" />
 
                         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                            <Button Content="{Binding Room.CaptureLabel}" Style="{StaticResource SecondaryButton}"
+                                    Margin="4,0,4,8" HorizontalAlignment="Left" Command="{Binding Room.CaptureCommand}" />
                             <CheckBox Content="{loc:T Teleport.Random}" Style="{StaticResource PanelCheckBox}"
                                       IsChecked="{Binding TeleportStyles.RandomMode}" />
                             <CheckBox Content="{loc:T Gesture.Enable}" Style="{StaticResource PanelCheckBox}"

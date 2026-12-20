@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>正在啟動...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>使用所選樣式傳送 (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>請選擇自訂背景才能使用傳送</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>請選擇自訂背景或拍攝空房間才能使用傳送</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>拍攝空房間後畫面已改變，請重新拍攝</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>無法變更開機啟動設定：{0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>顯示卡（建議）</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>處理器 (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>重設影像</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>傳送 (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>新增背景...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需搭配自訂背景使用。快速鍵：T。</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>需搭配自訂背景或已拍攝的空房間使用。快速鍵：T。</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>靈感來自 {0}</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>光束顏色</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub 上的專案</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>傳送門圖片</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>每次消失時隨機特效</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>圖片</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>拍攝空房間</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>請離開畫面… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>已拍攝空房間，現在不需背景也能傳送</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>無法拍攝空房間：影像來源沒有畫面</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>無法儲存空房間：{0}</value></data>
 </root>

@@ -13,6 +13,9 @@ public sealed class FrameComposer : IDisposable
     private readonly Mat _rotated = new();
     private readonly Mat _scaled = new();
 
+    /// <summary>The size of the picture in the last composed frame, which is letterboxed when its shape differs.</summary>
+    public Size PictureSize { get; private set; }
+
     public bool Compose(byte[] jpeg, int rotation, bool mirror, byte[] output)
     {
         using var decoded = Cv2.ImDecode(jpeg, ImreadModes.Color);
@@ -50,6 +53,7 @@ public sealed class FrameComposer : IDisposable
             _scaled.CopyTo(target);
 
         Marshal.Copy(_canvas.Data, output, 0, OutputFormat.BufferSize);
+        PictureSize = new Size(width, height);
         return true;
     }
 

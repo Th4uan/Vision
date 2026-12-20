@@ -6,7 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="App.Starting" xml:space="preserve"><value>शुरू हो रहा है...</value></data>
   <data name="Teleport.HintReady" xml:space="preserve"><value>चुनी गई शैली से टेलीपोर्ट करें (T)</value></data>
-  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>टेलीपोर्ट के लिए कस्टम बैकग्राउंड चुनें</value></data>
+  <data name="Teleport.HintNeedsBackground" xml:space="preserve"><value>टेलीपोर्ट के लिए कस्टम बैकग्राउंड चुनें या खाली कमरे की तस्वीर लें</value></data>
+  <data name="Teleport.HintRecapture" xml:space="preserve"><value>खाली कमरे की तस्वीर लेने के बाद छवि बदल गई है – उसे फिर से लें</value></data>
   <data name="Startup.Failed" xml:space="preserve"><value>स्टार्टअप सेटिंग नहीं बदली जा सकी: {0}</value></data>
   <data name="Matting.Gpu" xml:space="preserve"><value>ग्राफ़िक्स कार्ड (अनुशंसित)</value></data>
   <data name="Matting.Cpu" xml:space="preserve"><value>प्रोसेसर (CPU)</value></data>
@@ -80,7 +81,7 @@
   <data name="Ui.ResetImage" xml:space="preserve"><value>छवि रीसेट करें</value></data>
   <data name="Ui.TeleportButton" xml:space="preserve"><value>टेलीपोर्ट (T)</value></data>
   <data name="Ui.AddBackground" xml:space="preserve"><value>बैकग्राउंड जोड़ें...</value></data>
-  <data name="Ui.TeleportInfo" xml:space="preserve"><value>कस्टम बैकग्राउंड के साथ काम करता है। शॉर्टकट: T.</value></data>
+  <data name="Ui.TeleportInfo" xml:space="preserve"><value>कस्टम बैकग्राउंड या खाली कमरे की ली गई तस्वीर के साथ काम करता है। शॉर्टकट: T.</value></data>
   <data name="Ui.InspiredBy" xml:space="preserve"><value>{0} से प्रेरित</value></data>
   <data name="Ui.BeamColor" xml:space="preserve"><value>किरण का रंग</value></data>
   <data name="Ui.GitHub" xml:space="preserve"><value>GitHub पर प्रोजेक्ट</value></data>
@@ -254,4 +255,9 @@
   <data name="Teleport.PortalImageTitle" xml:space="preserve"><value>पोर्टल के लिए छवि</value></data>
   <data name="Teleport.Random" xml:space="preserve"><value>हर बार गायब होने पर रैंडम इफ़ेक्ट</value></data>
   <data name="Teleport.ImageFilter" xml:space="preserve"><value>चित्र</value></data>
+  <data name="Room.Capture" xml:space="preserve"><value>खाली कमरे की तस्वीर लें</value></data>
+  <data name="Room.Countdown" xml:space="preserve"><value>फ़्रेम से बाहर जाएँ… {0}</value></data>
+  <data name="Room.Captured" xml:space="preserve"><value>खाली कमरे की तस्वीर ली गई – अब आप बिना बैकग्राउंड के भी टेलीपोर्ट कर सकते हैं</value></data>
+  <data name="Room.NoPicture" xml:space="preserve"><value>खाली कमरे की तस्वीर नहीं ली जा सकी – वीडियो स्रोत से कोई छवि नहीं मिल रही</value></data>
+  <data name="Room.SaveFailed" xml:space="preserve"><value>खाली कमरे की तस्वीर सहेजी नहीं जा सकी: {0}</value></data>
 </root>
